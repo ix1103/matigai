@@ -25,7 +25,7 @@
       </div>
 
       <div class="title-actions">
-        <button id="btn-start-game" class="mega-btn play-btn" type="button">
+        <button id="btn-start-game" class="mega-btn play-btn pulse-cta" type="button">
           <span>▶</span> あそぶ！
         </button>
         <button id="btn-open-stamps-from-title" class="mega-btn stamp-btn" type="button">
@@ -63,6 +63,13 @@
     </header>
 
     <main class="page-container">
+      <div id="level-tabs" class="level-tabs" role="tablist" aria-label="むずかしさを えらぶ">
+        <button class="level-tab active" data-level="all" type="button">🌟 ぜんぶ</button>
+        <button class="level-tab" data-level="easy" type="button">🐣 かんたん</button>
+        <button class="level-tab" data-level="normal" type="button">🐰 ふつう</button>
+        <button class="level-tab" data-level="hard" type="button">🦁 むずかしい</button>
+        <button class="level-tab" data-level="special" type="button">🎁 スペシャル</button>
+      </div>
       <div id="stage-grid" class="stage-grid"></div>
     </main>
   </section>
@@ -76,15 +83,14 @@
           <h2 id="play-stage-title" class="banner-title">いぬの ピクニック</h2>
         </div>
         <div class="controls-group">
-          <button id="btn-hint" class="pill-btn hint-btn" type="button">
+          <button id="btn-hint" class="pill-btn hint-btn big-icon-btn" type="button" aria-label="ヒント">
             <span class="btn-icon">💡</span><span>ヒント</span>
           </button>
-          <button id="btn-sound-play" class="pill-btn sound-btn" type="button" aria-pressed="true">
+          <button id="btn-sound-play" class="pill-btn sound-btn icon-only-btn" type="button" aria-pressed="true" aria-label="おと">
             <span class="btn-icon sound-icon-sync">🔊</span>
-            <span class="sound-label-sync">おと オン</span>
           </button>
-          <button id="btn-reset" class="pill-btn reset-btn" type="button">
-            <span class="btn-icon">🔄</span><span>はじめから</span>
+          <button id="btn-reset" class="pill-btn reset-btn icon-only-btn" type="button" aria-label="はじめから">
+            <span class="btn-icon">🔄</span>
           </button>
         </div>
       </div>
@@ -117,6 +123,9 @@
           </div>
         </div>
       </section>
+
+      <!-- 正解時の大きなポップアップ演出 -->
+      <div id="pop-banner" class="pop-banner hidden" aria-hidden="true">せいかい！ ⭐</div>
 
       <!-- おうえんメッセージ -->
       <section class="feedback-bar" aria-live="polite">
@@ -172,16 +181,13 @@
         <p class="reward-stamp-name" id="reward-stamp-name">ピクニック いぬ</p>
       </div>
 
-      <div class="found-list-box">
-        <p class="found-list-heading">みつけた まちがい</p>
-        <ul id="found-summary-list" class="found-summary-list"></ul>
-      </div>
-
-      <div class="modal-actions">
-        <button id="btn-next-stage" class="big-btn next-btn hidden" type="button">つぎの ステージへ ▶</button>
-        <button id="btn-modal-select" class="big-btn select-btn" type="button">ステージを えらぶ</button>
-        <button id="btn-modal-stamps" class="big-btn stamp-modal-btn" type="button">💮 スタンプちょう</button>
-        <button id="btn-play-again" class="big-btn primary-btn" type="button">もういちど あそぶ</button>
+      <div class="modal-actions modal-actions-kids">
+        <button id="btn-next-stage" class="mega-btn next-mega-btn hidden" type="button">▶ つぎの ステージへ！</button>
+        <div class="modal-sub-row">
+          <button id="btn-modal-select" class="big-btn select-btn" type="button">📋 えらぶ</button>
+          <button id="btn-modal-stamps" class="big-btn stamp-modal-btn" type="button">💮 スタンプ</button>
+          <button id="btn-play-again" class="big-btn primary-btn" type="button">🔄 もう1かい</button>
+        </div>
       </div>
     </div>
   </div>

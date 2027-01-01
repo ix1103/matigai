@@ -7,41 +7,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <!-- ① タイトル画面 -->
   <section id="screen-title" class="screen title-screen">
-    <div class="title-card">
-      <div class="floating-icons" aria-hidden="true">
-        <span>🐶</span><span>🐱</span><span>🐻</span><span>🐰</span>
-      </div>
-      <p class="title-kicker">どこが ちがうかな？</p>
-      <h1 class="main-logo">
-        <span class="logo-line">まちがいさがし</span>
-        <span class="logo-line">ランド</span>
+    <button id="btn-sound-title" class="pill-btn sound-btn title-sound-float" type="button" aria-pressed="true" aria-label="おと">
+      <span class="btn-icon sound-icon-sync">🔊</span>
+      <span class="sound-label-sync">おと オン</span>
+    </button>
+
+    <div class="title-hero-content">
+      <p class="title-kicker">✨ どこが ちがうかな？ ✨</p>
+      <h1 class="main-logo" aria-label="まちがいさがし ランド">
+        <span class="logo-line">
+          <span class="lc c1">ま</span><span class="lc c2">ち</span><span class="lc c3">が</span><span class="lc c4">い</span><span class="lc c5">さ</span><span class="lc c6">が</span><span class="lc c7">し</span>
+        </span>
+        <span class="logo-line logo-line-sub">
+          <span class="lc c2">ラ</span><span class="lc c5">ン</span><span class="lc c1">ド</span>
+        </span>
       </h1>
 
       <div class="title-stamp-pill" id="title-stamp-pill">
         <span>💮</span>
-        <span id="title-stamp-count">あつめた スタンプ：0 / 1</span>
+        <span id="title-stamp-count">あつめた スタンプ：0 / 83</span>
       </div>
 
       <div class="title-actions">
-        <button id="btn-start-game" class="mega-btn play-btn pulse-cta" type="button">
-          <span>▶</span> あそぶ！
+        <button id="btn-start-game" class="mega-btn play-btn candy-btn pulse-cta" type="button">
+          <span class="play-tri">▶</span> あそぶ！
         </button>
-        <button id="btn-open-stamps-from-title" class="mega-btn stamp-btn" type="button">
+        <button id="btn-open-stamps-from-title" class="mega-btn stamp-btn candy-btn" type="button">
           <span>💮</span> スタンプちょう
         </button>
       </div>
+    </div>
 
-      <div class="title-sub-actions">
-        <button id="btn-sound-title" class="pill-btn sound-btn" type="button" aria-pressed="true" aria-label="おと">
-          <span class="btn-icon sound-icon-sync">🔊</span>
-          <span class="sound-label-sync">おと オン</span>
-        </button>
-      </div>
+    <div class="title-mobile-art" aria-hidden="true">
+      <img src="assets/title_bg.jpg" alt="" />
     </div>
   </section>
 
@@ -223,7 +226,7 @@
     </div>
   </div>
 
-  <script src="stages.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="stages.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// 全83ステージのデータ定義（editor.html で追加可能）
+// 全96ステージのデータ定義（editor.html で追加可能）
 const STAGES = [
   {
     "id": "stage1",
@@ -5596,6 +5596,687 @@ const STAGES = [
         "rx": 4.6,
         "ry": 4.8,
         "label": "まちがい 4"
+      }
+    ]
+  },
+  {
+    "id": "p01_meadow_picnic",
+    "level": "easy",
+    "style": "flat",
+    "title": "そうげんの ピクニック",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🌼",
+    "stampName": "そうげん",
+    "origImage": "assets/poke13/p01_meadow_picnic_moto.jpg",
+    "diffImage": "assets/poke13/p01_meadow_picnic_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 54.1,
+        "y": 78.4,
+        "rx": 25.5,
+        "ry": 9.8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 72.5,
+        "y": 28.2,
+        "rx": 12,
+        "ry": 8.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 64.3,
+        "y": 63,
+        "rx": 4.6,
+        "ry": 7,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 25.2,
+        "y": 26.8,
+        "rx": 4.8,
+        "ry": 6.8,
+        "label": "まちがい 4"
+      }
+    ]
+  },
+  {
+    "id": "p02_town_plaza",
+    "level": "easy",
+    "style": "flat",
+    "title": "まちの ひろば",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🏘️",
+    "stampName": "まち ひろば",
+    "origImage": "assets/poke13/p02_town_plaza_moto.jpg",
+    "diffImage": "assets/poke13/p02_town_plaza_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 81.6,
+        "y": 78.2,
+        "rx": 5.7,
+        "ry": 7.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 26.6,
+        "y": 73.4,
+        "rx": 5.7,
+        "ry": 4.8,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 60.9,
+        "y": 76.6,
+        "rx": 8.6,
+        "ry": 5.7,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 94.1,
+        "y": 40.5,
+        "rx": 5.5,
+        "ry": 4.6,
+        "label": "まちがい 4"
+      }
+    ]
+  },
+  {
+    "id": "p03_beach_play",
+    "level": "easy",
+    "style": "flat",
+    "title": "うみべの あそび",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🐚",
+    "stampName": "うみべ",
+    "origImage": "assets/poke13/p03_beach_play_moto.jpg",
+    "diffImage": "assets/poke13/p03_beach_play_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 33.4,
+        "y": 35.2,
+        "rx": 20.2,
+        "ry": 9.3,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 63.4,
+        "y": 81.1,
+        "rx": 11.6,
+        "ry": 11.1,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 88.6,
+        "y": 92,
+        "rx": 7.3,
+        "ry": 4.8,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 49.5,
+        "y": 58,
+        "rx": 7.7,
+        "ry": 4.8,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 80.5,
+        "y": 37,
+        "rx": 5,
+        "ry": 5.7,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 84.3,
+        "y": 46.4,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "p04_forest_berries",
+    "level": "normal",
+    "style": "flat",
+    "title": "もりの きのみがり",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🫐",
+    "stampName": "きのみがり",
+    "origImage": "assets/poke13/p04_forest_berries_moto.jpg",
+    "diffImage": "assets/poke13/p04_forest_berries_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 36.6,
+        "y": 53.4,
+        "rx": 11.1,
+        "ry": 11.6,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 33.2,
+        "y": 73,
+        "rx": 5.5,
+        "ry": 4.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 37.5,
+        "y": 92.7,
+        "rx": 6.6,
+        "ry": 4.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 73,
+        "y": 33,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 40.9,
+        "y": 33,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "p05_snow_lodge",
+    "level": "normal",
+    "style": "flat",
+    "title": "ゆきやまの ロッジ",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "❄️",
+    "stampName": "ゆき ロッジ",
+    "origImage": "assets/poke13/p05_snow_lodge_moto.jpg",
+    "diffImage": "assets/poke13/p05_snow_lodge_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 30,
+        "y": 72,
+        "rx": 9.1,
+        "ry": 8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 90.7,
+        "y": 17.3,
+        "rx": 8.9,
+        "ry": 8.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 37.3,
+        "y": 56.1,
+        "rx": 5.9,
+        "ry": 5.7,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 66.8,
+        "y": 76.6,
+        "rx": 7.3,
+        "ry": 5.7,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 87.3,
+        "y": 59.3,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 45.2,
+        "y": 69.8,
+        "rx": 4.8,
+        "ry": 5.7,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "p06_crystal_mine",
+    "level": "normal",
+    "style": "flat",
+    "title": "クリスタル こうざん",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "💎",
+    "stampName": "クリスタル",
+    "origImage": "assets/poke13/p06_crystal_mine_moto.jpg",
+    "diffImage": "assets/poke13/p06_crystal_mine_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 87.7,
+        "y": 45.2,
+        "rx": 10.5,
+        "ry": 13.4,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 88.6,
+        "y": 11.4,
+        "rx": 8.6,
+        "ry": 8.2,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 64.8,
+        "y": 19.1,
+        "rx": 5.7,
+        "ry": 6.8,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 75.7,
+        "y": 79.3,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 33.2,
+        "y": 82.5,
+        "rx": 4.6,
+        "ry": 4.8,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 23.6,
+        "y": 83.4,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 85.9,
+        "y": 75.5,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 7"
+      }
+    ]
+  },
+  {
+    "id": "p07_sky_ruins",
+    "level": "normal",
+    "style": "flat",
+    "title": "そらの いせき",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "☁️",
+    "stampName": "そら いせき",
+    "origImage": "assets/poke13/p07_sky_ruins_moto.jpg",
+    "diffImage": "assets/poke13/p07_sky_ruins_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 90.2,
+        "y": 41.8,
+        "rx": 5.7,
+        "ry": 5.5,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 47,
+        "y": 69.3,
+        "rx": 4.6,
+        "ry": 5.2,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 80.5,
+        "y": 16.6,
+        "rx": 5,
+        "ry": 4.8,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 28.2,
+        "y": 79.3,
+        "rx": 5,
+        "ry": 4.8,
+        "label": "まちがい 4"
+      }
+    ]
+  },
+  {
+    "id": "p08_coral_temple",
+    "level": "normal",
+    "style": "flat",
+    "title": "さんごの しんでん",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🪸",
+    "stampName": "さんご うみ",
+    "origImage": "assets/poke13/p08_coral_temple_moto.jpg",
+    "diffImage": "assets/poke13/p08_coral_temple_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 7.5,
+        "y": 79.3,
+        "rx": 7.5,
+        "ry": 8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 13.2,
+        "y": 13,
+        "rx": 6.8,
+        "ry": 8,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 54.8,
+        "y": 52.3,
+        "rx": 7.5,
+        "ry": 4.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 62.7,
+        "y": 82.5,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 83.9,
+        "y": 42.5,
+        "rx": 5.7,
+        "ry": 4.6,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "p09_windmill_village",
+    "level": "normal",
+    "style": "flat",
+    "title": "ふうしゃの むら",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🌬️",
+    "stampName": "ふうしゃ",
+    "origImage": "assets/poke13/p09_windmill_village_moto.jpg",
+    "diffImage": "assets/poke13/p09_windmill_village_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 68.9,
+        "y": 64.8,
+        "rx": 18.4,
+        "ry": 13.9,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 46.8,
+        "y": 62.3,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 74.5,
+        "y": 84.8,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 53.2,
+        "y": 8.6,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 28,
+        "y": 90.7,
+        "rx": 6.6,
+        "ry": 4.6,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "p10_sakura_shrine",
+    "level": "normal",
+    "style": "flat",
+    "title": "さくらの じんじゃ",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "⛩️",
+    "stampName": "さくら じんじゃ",
+    "origImage": "assets/poke13/p10_sakura_shrine_moto.jpg",
+    "diffImage": "assets/poke13/p10_sakura_shrine_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 30,
+        "y": 42.7,
+        "rx": 7.3,
+        "ry": 4.6,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 58.4,
+        "y": 92,
+        "rx": 6.1,
+        "ry": 4.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 95.7,
+        "y": 77.5,
+        "rx": 4.6,
+        "ry": 4.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 40,
+        "y": 68.4,
+        "rx": 5,
+        "ry": 4.6,
+        "label": "まちがい 4"
+      }
+    ]
+  },
+  {
+    "id": "p11_treehouse_dusk",
+    "level": "normal",
+    "style": "flat",
+    "title": "ゆうぐれの ツリーハウス",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🌇",
+    "stampName": "ゆうぐれ もり",
+    "origImage": "assets/poke13/p11_treehouse_dusk_moto.jpg",
+    "diffImage": "assets/poke13/p11_treehouse_dusk_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 88.2,
+        "y": 82.3,
+        "rx": 11.4,
+        "ry": 8.2,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 16.8,
+        "y": 26.8,
+        "rx": 7.3,
+        "ry": 7.7,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 91.1,
+        "y": 40.7,
+        "rx": 8.4,
+        "ry": 5.7,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 19.5,
+        "y": 55,
+        "rx": 6.4,
+        "ry": 6.8,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 8.2,
+        "y": 81.8,
+        "rx": 6.4,
+        "ry": 4.6,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "p12_mushroom_night",
+    "level": "normal",
+    "style": "flat",
+    "title": "よるの きのこの もり",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🍄",
+    "stampName": "きのこ もり",
+    "origImage": "assets/poke13/p12_mushroom_night_moto.jpg",
+    "diffImage": "assets/poke13/p12_mushroom_night_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 90.2,
+        "y": 15.5,
+        "rx": 7,
+        "ry": 7.3,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 66.1,
+        "y": 22.7,
+        "rx": 13.9,
+        "ry": 11.4,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 40,
+        "y": 82.7,
+        "rx": 5.5,
+        "ry": 7.7,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 90.2,
+        "y": 35,
+        "rx": 6.1,
+        "ry": 5.9,
+        "label": "まちがい 4"
+      }
+    ]
+  },
+  {
+    "id": "p13_oasis_bazaar",
+    "level": "normal",
+    "style": "flat",
+    "title": "オアシスの いちば",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🌴",
+    "stampName": "オアシス",
+    "origImage": "assets/poke13/p13_oasis_bazaar_moto.jpg",
+    "diffImage": "assets/poke13/p13_oasis_bazaar_chigau.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 54.8,
+        "y": 65,
+        "rx": 6.6,
+        "ry": 7.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 13.2,
+        "y": 61.8,
+        "rx": 5.9,
+        "ry": 4.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 51.4,
+        "y": 78.9,
+        "rx": 5.5,
+        "ry": 4.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 72.7,
+        "y": 73,
+        "rx": 5,
+        "ry": 4.6,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 71.1,
+        "y": 33.6,
+        "rx": 7,
+        "ry": 7.3,
+        "label": "まちがい 5"
       }
     ]
   }

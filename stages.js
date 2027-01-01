@@ -1,10 +1,14 @@
 // 各ステージのデータ定義
+// 新しいステージを追加するときは、editor.html で作ったオブジェクトをこの配列に追加してください。
 // x, y, rx, ry は画像全体に対するパーセント（0〜100）
 const STAGES = [
   {
     id: "stage1",
     title: "いぬの ピクニック",
-    subtitle: "もりの こうえんで たのしい ピクニック！ どこが ちがうかな？",
+    subtitle: "もりの こうえんで たのしい ピクニック！",
+    stampEmoji: "🐶",
+    stampName: "ピクニック いぬ",
+    stampColor: "#ff8a80",
     origImage: "assets/stage1_orig.jpg",
     diffImage: "assets/stage1_diff.jpg",
     differences: [

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>もんだい作成ツール - まちがいさがし ランド</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #f48fb1;
+      --pink-dark: #ec407a;
+      --cream: #fffdf7;
+      --brown: #5d4037;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'M PLUS Rounded 1c', 'Yu Gothic UI', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      padding: 16px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; color: var(--pink-dark); }
+    .lead { margin: 0 0 16px; font-size: 0.92rem; }
+    .panel {
+      background: #ffffff;
+      border: 3px solid #f8bbd0;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; font-weight: 700; }
+    input[type="text"], input[type="number"], select {
+      padding: 7px 10px;
+      border: 2px solid #f8bbd0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: #ffffff;
+      background: var(--pink-dark);
+    }
+    .btn.sub { background: #4fc3f7; }
+    .btn.warn { background: #ffb300; color: #5d4037; }
+    .btn.gray { background: #90a4ae; }
+    .boards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .stage-box {
+      position: relative;
+      border: 3px solid var(--pink);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f5f5f5;
+      aspect-ratio: 1 / 1;
+      cursor: crosshair;
+    }
+    .stage-box img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+    .stage-overlay { position: absolute; inset: 0; pointer-events: none; }
+    .marker {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: 3px solid #ff3b5c;
+      background: rgba(255, 59, 92, 0.16);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 0 4px #b71c1c, 0 0 4px #b71c1c;
+      font-size: 0.95rem;
+    }
+    .diff-list { display: flex; flex-direction: column; gap: 8px; }
+    .diff-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #fff9fb;
+      border: 2px solid #f8bbd0;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+    .diff-item input[type="text"] { flex: 1; min-width: 180px; }
+    textarea {
+      width: 100%;
+      height: 220px;
+      font-family: Consolas, monospace;
+      font-size: 0.84rem;
+      padding: 10px;
+      border: 2px solid #f8bbd0;
+      border-radius: 12px;
+    }
+    @media (max-width: 760px) { .boards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🛠️ もんだい作成ツール（管理者用）</h1>
+    <p class="lead">
+      「もとの え」と「ちがう え」の2枚を選ぶと、間違い箇所を自動検出します。絵をクリックして手動で追加・調整し、下のコードを <code>stages.js</code> に貼り付けるだけで新しいステージが増えます！
+    </p>
+
+    <div class="panel">
+      <div class="row" style="margin-bottom: 10px;">
+        <label class="field">もとの え（画像1）<input type="file" id="file-orig" accept="image/*" /></label>
+        <label class="field">ちがう え（画像2）<input type="file" id="file-diff" accept="image/*" /></label>
+        <button class="btn" id="btn-detect" type="button">✨ まちがいを自動検出</button>
+        <button class="btn gray" id="btn-clear" type="button">マークを全削除</button>
+      </div>
+      <div class="row">
+        <label class="field">ステージID<input type="text" id="meta-id" value="stage2" /></label>
+        <label class="field">タイトル（ひらがな）<input type="text" id="meta-title" value="ねこの ケーキパーティー" /></label>
+        <label class="field">スタンプ絵文字<input type="text" id="meta-emoji" value="🐱" style="width:70px;" /></label>
+        <label class="field">スタンプ名<input type="text" id="meta-stamp" value="パーティー ねこ" /></label>
+        <label class="field">画像パス1<input type="text" id="meta-orig" value="assets/stage2_orig.jpg" /></label>
+        <label class="field">画像パス2<input type="text" id="meta-diff" value="assets/stage2_diff.jpg" /></label>
+      </div>
+    </div>
+
+    <div class="boards">
+      <div class="stage-box" id="box-orig" title="クリックで間違いを追加">
+        <img id="preview-orig" alt="もとの え プレビュー" />
+        <div class="stage-overlay" id="ov-orig"></div>
+      </div>
+      <div class="stage-box" id="box-diff" title="クリックで間違いを追加">
+        <img id="preview-diff" alt="ちがう え プレビュー" />
+        <div class="stage-overlay" id="ov-diff"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 style="margin:0 0 8px; font-size:1.05rem;">間違いリスト（<span id="diff-count">0</span>こ）※絵をクリックでも追加できます</h2>
+      <div id="diff-list" class="diff-list"></div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="justify-content: space-between; margin-bottom: 8px;">
+        <h2 style="margin:0; font-size:1.05rem;">stages.js 用の出力コード</h2>
+        <button class="btn sub" id="btn-copy" type="button">📋 コードをコピー</button>
+      </div>
+      <textarea id="output-code" readonly></textarea>
+    </div>
+  </div>
+
+  <script>
+    let imgOrigEl = document.getElementById("preview-orig");
+    let imgDiffEl = document.getElementById("preview-diff");
+    let ovOrig = document.getElementById("ov-orig");
+    let ovDiff = document.getElementById("ov-diff");
+    let diffs = [];
+
+    function readImageFile(fileInput, targetImg, pathInput) {
+      const file = fileInput.files[0];
+      if (!file) return;
+      pathInput.value = `assets/${file.name}`;
+      const url = URL.createObjectURL(file);
+      targetImg.src = url;
+      renderAll();
+    }
+
+    document.getElementById("file-orig").addEventListener("change", (e) => {
+      readImageFile(e.target, imgOrigEl, document.getElementById("meta-orig"));
+    });
+    document.getElementById("file-diff").addEventListener("change", (e) => {
+      readImageFile(e.target, imgDiffEl, document.getElementById("meta-diff"));
+    });
+
+    ["meta-id", "meta-title", "meta-emoji", "meta-stamp", "meta-orig", "meta-diff"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderOutput);
+    });
+
+    function handleAddClick(e, box) {
+      const rect = box.getBoundingClientRect();
+      const x = +(((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      const y = +(((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+      diffs.push({ id: `diff_${diffs.length + 1}`, x, y, rx: 6.5, ry: 6.5, label: `まちがい ${diffs.length + 1}` });
+      renderAll();
+    }
+
+    document.getElementById("box-orig").addEventListener("click", (e) => handleAddClick(e, e.currentTarget));
+    document.getElementById("box-diff").addEventListener("click", (e) => handleAddClick(e, e.currentTarget));
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      diffs = [];
+      renderAll();
+    });
+
+    // 2枚の画像からピクセル差分を自動検出
+    document.getElementById("btn-detect").addEventListener("click", () => {
+      if (!imgOrigEl.naturalWidth || !imgDiffEl.naturalWidth) {
+        alert("先に「もとの え」と「ちがう え」の両方を選んでください！");
+        return;
+      }
+      const size = 256;
+      const c1 = document.createElement("canvas");
+      const c2 = document.createElement("canvas");
+      c1.width = c2.width = size;
+      c1.height = c2.height = size;
+      const ctx1 = c1.getContext("2d");
+      const ctx2 = c2.getContext("2d");
+      ctx1.drawImage(imgOrigEl, 0, 0, size, size);
+      ctx2.drawImage(imgDiffEl, 0, 0, size, size);
+
+      const d1 = ctx1.getImageData(0, 0, size, size).data;
+      const d2 = ctx2.getImageData(0, 0, size, size).data;
+      const grid = new Uint8Array(size * size);
+
+      for (let i = 0; i < size * size; i++) {
+        const idx = i * 4;
+        const diff = Math.max(
+          Math.abs(d1[idx] - d2[idx]),
+          Math.abs(d1[idx + 1] - d2[idx + 1]),
+          Math.abs(d1[idx + 2] - d2[idx + 2])
+        );
+        if (diff > 40) grid[i] = 1;
+      }
+
+      // 膨張処理（近接する差分をまとめる）
+      const dil = new Uint8Array(size * size);
+      const r = 3;
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          if (grid[y * size + x]) {
+            for (let dy = -r; dy <= r; dy++) {
+              for (let dx = -r; dx <= r; dx++) {
+                const ny = y + dy, nx = x + dx;
+                if (ny >= 0 && ny < size && nx >= 0 && nx < size) {
+                  dil[ny * size + nx] = 1;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // 連結成分抽出
+      const vis = new Uint8Array(size * size);
+      const found = [];
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const start = y * size + x;
+          if (!dil[start] || vis[start]) continue;
+          const q = [start];
+          vis[start] = 1;
+          let minx = x, maxx = x, miny = y, maxy = y, cnt = 0;
+          while (q.length) {
+            const v = q.pop();
+            const cy = Math.floor(v / size), cx = v % size;
+            cnt++;
+            if (cx < minx) minx = cx;
+            if (cx > maxx) maxx = cx;
+            if (cy < miny) miny = cy;
+            if (cy > maxy) maxy = cy;
+            const dirs = [[-1,0],[1,0],[0,-1],[0,1]];
+            for (const [dy, dx] of dirs) {
+              const ny = cy + dy, nx = cx + dx;
+              if (ny >= 0 && ny < size && nx >= 0 && nx < size) {
+                const ni = ny * size + nx;
+                if (dil[ni] && !vis[ni]) { vis[ni] = 1; q.push(ni); }
+              }
+            }
+          }
+          if (cnt >= 45) {
+            const cx = +((((minx + maxx) / 2) / size) * 100).toFixed(1);
+            const cy = +((((miny + maxy) / 2) / size) * 100).toFixed(1);
+            const rx = +Math.max(4.5, (((maxx - minx) / 2) / size) * 100 + 1).toFixed(1);
+            const ry = +Math.max(4.5, (((maxy - miny) / 2) / size) * 100 + 1).toFixed(1);
+            found.push({ cnt, x: cx, y: cy, rx, ry });
+          }
+        }
+      }
+
+      found.sort((a, b) => b.cnt - a.cnt);
+      diffs = found.map((f, idx) => ({
+        id: `diff_${idx + 1}`,
+        x: f.x,
+        y: f.y,
+        rx: f.rx,
+        ry: f.ry,
+        label: `まちがい ${idx + 1}`
+      }));
+      renderAll();
+    });
+
+    function renderAll() {
+      [ovOrig, ovDiff].forEach((ov) => {
+        ov.innerHTML = "";
+        diffs.forEach((d, idx) => {
+          const m = document.createElement("div");
+          m.className = "marker";
+          m.textContent = idx + 1;
+          m.style.left = `${d.x}%`;
+          m.style.top = `${d.y}%`;
+          m.style.width = `${d.rx * 2}%`;
+          m.style.height = `${d.ry * 2}%`;
+          ov.appendChild(m);
+        });
+      });
+
+      document.getElementById("diff-count").textContent = diffs.length;
+      const list = document.getElementById("diff-list");
+      list.innerHTML = "";
+      diffs.forEach((d, idx) => {
+        const row = document.createElement("div");
+        row.className = "diff-item";
+        row.innerHTML = `
+          <strong>#${idx + 1}</strong>
+          <span>(${d.x}%, ${d.y}%)</span>
+          <label>よこ半径 <input type="number" step="0.5" value="${d.rx}" style="width:62px;" data-k="rx" /></label>
+          <label>たて半径 <input type="number" step="0.5" value="${d.ry}" style="width:62px;" data-k="ry" /></label>
+          <input type="text" value="${d.label}" placeholder="せつめい（ひらがな）" data-k="label" />
+          <button class="btn gray" type="button">削除</button>
+        `;
+        row.querySelectorAll("input").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const k = inp.dataset.k;
+            d[k] = k === "label" ? inp.value : parseFloat(inp.value) || 5;
+            renderMarkersOnly();
+            renderOutput();
+          });
+        });
+        row.querySelector("button").addEventListener("click", () => {
+          diffs.splice(idx, 1);
+          renderAll();
+        });
+        list.appendChild(row);
+      });
+
+      renderOutput();
+    }
+
+    function renderMarkersOnly() {
+      [ovOrig, ovDiff].forEach((ov) => {
+        ov.innerHTML = "";
+        diffs.forEach((d, idx) => {
+          const m = document.createElement("div");
+          m.className = "marker";
+          m.textContent = idx + 1;
+          m.style.left = `${d.x}%`;
+          m.style.top = `${d.y}%`;
+          m.style.width = `${d.rx * 2}%`;
+          m.style.height = `${d.ry * 2}%`;
+          ov.appendChild(m);
+        });
+      });
+    }
+
+    function renderOutput() {
+      const obj = {
+        id: document.getElementById("meta-id").value.trim() || "stage2",
+        title: document.getElementById("meta-title").value.trim() || "あたらしい ステージ",
+        subtitle: "どこが ちがうかな？",
+        stampEmoji: document.getElementById("meta-emoji").value.trim() || "⭐",
+        stampName: document.getElementById("meta-stamp").value.trim() || "スタンプ",
+        origImage: document.getElementById("meta-orig").value.trim(),
+        diffImage: document.getElementById("meta-diff").value.trim(),
+        differences: diffs
+      };
+      document.getElementById("output-code").value = JSON.stringify(obj, null, 2) + ",";
+    }
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const text = document.getElementById("output-code").value;
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById("btn-copy");
+      btn.textContent = "✅ コピーしました！";
+      setTimeout(() => { btn.textContent = "📋 コードをコピー"; }, 1800);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>

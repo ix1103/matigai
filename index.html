@@ -3,89 +3,185 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>まちがいさがしで あそぼう！</title>
+  <title>まちがいさがし ランド</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="top-banner">
-    <div class="top-banner-inner">
-      <div class="title-group">
-        <h1 class="app-title">まちがいさがしで あそぼう！</h1>
-        <p class="app-subtitle" id="stage-subtitle">どこが ちがうかな？</p>
+  <!-- ① タイトル画面 -->
+  <section id="screen-title" class="screen title-screen">
+    <div class="title-card">
+      <div class="floating-icons" aria-hidden="true">
+        <span>🐶</span><span>🐱</span><span>🐻</span><span>🐰</span>
       </div>
-      <div class="controls-group">
-        <button id="btn-hint" class="pill-btn hint-btn" type="button" aria-label="ヒントをみる">
-          <span class="btn-icon">💡</span>
-          <span>ヒント</span>
+      <p class="title-kicker">どこが ちがうかな？</p>
+      <h1 class="main-logo">まちがいさがし<br />ランド</h1>
+
+      <div class="title-stamp-pill" id="title-stamp-pill">
+        <span>💮</span>
+        <span id="title-stamp-count">あつめた スタンプ：0 / 1</span>
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start-game" class="mega-btn play-btn" type="button">
+          <span>▶</span> あそぶ！
         </button>
-        <button id="btn-sound" class="pill-btn sound-btn" type="button" aria-pressed="true" aria-label="おとの オン・オフ">
-          <span class="btn-icon" id="sound-icon">🔊</span>
-          <span id="sound-label">おと オン</span>
+        <button id="btn-open-stamps-from-title" class="mega-btn stamp-btn" type="button">
+          <span>💮</span> スタンプちょう
         </button>
-        <button id="btn-reset" class="pill-btn reset-btn" type="button" aria-label="もういちど あそぶ">
-          <span class="btn-icon">🔄</span>
-          <span>やりなおす</span>
+      </div>
+
+      <div class="title-sub-actions">
+        <button id="btn-sound-title" class="pill-btn sound-btn" type="button" aria-pressed="true">
+          <span class="btn-icon sound-icon-sync">🔊</span>
+          <span class="sound-label-sync">おと オン</span>
         </button>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="game-container">
-    <!-- ステージ切り替え（2ステージ以上で表示） -->
-    <nav id="stage-nav" class="stage-nav hidden" aria-label="ステージをえらぶ"></nav>
-
-    <!-- ステータスバー -->
-    <section class="status-bar" aria-live="polite">
-      <p class="instruction-text" id="instruction-text">
-        まちがいを あと <span id="remaining-count" class="count-number">7</span> こ みつけて タップしよう！
-      </p>
-      <div class="progress-dots" id="progress-dots" aria-label="みつけた かず"></div>
-    </section>
-
-    <!-- 2枚の絵 -->
-    <section class="boards-wrapper">
-      <div class="picture-card">
-        <div class="picture-header">もとの え</div>
-        <div class="picture-stage" id="stage-orig" role="button" tabindex="0" aria-label="もとの え をタップして まちがいを みつける">
-          <img id="img-orig" src="" alt="もとの え" draggable="false" />
-          <div class="overlay-layer" id="overlay-orig"></div>
+  <!-- ② ステージえらび画面 -->
+  <section id="screen-select" class="screen hidden">
+    <header class="top-banner">
+      <div class="top-banner-inner">
+        <div class="nav-left">
+          <button id="btn-back-title" class="pill-btn back-btn" type="button">🏠 タイトル</button>
+          <h2 class="banner-title">ステージを えらぼう！</h2>
+        </div>
+        <div class="controls-group">
+          <button id="btn-open-stamps-from-select" class="pill-btn stamp-mini-btn" type="button">
+            <span>💮</span> スタンプちょう
+          </button>
+          <button id="btn-sound-select" class="pill-btn sound-btn" type="button" aria-pressed="true">
+            <span class="btn-icon sound-icon-sync">🔊</span>
+            <span class="sound-label-sync">おと オン</span>
+          </button>
         </div>
       </div>
+    </header>
 
-      <div class="picture-card">
-        <div class="picture-header">ちがう え</div>
-        <div class="picture-stage" id="stage-diff" role="button" tabindex="0" aria-label="ちがう え をタップして まちがいを みつける">
-          <img id="img-diff" src="" alt="ちがう え" draggable="false" />
-          <div class="overlay-layer" id="overlay-diff"></div>
+    <main class="page-container">
+      <div id="stage-grid" class="stage-grid"></div>
+    </main>
+  </section>
+
+  <!-- ③ プレイ画面 -->
+  <section id="screen-play" class="screen hidden">
+    <header class="top-banner compact-banner">
+      <div class="top-banner-inner">
+        <div class="nav-left">
+          <button id="btn-back-select" class="pill-btn back-btn" type="button">◀ えらぶ</button>
+          <h2 id="play-stage-title" class="banner-title">いぬの ピクニック</h2>
+        </div>
+        <div class="controls-group">
+          <button id="btn-hint" class="pill-btn hint-btn" type="button">
+            <span class="btn-icon">💡</span><span>ヒント</span>
+          </button>
+          <button id="btn-sound-play" class="pill-btn sound-btn" type="button" aria-pressed="true">
+            <span class="btn-icon sound-icon-sync">🔊</span>
+            <span class="sound-label-sync">おと オン</span>
+          </button>
+          <button id="btn-reset" class="pill-btn reset-btn" type="button">
+            <span class="btn-icon">🔄</span><span>はじめから</span>
+          </button>
         </div>
       </div>
-    </section>
+    </header>
 
-    <!-- みつけたメッセージ -->
-    <section class="feedback-bar" aria-live="polite">
-      <div id="feedback-message" class="feedback-message">
-        どっちの えを タップしても だいじょうぶだよ！
+    <main class="game-container">
+      <!-- ステータスバー -->
+      <section class="status-bar" aria-live="polite">
+        <p class="instruction-text" id="instruction-text">
+          あと <span class="count-number">7</span> こ みつけよう！
+        </p>
+        <div class="progress-dots" id="progress-dots" aria-label="みつけた かず"></div>
+      </section>
+
+      <!-- 2枚の絵 -->
+      <section class="boards-wrapper">
+        <div class="picture-card">
+          <div class="picture-header">もとの え</div>
+          <div class="picture-stage" id="stage-orig" role="button" tabindex="0" aria-label="もとの え をタップ">
+            <img id="img-orig" src="" alt="もとの え" draggable="false" />
+            <div class="overlay-layer" id="overlay-orig"></div>
+          </div>
+        </div>
+
+        <div class="picture-card">
+          <div class="picture-header">ちがう え</div>
+          <div class="picture-stage" id="stage-diff" role="button" tabindex="0" aria-label="ちがう え をタップ">
+            <img id="img-diff" src="" alt="ちがう え" draggable="false" />
+            <div class="overlay-layer" id="overlay-diff"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- おうえんメッセージ -->
+      <section class="feedback-bar" aria-live="polite">
+        <div class="cheer-box">
+          <span class="cheer-avatar" id="cheer-avatar" aria-hidden="true">🐶</span>
+          <div id="feedback-message" class="feedback-message">
+            どっちの えを タップしても だいじょうぶだよ！
+          </div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ④ スタンプちょう画面 -->
+  <section id="screen-stamps" class="screen hidden">
+    <header class="top-banner">
+      <div class="top-banner-inner">
+        <div class="nav-left">
+          <button id="btn-stamps-back" class="pill-btn back-btn" type="button">◀ もどる</button>
+          <h2 class="banner-title">ごほうび スタンプちょう</h2>
+        </div>
+        <div class="controls-group">
+          <button id="btn-sound-stamps" class="pill-btn sound-btn" type="button" aria-pressed="true">
+            <span class="btn-icon sound-icon-sync">🔊</span>
+            <span class="sound-label-sync">おと オン</span>
+          </button>
+        </div>
       </div>
-    </section>
-  </main>
+    </header>
 
-  <!-- クリアお祝いモーダル -->
+    <main class="page-container">
+      <div class="stamp-book">
+        <div class="stamp-book-header">
+          <p class="stamp-book-lead" id="stamp-book-lead">スタンプを ぜんぶ あつめよう！</p>
+        </div>
+        <div id="stamp-grid" class="stamp-grid"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- クリア＆スタンプ獲得モーダル -->
   <div id="clear-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-title">
     <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
     <div class="modal-card">
       <div class="hanamaru-badge" aria-hidden="true">💮</div>
       <h2 id="clear-title" class="clear-title">すごい！ ぜんぶ みつけたね！</h2>
-      <p id="clear-desc" class="clear-desc">よく がんばりました！ はなまるだよ！</p>
+
+      <div class="reward-stamp-box" id="reward-stamp-box">
+        <p class="reward-label">ごほうび スタンプ ゲット！</p>
+        <div class="reward-stamp-circle" id="reward-stamp-circle">
+          <span id="reward-stamp-emoji">🐶</span>
+        </div>
+        <p class="reward-stamp-name" id="reward-stamp-name">ピクニック いぬ</p>
+      </div>
+
       <div class="found-list-box">
         <p class="found-list-heading">みつけた まちがい</p>
         <ul id="found-summary-list" class="found-summary-list"></ul>
       </div>
+
       <div class="modal-actions">
+        <button id="btn-next-stage" class="big-btn next-btn hidden" type="button">つぎの ステージへ ▶</button>
+        <button id="btn-modal-select" class="big-btn select-btn" type="button">ステージを えらぶ</button>
+        <button id="btn-modal-stamps" class="big-btn stamp-modal-btn" type="button">💮 スタンプちょう</button>
         <button id="btn-play-again" class="big-btn primary-btn" type="button">もういちど あそぶ</button>
-        <button id="btn-next-stage" class="big-btn next-btn hidden" type="button">つぎの もんだいへ ▶</button>
       </div>
     </div>
   </div>

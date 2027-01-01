@@ -60,7 +60,7 @@ h1, h2, h3, p, button {
   background: rgba(255, 255, 255, 0.96);
   border: 6px solid var(--pink-main);
   border-radius: 34px;
-  padding: 30px 24px 26px;
+  padding: clamp(20px, 5vw, 30px) clamp(14px, 4.5vw, 24px) 24px;
   text-align: center;
   box-shadow: 0 14px 32px rgba(236, 64, 122, 0.18);
 }
@@ -87,17 +87,18 @@ h1, h2, h3, p, button {
 }
 
 .title-kicker {
-  margin: 0 0 4px;
-  font-size: 1rem;
+  margin: 0 0 6px;
+  font-size: clamp(0.85rem, 3.6vw, 1.05rem);
   font-weight: 800;
   color: #ad1457;
+  white-space: nowrap;
 }
 
 .main-logo {
   margin: 0 0 16px;
-  font-size: clamp(2rem, 7vw, 3rem);
+  font-size: clamp(1.45rem, 6.8vw, 2.85rem);
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.24;
   color: #ff5c8d;
   text-shadow:
     -3px -3px 0 #ffffff,
@@ -105,20 +106,26 @@ h1, h2, h3, p, button {
     -3px  3px 0 #ffffff,
      3px  3px 0 #ffffff,
      0px  5px 0 #f8bbd0;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
+}
+
+.main-logo .logo-line {
+  display: block;
+  white-space: nowrap;
 }
 
 .title-stamp-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: #fff8e1;
   border: 3px solid #ffd54f;
   border-radius: 999px;
-  padding: 6px 18px;
+  padding: 6px 14px;
   font-weight: 800;
-  font-size: 1rem;
-  margin-bottom: 22px;
+  font-size: clamp(0.82rem, 3.5vw, 1rem);
+  white-space: nowrap;
+  margin-bottom: 20px;
 }
 
 .title-actions {
@@ -132,14 +139,15 @@ h1, h2, h3, p, button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 16px 24px;
+  padding: clamp(12px, 3.5vw, 16px) 16px;
   border-radius: 999px;
   border: 4px solid #ffffff;
   font-family: inherit;
-  font-size: 1.35rem;
+  font-size: clamp(1rem, 4.8vw, 1.35rem);
   font-weight: 800;
+  white-space: nowrap;
   color: #ffffff;
   cursor: pointer;
   box-shadow: 0 6px 0 rgba(93, 64, 55, 0.2);
@@ -1009,7 +1017,10 @@ h1, h2, h3, p, button {
   }
 
   .banner-title {
-    font-size: clamp(0.84rem, 3.8vw, 1.05rem);
+    font-size: clamp(0.82rem, 3.6vw, 1.02rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .controls-group {

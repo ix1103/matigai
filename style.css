@@ -1,0 +1,538 @@
+:root {
+  --pink-main: #f48fb1;
+  --pink-dark: #ec407a;
+  --pink-light: #fce4ec;
+  --pink-check: #f8bbd0;
+  --cream-bg: #fffdf7;
+  --brown-text: #5d4037;
+  --brown-line: #6d4c41;
+  --yellow-accent: #ffd54f;
+  --blue-accent: #4fc3f7;
+  --green-accent: #81c784;
+  --red-mark: #ff3b5c;
+  --shadow-soft: 0 6px 18px rgba(93, 64, 55, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Rounded Mplus 1c', 'Yu Gothic UI', sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--brown-text);
+  min-height: 100vh;
+}
+
+/* 上部パステルチェックバナー（学習プリント風） */
+.top-banner {
+  background-color: #f9c5d5;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.35) 50%, transparent 50%);
+  background-size: 28px 28px;
+  border-bottom: 4px solid #f48fb1;
+  padding: 12px 18px;
+}
+
+.top-banner-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow:
+    -2px -2px 0 #d85a84,
+     2px -2px 0 #d85a84,
+    -2px  2px 0 #d85a84,
+     2px  2px 0 #d85a84,
+     0px  3px 0 #d85a84;
+  letter-spacing: 0.04em;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #7b3f52;
+  background: rgba(255, 255, 255, 0.8);
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 3px solid #ffffff;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--brown-text);
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(93, 64, 55, 0.18);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.pill-btn:hover {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.pill-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(93, 64, 55, 0.18);
+}
+
+.hint-btn {
+  background-color: #ffe082;
+}
+
+.sound-btn {
+  background-color: #b3e5fc;
+}
+
+.sound-btn[aria-pressed="false"] {
+  background-color: #e0e0e0;
+  color: #757575;
+}
+
+.reset-btn {
+  background-color: #ffffff;
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* メインエリア */
+.game-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 16px 28px;
+}
+
+.stage-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.stage-tab {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 2px solid var(--pink-main);
+  background: #ffffff;
+  color: var(--brown-text);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.stage-tab.active {
+  background: var(--pink-main);
+  color: #ffffff;
+}
+
+/* ステータスバー */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #ffffff;
+  border: 3px solid var(--pink-check);
+  border-radius: 20px;
+  padding: 10px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.instruction-text {
+  margin: 0;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 700;
+}
+
+.count-number {
+  display: inline-block;
+  color: var(--red-mark);
+  font-size: 1.45em;
+  font-weight: 800;
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.progress-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px dashed #f48fb1;
+  background: #fff5f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s;
+}
+
+.progress-dot.found {
+  border: 3px solid var(--red-mark);
+  background: #ffebee;
+  transform: scale(1.1);
+}
+
+.progress-dot.found::after {
+  content: "★";
+  color: var(--red-mark);
+  font-size: 0.95rem;
+}
+
+/* 2枚のイラストボード */
+.boards-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.picture-card {
+  background: #ffffff;
+  border: 4px solid var(--pink-main);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.picture-header {
+  background: var(--pink-main);
+  color: #ffffff;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 7px 12px;
+  letter-spacing: 0.12em;
+}
+
+.picture-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f5f5f5;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.picture-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.overlay-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 見つけたときの赤い〇マーカー */
+.found-circle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 5px solid var(--red-mark);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.85),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.75);
+  animation: popCircle 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes popCircle {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ヒントのキラキラ枠 */
+.hint-ring {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 5px dashed #ffb300;
+  border-radius: 50%;
+  background: rgba(255, 235, 59, 0.22);
+  box-shadow: 0 0 18px rgba(255, 193, 7, 0.85);
+  animation: hintPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.14);
+    opacity: 1;
+  }
+}
+
+/* 誤タップ時のやさしい「×」 */
+.miss-mark {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #78909c;
+  text-shadow: 0 0 6px #ffffff, 0 0 6px #ffffff;
+  animation: missFade 0.65s ease-out forwards;
+}
+
+@keyframes missFade {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-55%, -50%) scale(1.1);
+  }
+  50% {
+    transform: translate(-45%, -50%) scale(1.05);
+  }
+  100% {
+    transform: translate(-50%, -70%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* フィードバックバー */
+.feedback-bar {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.feedback-message {
+  display: inline-block;
+  background: #fff8e1;
+  border: 3px solid #ffe082;
+  border-radius: 999px;
+  padding: 8px 22px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brown-text);
+  box-shadow: 0 3px 10px rgba(93, 64, 55, 0.08);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.feedback-message.good {
+  background: #fce4ec;
+  border-color: var(--pink-main);
+  color: #ad1457;
+}
+
+.feedback-message.hint {
+  background: #fff9c4;
+  border-color: #ffca28;
+  color: #6d4c41;
+}
+
+/* クリアモーダル */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(93, 64, 55, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 100;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 101;
+}
+
+.modal-card {
+  position: relative;
+  z-index: 102;
+  width: 100%;
+  max-width: 460px;
+  background: #ffffff;
+  border: 6px solid var(--pink-main);
+  border-radius: 28px;
+  padding: 24px 22px;
+  text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.hanamaru-badge {
+  font-size: 4.2rem;
+  line-height: 1;
+  margin-bottom: 6px;
+  animation: hanamaruBounce 1.2s ease-in-out infinite;
+}
+
+@keyframes hanamaruBounce {
+  0%, 100% { transform: scale(1) rotate(-4deg); }
+  50% { transform: scale(1.1) rotate(4deg); }
+}
+
+.clear-title {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--pink-dark);
+}
+
+.clear-desc {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.found-list-box {
+  background: #fff9fb;
+  border: 2px solid var(--pink-check);
+  border-radius: 16px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.found-list-heading {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ad1457;
+  text-align: center;
+}
+
+.found-summary-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.big-btn {
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.16);
+  transition: transform 0.12s ease;
+}
+
+.big-btn:active {
+  transform: translateY(2px);
+}
+
+.primary-btn {
+  background: var(--pink-main);
+  color: #ffffff;
+}
+
+.next-btn {
+  background: #4fc3f7;
+  color: #ffffff;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* スマホ・縦長タブレット対応 */
+@media (max-width: 780px) {
+  .boards-wrapper {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+    gap: 14px;
+  }
+
+  .status-bar {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .top-banner-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .title-group {
+    align-items: center;
+  }
+}

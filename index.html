@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>まちがいさがしで あそぼう！</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-banner">
+    <div class="top-banner-inner">
+      <div class="title-group">
+        <h1 class="app-title">まちがいさがしで あそぼう！</h1>
+        <p class="app-subtitle" id="stage-subtitle">どこが ちがうかな？</p>
+      </div>
+      <div class="controls-group">
+        <button id="btn-hint" class="pill-btn hint-btn" type="button" aria-label="ヒントをみる">
+          <span class="btn-icon">💡</span>
+          <span>ヒント</span>
+        </button>
+        <button id="btn-sound" class="pill-btn sound-btn" type="button" aria-pressed="true" aria-label="おとの オン・オフ">
+          <span class="btn-icon" id="sound-icon">🔊</span>
+          <span id="sound-label">おと オン</span>
+        </button>
+        <button id="btn-reset" class="pill-btn reset-btn" type="button" aria-label="もういちど あそぶ">
+          <span class="btn-icon">🔄</span>
+          <span>やりなおす</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="game-container">
+    <!-- ステージ切り替え（2ステージ以上で表示） -->
+    <nav id="stage-nav" class="stage-nav hidden" aria-label="ステージをえらぶ"></nav>
+
+    <!-- ステータスバー -->
+    <section class="status-bar" aria-live="polite">
+      <p class="instruction-text" id="instruction-text">
+        まちがいを あと <span id="remaining-count" class="count-number">7</span> こ みつけて タップしよう！
+      </p>
+      <div class="progress-dots" id="progress-dots" aria-label="みつけた かず"></div>
+    </section>
+
+    <!-- 2枚の絵 -->
+    <section class="boards-wrapper">
+      <div class="picture-card">
+        <div class="picture-header">もとの え</div>
+        <div class="picture-stage" id="stage-orig" role="button" tabindex="0" aria-label="もとの え をタップして まちがいを みつける">
+          <img id="img-orig" src="" alt="もとの え" draggable="false" />
+          <div class="overlay-layer" id="overlay-orig"></div>
+        </div>
+      </div>
+
+      <div class="picture-card">
+        <div class="picture-header">ちがう え</div>
+        <div class="picture-stage" id="stage-diff" role="button" tabindex="0" aria-label="ちがう え をタップして まちがいを みつける">
+          <img id="img-diff" src="" alt="ちがう え" draggable="false" />
+          <div class="overlay-layer" id="overlay-diff"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- みつけたメッセージ -->
+    <section class="feedback-bar" aria-live="polite">
+      <div id="feedback-message" class="feedback-message">
+        どっちの えを タップしても だいじょうぶだよ！
+      </div>
+    </section>
+  </main>
+
+  <!-- クリアお祝いモーダル -->
+  <div id="clear-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+    <div class="modal-card">
+      <div class="hanamaru-badge" aria-hidden="true">💮</div>
+      <h2 id="clear-title" class="clear-title">すごい！ ぜんぶ みつけたね！</h2>
+      <p id="clear-desc" class="clear-desc">よく がんばりました！ はなまるだよ！</p>
+      <div class="found-list-box">
+        <p class="found-list-heading">みつけた まちがい</p>
+        <ul id="found-summary-list" class="found-summary-list"></ul>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-play-again" class="big-btn primary-btn" type="button">もういちど あそぶ</button>
+        <button id="btn-next-stage" class="big-btn next-btn hidden" type="button">つぎの もんだいへ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="stages.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

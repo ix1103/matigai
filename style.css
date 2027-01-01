@@ -24,6 +24,13 @@ html, body {
   background-color: var(--cream-bg);
   color: var(--brown-text);
   min-height: 100vh;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+h1, h2, h3, p, button {
+  text-wrap: balance;
 }
 
 .hidden {
@@ -252,9 +259,10 @@ html, body {
 
 .banner-title {
   margin: 0;
-  font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+  font-size: clamp(0.92rem, 3.2vw, 1.45rem);
   font-weight: 800;
   color: #ffffff;
+  line-height: 1.2;
   text-shadow:
     -2px -2px 0 #d85a84,
      2px -2px 0 #d85a84,
@@ -437,19 +445,20 @@ html, body {
 }
 
 .stage-card-title {
-  margin: 0 0 4px;
-  font-size: 1.15rem;
+  margin: 0 0 2px;
+  font-size: clamp(0.86rem, 2.8vw, 1.12rem);
   font-weight: 800;
+  line-height: 1.3;
 }
 
 .stage-card-meta {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: clamp(0.74rem, 2.2vw, 0.88rem);
   font-weight: 700;
   color: #8d6e63;
 }
 
-/* ========== ③ プレイ画面（全デバイス1画面フィット） ========== */
+/* ========== ③ プレイ画面（絵を大きく横幅いっぱいに） ========== */
 #screen-play {
   height: 100dvh;
   display: flex;
@@ -462,13 +471,13 @@ html, body {
   flex: 1;
   min-height: 0;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1480px;
   margin: 0 auto;
-  padding: 8px 12px 10px;
+  padding: 6px 10px 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
 }
 
 .status-bar {
@@ -531,7 +540,7 @@ html, body {
   font-size: 0.86rem;
 }
 
-/* デフォルト：サイズはJS（layoutBoards）で実測領域から1px単位で自動計算 */
+/* デフォルト：横長画面では2枚を左右いっぱいに大きく並べる */
 .boards-wrapper {
   flex: 1;
   min-height: 0;
@@ -540,33 +549,38 @@ html, body {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   overflow: hidden;
 }
 
 .boards-wrapper.is-portrait {
+  flex: none;
   flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
   gap: 8px;
+  overflow: visible;
 }
 
 .picture-card {
-  width: var(--board-w, 300px);
+  width: var(--board-w, 100%);
   flex-shrink: 0;
   background: #ffffff;
   border: 4px solid var(--pink-main);
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
 }
 
 .boards-wrapper.is-portrait .picture-card {
+  width: 100%;
   border-width: 3px;
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 .boards-wrapper.is-portrait .picture-header {
-  font-size: 0.78rem;
-  padding: 2px 8px;
+  font-size: clamp(0.82rem, 3vw, 0.96rem);
+  padding: 3px 8px;
 }
 
 .picture-header {
@@ -955,6 +969,28 @@ html, body {
 
 /* ========== デバイス別レスポンシブ最適化 ========== */
 
+/* 縦長画面（スマホ縦・タブレット縦）：絵を横幅いっぱいに大きく表示し、ステータスバーを上部追従 */
+@media (orientation: portrait) {
+  #screen-play {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .game-container {
+    padding: 4px 4px 16px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+
+  .status-bar {
+    position: sticky;
+    top: 4px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+  }
+}
+
 /* スマホ（幅 640px 以下） */
 @media (max-width: 640px) {
   .top-banner {
@@ -973,10 +1009,7 @@ html, body {
   }
 
   .banner-title {
-    font-size: 0.9rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: clamp(0.84rem, 3.8vw, 1.05rem);
   }
 
   .controls-group {
@@ -987,7 +1020,7 @@ html, body {
 
   .pill-btn {
     padding: 5px 8px;
-    font-size: 0.78rem;
+    font-size: clamp(0.74rem, 3vw, 0.84rem);
     border-width: 2px;
     gap: 3px;
     white-space: nowrap;
@@ -1000,29 +1033,24 @@ html, body {
 
   .big-icon-btn {
     padding: 5px 10px;
-    font-size: 0.8rem;
+    font-size: clamp(0.76rem, 3.1vw, 0.86rem);
   }
 
   .sound-label-sync {
     display: none;
   }
 
-  .game-container {
-    padding: 5px 8px 6px;
-    gap: 5px;
-  }
-
   .status-bar {
     flex-wrap: nowrap;
     justify-content: space-between;
-    padding: 4px 10px;
+    padding: 5px 10px;
     border-radius: 14px;
     border-width: 2px;
     gap: 6px;
   }
 
   .instruction-text {
-    font-size: 0.84rem;
+    font-size: clamp(0.78rem, 3.4vw, 0.94rem);
     white-space: nowrap;
   }
 
@@ -1032,54 +1060,46 @@ html, body {
   }
 
   .progress-dot {
-    width: 18px;
-    height: 18px;
+    width: clamp(16px, 4.4vw, 20px);
+    height: clamp(16px, 4.4vw, 20px);
     border-width: 2px;
   }
 
   .progress-dot.found::after {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
   .feedback-bar {
-    margin-top: 0;
+    margin-top: 2px;
+    padding: 0 4px;
   }
 
   .cheer-avatar {
-    width: 30px;
-    height: 30px;
-    font-size: 1.2rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.25rem;
     border-width: 2px;
   }
 
   .feedback-message {
-    font-size: 0.78rem;
-    padding: 4px 10px;
+    font-size: clamp(0.78rem, 3.3vw, 0.9rem);
+    padding: 5px 12px;
     border-width: 2px;
   }
 
   /* スマホではステージ一覧を2列・スタンプ帳を3列で見やすく */
   .stage-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
 
   .stage-card-body {
-    padding: 8px 8px 10px;
-  }
-
-  .stage-card-title {
-    font-size: 0.9rem;
-    line-height: 1.3;
-  }
-
-  .stage-card-meta {
-    font-size: 0.76rem;
+    padding: 7px 8px 9px;
   }
 
   .stamp-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
   }
 
   .stamp-circle {
@@ -1089,13 +1109,13 @@ html, body {
   }
 
   .level-tabs {
-    gap: 6px;
+    gap: 5px;
     margin-bottom: 12px;
   }
 
   .level-tab {
     padding: 6px 10px;
-    font-size: 0.8rem;
+    font-size: clamp(0.76rem, 3.2vw, 0.88rem);
     border-width: 2px;
   }
 }

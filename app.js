@@ -201,31 +201,30 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  // どのデバイス・画面比率でも2枚の絵が重ならず最大サイズで1画面に収まるよう自動計算
+  // 縦長画面は絵を横幅いっぱいに大きく、横長画面は左右2枚を画面いっぱいに自動計算
   function layoutBoards() {
     if (!boardsWrapper || currentScreen !== "play") return;
+    const isPortrait = window.innerHeight > window.innerWidth;
+    boardsWrapper.classList.toggle("is-portrait", isPortrait);
+
+    if (isPortrait) {
+      // 縦画面では横幅いっぱい（CSSの width: 100% を使用）
+      boardsWrapper.style.removeProperty("--board-w");
+      return;
+    }
+
     const availW = boardsWrapper.clientWidth;
     const availH = boardsWrapper.clientHeight;
     if (availW <= 0 || availH <= 0) return;
 
-    const isPortrait = availH > availW;
-    boardsWrapper.classList.toggle("is-portrait", isPortrait);
-
     const headerEl = boardsWrapper.querySelector(".picture-header");
-    const headerH = headerEl ? headerEl.offsetHeight : 24;
-    const borderPx = isPortrait ? 6 : 8;
-    const gapPx = isPortrait ? 8 : 14;
+    const headerH = headerEl ? headerEl.offsetHeight : 26;
+    const borderPx = 8;
+    const gapPx = 10;
 
-    let maxW;
-    if (isPortrait) {
-      const maxHPerCard = (availH - gapPx) / 2 - headerH - borderPx;
-      maxW = Math.min(availW - 4, maxHPerCard, 520);
-    } else {
-      const maxWPerCard = (availW - gapPx) / 2 - borderPx;
-      const maxHPerCard = availH - headerH - borderPx - 4;
-      maxW = Math.min(maxWPerCard, maxHPerCard, 560);
-    }
-    const finalW = Math.max(120, Math.floor(maxW));
+    const maxWPerCard = (availW - gapPx) / 2;
+    const maxHPerCard = availH - headerH - borderPx - 2;
+    const finalW = Math.max(160, Math.floor(Math.min(maxWPerCard, maxHPerCard, 720)));
     boardsWrapper.style.setProperty("--board-w", `${finalW}px`);
   }
 

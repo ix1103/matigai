@@ -233,6 +233,12 @@
     new ResizeObserver(() => layoutBoards()).observe(boardsWrapper);
   }
   window.addEventListener("resize", layoutBoards);
+  window.addEventListener("orientationchange", () => setTimeout(layoutBoards, 120));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", layoutBoards);
+  }
+  imgOrig.addEventListener("load", layoutBoards);
+  imgDiff.addEventListener("load", layoutBoards);
 
   function getEarnedCount() {
     return STAGES.filter((st) => Boolean(clearedStages[st.id])).length;

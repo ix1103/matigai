@@ -29,6 +29,7 @@
   const playStageTitle = document.getElementById("play-stage-title");
   const instructionTextEl = document.getElementById("instruction-text");
   const progressDotsEl = document.getElementById("progress-dots");
+  const boardsWrapper = document.querySelector(".boards-wrapper");
   const imgOrig = document.getElementById("img-orig");
   const imgDiff = document.getElementById("img-diff");
   const stageOrig = document.getElementById("stage-orig");
@@ -196,8 +197,42 @@
     if (name === "title") renderTitle();
     if (name === "select") renderStageSelect();
     if (name === "stamps") renderStampBook();
+    if (name === "play") requestAnimationFrame(layoutBoards);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
+
+  // どのデバイス・画面比率でも2枚の絵が重ならず最大サイズで1画面に収まるよう自動計算
+  function layoutBoards() {
+    if (!boardsWrapper || currentScreen !== "play") return;
+    const availW = boardsWrapper.clientWidth;
+    const availH = boardsWrapper.clientHeight;
+    if (availW <= 0 || availH <= 0) return;
+
+    const isPortrait = availH > availW;
+    boardsWrapper.classList.toggle("is-portrait", isPortrait);
+
+    const headerEl = boardsWrapper.querySelector(".picture-header");
+    const headerH = headerEl ? headerEl.offsetHeight : 24;
+    const borderPx = isPortrait ? 6 : 8;
+    const gapPx = isPortrait ? 8 : 14;
+
+    let maxW;
+    if (isPortrait) {
+      const maxHPerCard = (availH - gapPx) / 2 - headerH - borderPx;
+      maxW = Math.min(availW - 4, maxHPerCard, 520);
+    } else {
+      const maxWPerCard = (availW - gapPx) / 2 - borderPx;
+      const maxHPerCard = availH - headerH - borderPx - 4;
+      maxW = Math.min(maxWPerCard, maxHPerCard, 560);
+    }
+    const finalW = Math.max(120, Math.floor(maxW));
+    boardsWrapper.style.setProperty("--board-w", `${finalW}px`);
+  }
+
+  if (typeof ResizeObserver !== "undefined" && boardsWrapper) {
+    new ResizeObserver(() => layoutBoards()).observe(boardsWrapper);
+  }
+  window.addEventListener("resize", layoutBoards);
 
   function getEarnedCount() {
     return STAGES.filter((st) => Boolean(clearedStages[st.id])).length;
@@ -243,9 +278,11 @@
           ${isCleared ? `<span class="stage-clear-badge">💮 はなまる</span>` : ""}
         </div>
         <div class="stage-card-body">
-          <span class="stage-card-num">${idx + 1}</span>
-          <span class="level-badge ${lv}">${LEVEL_LABELS[lv] || ""}</span>
-          ${styleTag}
+          <div class="stage-card-badges">
+            <span class="stage-card-num">${idx + 1}</span>
+            <span class="level-badge ${lv}">${LEVEL_LABELS[lv] || ""}</span>
+            ${styleTag}
+          </div>
           <h3 class="stage-card-title">${st.stampEmoji || "⭐"} ${st.title}</h3>
           <p class="stage-card-meta">★ ${st.differences.length}こ みつけよう</p>
         </div>

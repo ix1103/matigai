@@ -160,7 +160,7 @@
     document.querySelectorAll(".level-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       playButtonSound();
-      currentLevelFilter = tab.dataset.level;
+      currentLevelFilter = tab.dataset.filter;
       renderStageSelect();
     });
   });
@@ -210,20 +210,30 @@
   const LEVEL_LABELS = {
     easy: "🐣 かんたん",
     normal: "🐰 ふつう",
-    hard: "🦁 むずかしい",
-    special: "🎁 スペシャル"
+    hard: "🦁 むずかしい"
+  };
+
+  const STYLE_LABELS = {
+    watercolor: "🎨 すいさい",
+    clay: "🧸 クレイ",
+    pixel: "👾 ドット"
   };
 
   function renderStageSelect() {
     document.querySelectorAll(".level-tab").forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.level === currentLevelFilter);
+      tab.classList.toggle("active", tab.dataset.filter === currentLevelFilter);
     });
 
     stageGrid.innerHTML = "";
     STAGES.forEach((st, idx) => {
-      if (currentLevelFilter !== "all" && st.level !== currentLevelFilter) return;
+      if (currentLevelFilter !== "all") {
+        const matchLevel = st.level === currentLevelFilter;
+        const matchStyle = st.style === currentLevelFilter;
+        if (!matchLevel && !matchStyle) return;
+      }
       const isCleared = Boolean(clearedStages[st.id]);
       const lv = st.level || "easy";
+      const styleTag = STYLE_LABELS[st.style] ? `<span class="level-badge special">${STYLE_LABELS[st.style]}</span>` : "";
       const card = document.createElement("button");
       card.type = "button";
       card.className = "stage-card";
@@ -235,6 +245,7 @@
         <div class="stage-card-body">
           <span class="stage-card-num">${idx + 1}</span>
           <span class="level-badge ${lv}">${LEVEL_LABELS[lv] || ""}</span>
+          ${styleTag}
           <h3 class="stage-card-title">${st.stampEmoji || "⭐"} ${st.title}</h3>
           <p class="stage-card-meta">★ ${st.differences.length}こ みつけよう</p>
         </div>
@@ -570,7 +581,7 @@
   document.querySelectorAll(".level-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       playButtonSound();
-      currentLevelFilter = tab.dataset.level;
+      currentLevelFilter = tab.dataset.filter;
       renderStageSelect();
     });
   });

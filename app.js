@@ -3,10 +3,16 @@
 
   let currentScreen = "title";
   let prevScreenBeforeStamps = "title";
-  let currentLevelFilter = "all";
+  const SOUND_KEY = "machigai_land_sound_v1";
+  const MISS_LIMIT = 3; // つづけて まちがえたら ヒントに さそう
+  const IDLE_MS = 20000; // てが とまったら ヒントに さそう
+  const filters = { level: "all", style: "all" };
+  let missStreak = 0;
+  let idleTimer = null;
+  let clearTimer = null;
   let currentStageIndex = 0;
   let foundIds = new Set();
-  let soundEnabled = true;
+  let soundEnabled = loadSound();
   let audioCtx = null;
   let hintTimer = null;
   let confettiAnimId = null;
@@ -45,6 +51,9 @@
   const rewardStampName = document.getElementById("reward-stamp-name");
   const btnNextStage = document.getElementById("btn-next-stage");
   const confettiCanvas = document.getElementById("confetti-canvas");
+  const resetModal = document.getElementById("reset-modal");
+  const btnHint = document.getElementById("btn-hint");
+  const btnContinue = document.getElementById("btn-continue");
   let popTimer = null;
 
   // 記録の読み込み・保存（localStorage）
@@ -63,6 +72,26 @@
     } catch {
       // プライベートブラウザ等で保存できない場合は無視
     }
+  }
+
+  function loadSound() {
+    try {
+      return localStorage.getItem(SOUND_KEY) !== "off";
+    } catch {
+      return true;
+    }
+  }
+
+  function saveSound() {
+    try {
+      localStorage.setItem(SOUND_KEY, soundEnabled ? "on" : "off");
+    } catch {
+      // 保存できない場合は無視
+    }
+  }
+
+  function prefersReducedMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
   // 効果音（assets/se/*.mp3 を優先再生し、失敗時はWeb Audioへフォールバック）
@@ -158,15 +187,7 @@
   }
 
   function syncSoundButtons() {
-    document.querySelectorAll(".level-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      playButtonSound();
-      currentLevelFilter = tab.dataset.filter;
-      renderStageSelect();
-    });
-  });
-
-  document.querySelectorAll(".sound-btn").forEach((btn) => {
+    document.querySelectorAll(".sound-btn").forEach((btn) => {
       btn.setAttribute("aria-pressed", String(soundEnabled));
     });
     document.querySelectorAll(".sound-icon-sync").forEach((el) => {
@@ -179,15 +200,19 @@
 
   function toggleSound() {
     soundEnabled = !soundEnabled;
+    saveSound();
     syncSoundButtons();
     if (soundEnabled) playCorrectSound();
   }
 
   // 画面切り替え
   function showScreen(name) {
+    const from = currentScreen;
+    stopPlayTimers();
     clearHintRings();
     stopConfetti();
     clearModal.classList.add("hidden");
+    resetModal.classList.add("hidden");
 
     Object.entries(screens).forEach(([key, el]) => {
       el.classList.toggle("hidden", key !== name);
@@ -197,35 +222,36 @@
     if (name === "title") renderTitle();
     if (name === "select") renderStageSelect();
     if (name === "stamps") renderStampBook();
-    if (name === "play") requestAnimationFrame(layoutBoards);
+    if (name === "play") {
+      layoutBoards();
+      restartIdleTimer();
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
+
+    // あそんだ あとは、さっきの ステージの ところへ もどす
+    if (name === "select" && from === "play") {
+      const card = stageGrid.querySelector(`[data-index="${currentStageIndex}"]`);
+      if (card) card.scrollIntoView({ block: "center", behavior: "instant" });
+    }
   }
 
-  // 縦長画面は絵を横幅いっぱいに大きく、横長画面は左右2枚を画面いっぱいに自動計算
+  // 2枚の絵が かならず 1画面に おさまる 最大サイズを計算（縦長は上下、横長は左右）
   function layoutBoards() {
     if (!boardsWrapper || currentScreen !== "play") return;
     const isPortrait = window.innerHeight > window.innerWidth;
     boardsWrapper.classList.toggle("is-portrait", isPortrait);
 
-    if (isPortrait) {
-      // 縦画面では横幅いっぱい（CSSの width: 100% を使用）
-      boardsWrapper.style.removeProperty("--board-w");
-      return;
-    }
-
     const availW = boardsWrapper.clientWidth;
     const availH = boardsWrapper.clientHeight;
     if (availW <= 0 || availH <= 0) return;
 
-    const headerEl = boardsWrapper.querySelector(".picture-header");
-    const headerH = headerEl ? headerEl.offsetHeight : 26;
-    const borderPx = 8;
-    const gapPx = 10;
-
-    const maxWPerCard = (availW - gapPx) / 2;
-    const maxHPerCard = availH - headerH - borderPx - 2;
-    const finalW = Math.max(160, Math.floor(Math.min(maxWPerCard, maxHPerCard, 720)));
-    boardsWrapper.style.setProperty("--board-w", `${finalW}px`);
+    const label = boardsWrapper.querySelector(".picture-header");
+    const border = 6;
+    const gap = 8;
+    const size = isPortrait
+      ? Math.min(availW - label.offsetWidth - border, (availH - gap) / 2 - border)
+      : Math.min((availW - gap) / 2 - border, availH - label.offsetHeight - border, 720);
+    boardsWrapper.style.setProperty("--stage-w", `${Math.max(80, Math.floor(size))}px`);
   }
 
   if (typeof ResizeObserver !== "undefined" && boardsWrapper) {
@@ -236,8 +262,16 @@
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", layoutBoards);
   }
-  imgOrig.addEventListener("load", layoutBoards);
-  imgDiff.addEventListener("load", layoutBoards);
+  // 正解データは「絵そのもの」が基準。正方形でない絵の余白ぶん、印と判定の枠を合わせる
+  function alignOverlay(img, layer) {
+    const longer = Math.max(img.naturalWidth, img.naturalHeight);
+    if (!longer) return;
+    const padX = (1 - img.naturalWidth / longer) * 50;
+    const padY = (1 - img.naturalHeight / longer) * 50;
+    layer.style.inset = `${padY}% ${padX}%`;
+  }
+  imgOrig.addEventListener("load", () => alignOverlay(imgOrig, overlayOrig));
+  imgDiff.addEventListener("load", () => alignOverlay(imgDiff, overlayDiff));
 
   function getEarnedCount() {
     return STAGES.filter((st) => Boolean(clearedStages[st.id])).length;
@@ -253,6 +287,36 @@
     hard: "🦁 むずかしい"
   };
 
+  // つぎに あそぶ ステージ：さいごに クリアした ところの つぎから さがす
+  function getContinueIndex() {
+    let last = -1;
+    let lastAt = "";
+    STAGES.forEach((st, idx) => {
+      const at = clearedStages[st.id] && clearedStages[st.id].clearedAt;
+      if (at && at > lastAt) {
+        lastAt = at;
+        last = idx;
+      }
+    });
+    for (let i = 1; i <= STAGES.length; i++) {
+      const idx = (last + i) % STAGES.length;
+      if (!clearedStages[STAGES[idx].id]) return idx;
+    }
+    return -1;
+  }
+
+  function renderContinue() {
+    const idx = getContinueIndex();
+    btnContinue.classList.toggle("hidden", idx < 0);
+    if (idx < 0) return;
+    const st = STAGES[idx];
+    btnContinue.dataset.index = String(idx);
+    document.getElementById("continue-img").src = st.origImage;
+    document.getElementById("continue-label").textContent =
+      getEarnedCount() > 0 ? "つづきから あそぶ" : "ここから はじめよう";
+    document.getElementById("continue-title").textContent = `${st.stampEmoji || "⭐"} ${st.title}`;
+  }
+
   const STYLE_LABELS = {
     watercolor: "🎨 すいさい",
     clay: "🧸 クレイ",
@@ -261,22 +325,23 @@
 
   function renderStageSelect() {
     document.querySelectorAll(".level-tab").forEach((tab) => {
-      tab.classList.toggle("active", tab.dataset.filter === currentLevelFilter);
+      const active = filters[tab.dataset.group] === tab.dataset.filter;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-pressed", String(active));
     });
+    renderContinue();
 
     stageGrid.innerHTML = "";
     STAGES.forEach((st, idx) => {
-      if (currentLevelFilter !== "all") {
-        const matchLevel = st.level === currentLevelFilter;
-        const matchStyle = st.style === currentLevelFilter;
-        if (!matchLevel && !matchStyle) return;
-      }
+      if (filters.level !== "all" && st.level !== filters.level) return;
+      if (filters.style !== "all" && st.style !== filters.style) return;
       const isCleared = Boolean(clearedStages[st.id]);
       const lv = st.level || "easy";
       const styleTag = STYLE_LABELS[st.style] ? `<span class="level-badge special">${STYLE_LABELS[st.style]}</span>` : "";
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "stage-card";
+      card.className = "stage-card" + (isCleared ? " cleared" : "");
+      card.dataset.index = String(idx);
       card.innerHTML = `
         <div class="stage-card-thumb">
           <img src="${st.origImage}" alt="${st.title}" loading="lazy" />
@@ -298,6 +363,20 @@
       });
       stageGrid.appendChild(card);
     });
+
+    if (!stageGrid.children.length) {
+      const empty = document.createElement("div");
+      empty.className = "stage-empty";
+      empty.innerHTML = `<p>この くみあわせは まだ ないよ</p>
+        <button class="mega-btn play-btn" type="button">🌟 ぜんぶ みる</button>`;
+      empty.querySelector("button").addEventListener("click", () => {
+        playButtonSound();
+        filters.level = "all";
+        filters.style = "all";
+        renderStageSelect();
+      });
+      stageGrid.appendChild(empty);
+    }
   }
 
   function renderStampBook() {
@@ -308,16 +387,23 @@
       stampBookLead.textContent = `あつめた スタンプ：${earned} / ${STAGES.length} こ`;
     }
 
+    document.getElementById("stamp-bar-fill").style.width = `${(earned / STAGES.length) * 100}%`;
+
     stampGrid.innerHTML = "";
     STAGES.forEach((st, idx) => {
       const record = clearedStages[st.id];
-      const slot = document.createElement("div");
+      const slot = document.createElement("button");
+      slot.type = "button";
       slot.className = "stamp-slot" + (record ? " earned" : "");
       slot.innerHTML = `
         <div class="stamp-circle">${record ? (st.stampEmoji || "💮") : "？"}</div>
         <p class="stamp-name">${record ? (st.stampName || st.title) : `ステージ ${idx + 1}`}</p>
-        <p class="stamp-status">${record ? "💮 ゲット！" : "まだ だよ"}</p>
+        <p class="stamp-status">${record ? "💮 ゲット！" : "▶ あそぶ"}</p>
       `;
+      slot.addEventListener("click", () => {
+        playButtonSound();
+        startStage(idx);
+      });
       stampGrid.appendChild(slot);
     });
   }
@@ -330,6 +416,7 @@
   function startStage(index) {
     currentStageIndex = index;
     foundIds = new Set();
+    missStreak = 0;
     clearHintRings();
     stopConfetti();
     clearModal.classList.add("hidden");
@@ -344,7 +431,7 @@
     overlayDiff.innerHTML = "";
 
     updateStatusUI();
-    setFeedback("どっちの えを タップしても だいじょうぶだよ！", "");
+    setFeedback("ちがう ところを タップしてね！", "");
     showScreen("play");
   }
 
@@ -357,7 +444,7 @@
     if (remaining > 0) {
       instructionTextEl.innerHTML = `あと <span class="count-number">${remaining}</span> こ みつけよう！`;
     } else {
-      instructionTextEl.innerHTML = `ぜんぶ みつけたよ！ すごいね！ 💮`;
+      instructionTextEl.innerHTML = `ぜんぶ みつけた！ 💮`;
     }
 
     progressDotsEl.innerHTML = "";
@@ -371,6 +458,24 @@
   function setFeedback(text, type) {
     feedbackMessage.textContent = text;
     feedbackMessage.className = "feedback-message" + (type ? ` ${type}` : "");
+  }
+
+  // ヒントへの やさしい おさそい
+  function stopPlayTimers() {
+    clearTimeout(idleTimer);
+    clearTimeout(clearTimer);
+    btnHint.classList.remove("nudge");
+  }
+
+  function restartIdleTimer() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(nudgeHint, IDLE_MS);
+  }
+
+  function nudgeHint() {
+    if (currentScreen !== "play" || foundIds.size >= getCurrentStage().differences.length) return;
+    btnHint.classList.add("nudge");
+    setFeedback("こまったら 💡ヒントを おしてね！", "hint");
   }
 
   function spawnSparkles(layer, xPct, yPct) {
@@ -391,14 +496,13 @@
   }
 
   function addFoundMarker(diff) {
-    const diameter = Math.max(diff.rx, diff.ry) * 2.15;
     [overlayOrig, overlayDiff].forEach((layer) => {
       const circle = document.createElement("div");
       circle.className = "found-circle";
       circle.style.left = `${diff.x}%`;
       circle.style.top = `${diff.y}%`;
-      circle.style.width = `${diameter}%`;
-      circle.style.height = `${diameter}%`;
+      circle.style.width = `${diff.rx * 2.15}%`;
+      circle.style.height = `${diff.ry * 2.15}%`;
       layer.appendChild(circle);
       spawnSparkles(layer, diff.x, diff.y);
     });
@@ -407,7 +511,7 @@
   function showMissMark(layer, xPct, yPct) {
     const mark = document.createElement("div");
     mark.className = "miss-mark";
-    mark.textContent = "×";
+    mark.textContent = "？";
     mark.style.left = `${xPct}%`;
     mark.style.top = `${yPct}%`;
     layer.appendChild(mark);
@@ -429,20 +533,22 @@
 
     clearHintRings();
     playHintSound();
+    missStreak = 0;
+    btnHint.classList.remove("nudge");
+    restartIdleTimer();
 
     const target = unfound[0];
-    const size = Math.max(target.rx, target.ry) * 2.5;
     [overlayOrig, overlayDiff].forEach((layer) => {
       const ring = document.createElement("div");
       ring.className = "hint-ring";
       ring.style.left = `${target.x}%`;
       ring.style.top = `${target.y}%`;
-      ring.style.width = `${size}%`;
-      ring.style.height = `${size}%`;
+      ring.style.width = `${target.rx * 2.5}%`;
+      ring.style.height = `${target.ry * 2.5}%`;
       layer.appendChild(ring);
     });
 
-    setFeedback("ヒント！ きらきら ひかっている あたりを みてみてね！", "hint");
+    setFeedback("きらきらの ところを みてみてね！", "hint");
     hintTimer = setTimeout(clearHintRings, 3600);
   }
 
@@ -462,6 +568,7 @@
     const stage = getCurrentStage();
     if (foundIds.size >= stage.differences.length) return;
 
+    restartIdleTimer();
     const rect = overlayLayer.getBoundingClientRect();
     const xPct = ((event.clientX - rect.left) / rect.width) * 100;
     const yPct = ((event.clientY - rect.top) / rect.height) * 100;
@@ -482,6 +589,8 @@
     if (hit) {
       clearHintRings();
       foundIds.add(hit.id);
+      missStreak = 0;
+      btnHint.classList.remove("nudge");
       addFoundMarker(hit);
       playCorrectSound();
       updateStatusUI();
@@ -490,7 +599,10 @@
       if (remaining === 0) {
         showPopBanner("ぜんぶ クリア！ 💮");
         setFeedback("やったー！ ぜんぶ みつけたね！", "good");
-        setTimeout(showClearModal, 750);
+        clearTimeout(idleTimer);
+        clearedStages[stage.id] = { clearedAt: new Date().toISOString() };
+        saveProgress();
+        clearTimer = setTimeout(showClearModal, 750);
       } else if (remaining === 1) {
         showPopBanner("あと 1こ！ ⭐");
         setFeedback("すごい！ あと 1こ だよ！", "good");
@@ -511,17 +623,15 @@
       }
       playMissSound();
       showMissMark(overlayLayer, xPct, yPct);
-      setFeedback("おしい！ もういっかい よく みてみよう！", "");
+      missStreak += 1;
+      if (missStreak >= MISS_LIMIT) nudgeHint();
+      else setFeedback("おしい！ もういっかい みてみよう！", "");
     }
   }
 
   function showClearModal() {
     const stage = getCurrentStage();
     playClearSound();
-
-    // クリア記録を保存
-    clearedStages[stage.id] = { clearedAt: new Date().toISOString() };
-    saveProgress();
 
     rewardStampEmoji.textContent = stage.stampEmoji || "💮";
     rewardStampName.textContent = stage.stampName || stage.title;
@@ -539,6 +649,7 @@
   // 紙吹雪
   function startConfetti() {
     stopConfetti();
+    if (prefersReducedMotion()) return;
     const ctx = confettiCanvas.getContext("2d");
     confettiCanvas.width = window.innerWidth;
     confettiCanvas.height = window.innerHeight;
@@ -623,9 +734,14 @@
   document.querySelectorAll(".level-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
       playButtonSound();
-      currentLevelFilter = tab.dataset.filter;
+      filters[tab.dataset.group] = tab.dataset.filter;
       renderStageSelect();
     });
+  });
+
+  btnContinue.addEventListener("click", () => {
+    playButtonSound();
+    startStage(Number(btnContinue.dataset.index));
   });
 
   document.querySelectorAll(".sound-btn").forEach((btn) => {
@@ -634,8 +750,24 @@
 
   stageOrig.addEventListener("click", (e) => handleBoardClick(e, overlayOrig));
   stageDiff.addEventListener("click", (e) => handleBoardClick(e, overlayDiff));
-  document.getElementById("btn-hint").addEventListener("click", showHint);
+  btnHint.addEventListener("click", showHint);
   document.getElementById("btn-reset").addEventListener("click", () => {
+    if (foundIds.size >= getCurrentStage().differences.length) return;
+    playButtonSound();
+    if (foundIds.size === 0) {
+      startStage(currentStageIndex);
+      return;
+    }
+    resetModal.classList.remove("hidden");
+    document.getElementById("btn-reset-cancel").focus();
+  });
+
+  document.getElementById("btn-reset-cancel").addEventListener("click", () => {
+    playButtonSound();
+    resetModal.classList.add("hidden");
+  });
+
+  document.getElementById("btn-reset-ok").addEventListener("click", () => {
     playButtonSound();
     startStage(currentStageIndex);
   });

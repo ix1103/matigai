@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=6" />
+  <link rel="stylesheet" href="style.css?v=7" />
 </head>
 <body>
   <!-- ① タイトル画面 -->
@@ -37,7 +37,7 @@
       </div>
 
       <div class="title-sub-actions">
-        <button id="btn-sound-title" class="pill-btn sound-btn" type="button" aria-pressed="true">
+        <button id="btn-sound-title" class="pill-btn sound-btn" type="button" aria-pressed="true" aria-label="おと">
           <span class="btn-icon sound-icon-sync">🔊</span>
           <span class="sound-label-sync">おと オン</span>
         </button>
@@ -50,14 +50,14 @@
     <header class="top-banner">
       <div class="top-banner-inner">
         <div class="nav-left">
-          <button id="btn-back-title" class="pill-btn back-btn" type="button">🏠</button>
+          <button id="btn-back-title" class="pill-btn back-btn icon-only-btn" type="button" aria-label="タイトルへ もどる"><span class="btn-icon">🏠</span></button>
           <h2 class="banner-title">ステージ えらび</h2>
         </div>
         <div class="controls-group">
           <button id="btn-open-stamps-from-select" class="pill-btn stamp-mini-btn" type="button">
-            <span>💮</span> スタンプちょう
+            <span class="btn-icon">💮</span> スタンプ
           </button>
-          <button id="btn-sound-select" class="pill-btn sound-btn" type="button" aria-pressed="true">
+          <button id="btn-sound-select" class="pill-btn sound-btn" type="button" aria-pressed="true" aria-label="おと">
             <span class="btn-icon sound-icon-sync">🔊</span>
             <span class="sound-label-sync">おと オン</span>
           </button>
@@ -66,14 +66,27 @@
     </header>
 
     <main class="page-container">
-      <div id="level-tabs" class="level-tabs" role="tablist" aria-label="ステージを しぼりこむ">
-        <button class="level-tab active" data-filter="all" type="button">🌟 ぜんぶ</button>
-        <button class="level-tab" data-filter="easy" type="button">🐣 かんたん</button>
-        <button class="level-tab" data-filter="normal" type="button">🐰 ふつう</button>
-        <button class="level-tab" data-filter="hard" type="button">🦁 むずかしい</button>
-        <button class="level-tab" data-filter="watercolor" type="button">🎨 すいさい</button>
-        <button class="level-tab" data-filter="clay" type="button">🧸 クレイ</button>
-        <button class="level-tab" data-filter="pixel" type="button">👾 ドット</button>
+      <button id="btn-continue" class="continue-card" type="button">
+        <img id="continue-img" src="data:," alt="" />
+        <span class="continue-text">
+          <span class="continue-label" id="continue-label">つづきから</span>
+          <span class="continue-title" id="continue-title"></span>
+        </span>
+        <span class="continue-go" aria-hidden="true">▶</span>
+      </button>
+
+      <div class="filter-row level-tabs" role="group" aria-label="むずかしさで えらぶ">
+        <button class="level-tab" data-group="level" data-filter="all" type="button"><span>🌟</span>ぜんぶ</button>
+        <button class="level-tab" data-group="level" data-filter="easy" type="button"><span>🐣</span>かんたん</button>
+        <button class="level-tab" data-group="level" data-filter="normal" type="button"><span>🐰</span>ふつう</button>
+        <button class="level-tab" data-group="level" data-filter="hard" type="button"><span>🦁</span>むずかしい</button>
+      </div>
+      <div class="filter-row style-tabs" role="group" aria-label="えの しゅるいで えらぶ">
+        <button class="level-tab" data-group="style" data-filter="all" type="button"><span>🖼️</span>ぜんぶ</button>
+        <button class="level-tab" data-group="style" data-filter="flat" type="button"><span>📖</span>えほん</button>
+        <button class="level-tab" data-group="style" data-filter="watercolor" type="button"><span>🎨</span>すいさい</button>
+        <button class="level-tab" data-group="style" data-filter="clay" type="button"><span>🧸</span>クレイ</button>
+        <button class="level-tab" data-group="style" data-filter="pixel" type="button"><span>👾</span>ドット</button>
       </div>
       <div id="stage-grid" class="stage-grid"></div>
     </main>
@@ -84,7 +97,7 @@
     <header class="top-banner compact-banner">
       <div class="top-banner-inner">
         <div class="nav-left">
-          <button id="btn-back-select" class="pill-btn back-btn" type="button">◀ えらぶ</button>
+          <button id="btn-back-select" class="pill-btn back-btn icon-only-btn" type="button" aria-label="ステージえらびへ もどる">◀</button>
           <h2 id="play-stage-title" class="banner-title">いぬの ピクニック</h2>
         </div>
         <div class="controls-group">
@@ -93,9 +106,6 @@
           </button>
           <button id="btn-sound-play" class="pill-btn sound-btn icon-only-btn" type="button" aria-pressed="true" aria-label="おと">
             <span class="btn-icon sound-icon-sync">🔊</span>
-          </button>
-          <button id="btn-reset" class="pill-btn reset-btn icon-only-btn" type="button" aria-label="はじめから">
-            <span class="btn-icon">🔄</span>
           </button>
         </div>
       </div>
@@ -140,6 +150,9 @@
             どっちの えを タップしても だいじょうぶだよ！
           </div>
         </div>
+        <button id="btn-reset" class="pill-btn reset-btn icon-only-btn" type="button" aria-label="はじめから">
+          <span class="btn-icon">🔄</span>
+        </button>
       </section>
     </main>
   </section>
@@ -149,11 +162,11 @@
     <header class="top-banner">
       <div class="top-banner-inner">
         <div class="nav-left">
-          <button id="btn-stamps-back" class="pill-btn back-btn" type="button">◀ もどる</button>
+          <button id="btn-stamps-back" class="pill-btn back-btn icon-only-btn" type="button" aria-label="もどる">◀</button>
           <h2 class="banner-title">ごほうび スタンプちょう</h2>
         </div>
         <div class="controls-group">
-          <button id="btn-sound-stamps" class="pill-btn sound-btn" type="button" aria-pressed="true">
+          <button id="btn-sound-stamps" class="pill-btn sound-btn" type="button" aria-pressed="true" aria-label="おと">
             <span class="btn-icon sound-icon-sync">🔊</span>
             <span class="sound-label-sync">おと オン</span>
           </button>
@@ -165,6 +178,8 @@
       <div class="stamp-book">
         <div class="stamp-book-header">
           <p class="stamp-book-lead" id="stamp-book-lead">スタンプを ぜんぶ あつめよう！</p>
+          <div class="stamp-bar" aria-hidden="true"><div class="stamp-bar-fill" id="stamp-bar-fill"></div></div>
+          <p class="stamp-book-tip">おすと その えで あそべるよ</p>
         </div>
         <div id="stamp-grid" class="stamp-grid"></div>
       </div>
@@ -189,15 +204,26 @@
       <div class="modal-actions modal-actions-kids">
         <button id="btn-next-stage" class="mega-btn next-mega-btn hidden" type="button">▶ つぎの ステージへ！</button>
         <div class="modal-sub-row">
-          <button id="btn-modal-select" class="big-btn select-btn" type="button">📋 えらぶ</button>
-          <button id="btn-modal-stamps" class="big-btn stamp-modal-btn" type="button">💮 スタンプ</button>
-          <button id="btn-play-again" class="big-btn primary-btn" type="button">🔄 もう1かい</button>
+          <button id="btn-modal-select" class="big-btn select-btn" type="button"><span>📋</span>えらぶ</button>
+          <button id="btn-modal-stamps" class="big-btn stamp-modal-btn" type="button"><span>💮</span>スタンプ</button>
+          <button id="btn-play-again" class="big-btn primary-btn" type="button"><span>🔄</span>もう1かい</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="stages.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+  <!-- はじめから やりなおす かくにん -->
+  <div id="reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card confirm-card">
+      <div class="confirm-icon" aria-hidden="true">🔄</div>
+      <h2 id="reset-title" class="clear-title">さいしょから やりなおす？</h2>
+      <p class="confirm-text">みつけた しるしが きえるよ</p>
+      <button id="btn-reset-cancel" class="mega-btn play-btn" type="button">このまま つづける</button>
+      <button id="btn-reset-ok" class="big-btn primary-btn" type="button">やりなおす</button>
+    </div>
+  </div>
+
+  <script src="stages.js?v=7"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>

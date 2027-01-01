@@ -410,12 +410,36 @@ const STAGES = [
                                 "label":  "まちがい 2"
                             },
                             {
-                                "id":  "d3",
-                                "x":  66.2,
-                                "y":  86.5,
-                                "rx":  22.2,
-                                "ry":  13,
-                                "label":  "まちがい 3"
+                                "id":  "crab",
+                                "x":  70,
+                                "y":  88.5,
+                                "rx":  11,
+                                "ry":  9,
+                                "label":  "カニの いろ（あか → オレンジ）"
+                            },
+                            {
+                                "id":  "star_right",
+                                "x":  50.3,
+                                "y":  88.3,
+                                "rx":  5.5,
+                                "ry":  5,
+                                "label":  "ヒトデの いろ（オレンジ → きいろ）"
+                            },
+                            {
+                                "id":  "star_left",
+                                "x":  39,
+                                "y":  94.5,
+                                "rx":  5.5,
+                                "ry":  5,
+                                "label":  "ヒトデの いろ（きいろ → オレンジ）"
+                            },
+                            {
+                                "id":  "shell",
+                                "x":  54,
+                                "y":  94.5,
+                                "rx":  4.8,
+                                "ry":  4.8,
+                                "label":  "むらさきの かいがら"
                             },
                             {
                                 "id":  "d4",
@@ -1161,12 +1185,28 @@ const STAGES = [
         "diffImage":  "assets/zip/stage_15_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  74,
-                                "y":  69.5,
-                                "rx":  25.5,
-                                "ry":  12.5,
-                                "label":  "まちがい 1"
+                                "id":  "snowboard",
+                                "x":  74.5,
+                                "y":  63.5,
+                                "rx":  10,
+                                "ry":  6.5,
+                                "label":  "スノーボードと くつの いろ"
+                            },
+                            {
+                                "id":  "robin",
+                                "x":  94.5,
+                                "y":  65.5,
+                                "rx":  5.5,
+                                "ry":  5,
+                                "label":  "きに とまった ことり"
+                            },
+                            {
+                                "id":  "penguin",
+                                "x":  58,
+                                "y":  74,
+                                "rx":  9,
+                                "ry":  7,
+                                "label":  "ペンギンの ぼうし"
                             },
                             {
                                 "id":  "d2",
@@ -1562,12 +1602,52 @@ const STAGES = [
         "diffImage":  "assets/zip/stage_20_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  46.5,
-                                "y":  25,
-                                "rx":  46.5,
-                                "ry":  25,
-                                "label":  "まちがい 1"
+                                "id":  "awning",
+                                "x":  34,
+                                "y":  10,
+                                "rx":  33,
+                                "ry":  9.5,
+                                "label":  "パンやさんの やねの いろ（ピンク → きいろ）"
+                            },
+                            {
+                                "id":  "sign",
+                                "x":  11,
+                                "y":  29.5,
+                                "rx":  7.5,
+                                "ry":  7,
+                                "label":  "かんばんの パン"
+                            },
+                            {
+                                "id":  "awning_far",
+                                "x":  90.5,
+                                "y":  20.5,
+                                "rx":  9.5,
+                                "ry":  5,
+                                "label":  "おくの おみせの やねの いろ"
+                            },
+                            {
+                                "id":  "customer",
+                                "x":  87,
+                                "y":  36.5,
+                                "rx":  6,
+                                "ry":  9,
+                                "label":  "おくの おきゃくさん（ぶた → ねこ）"
+                            },
+                            {
+                                "id":  "cupcake",
+                                "x":  62.5,
+                                "y":  41.5,
+                                "rx":  4.6,
+                                "ry":  4.6,
+                                "label":  "カップケーキの いろ"
+                            },
+                            {
+                                "id":  "counter",
+                                "x":  73.5,
+                                "y":  46.5,
+                                "rx":  8,
+                                "ry":  4.6,
+                                "label":  "カウンターの うえの パン"
                             },
                             {
                                 "id":  "d2",
@@ -1691,14 +1771,6 @@ const STAGES = [
         "origImage":  "assets/zip/stage_22_orig.jpg",
         "diffImage":  "assets/zip/stage_22_diff.jpg",
         "differences":  [
-                            {
-                                "id":  "d1",
-                                "x":  50,
-                                "y":  3.5,
-                                "rx":  48.5,
-                                "ry":  4.8,
-                                "label":  "まちがい 1"
-                            },
                             {
                                 "id":  "d2",
                                 "x":  19,
@@ -1878,12 +1950,44 @@ const STAGES = [
         "diffImage":  "assets/zip/stage_24_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  52.2,
-                                "y":  63.7,
-                                "rx":  28.7,
-                                "ry":  22.2,
-                                "label":  "まちがい 1"
+                                "id":  "yukata",
+                                "x":  38,
+                                "y":  69,
+                                "rx":  8.5,
+                                "ry":  9.5,
+                                "label":  "うさぎの ゆかたの いろ"
+                            },
+                            {
+                                "id":  "fan",
+                                "x":  62,
+                                "y":  60,
+                                "rx":  5.5,
+                                "ry":  7,
+                                "label":  "うちわの いろ（あか → あお）"
+                            },
+                            {
+                                "id":  "mask",
+                                "x":  69,
+                                "y":  72.5,
+                                "rx":  5.5,
+                                "ry":  5.5,
+                                "label":  "おめんの かお"
+                            },
+                            {
+                                "id":  "dog",
+                                "x":  62.3,
+                                "y":  46.5,
+                                "rx":  4.8,
+                                "ry":  4.8,
+                                "label":  "いぬの しっぽと あし"
+                            },
+                            {
+                                "id":  "banana",
+                                "x":  76.5,
+                                "y":  80,
+                                "rx":  4.8,
+                                "ry":  7,
+                                "label":  "チョコバナナ"
                             },
                             {
                                 "id":  "d2",
@@ -1894,12 +1998,12 @@ const STAGES = [
                                 "label":  "まちがい 2"
                             },
                             {
-                                "id":  "d3",
-                                "x":  20.8,
+                                "id":  "goldfish",
+                                "x":  27.5,
                                 "y":  89.5,
-                                "rx":  16.2,
-                                "ry":  10,
-                                "label":  "まちがい 3"
+                                "rx":  8.5,
+                                "ry":  6.5,
+                                "label":  "きんぎょの いろ（あか → くろ）"
                             },
                             {
                                 "id":  "d4",
@@ -2069,12 +2173,28 @@ const STAGES = [
         "diffImage":  "assets/zip/stage_27_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  29.8,
-                                "y":  83.5,
-                                "rx":  29.8,
-                                "ry":  15,
-                                "label":  "まちがい 1"
+                                "id":  "elephant",
+                                "x":  50.5,
+                                "y":  75,
+                                "rx":  7.5,
+                                "ry":  7,
+                                "label":  "ぞうの はなの さき（みず → おはな）"
+                            },
+                            {
+                                "id":  "berry_left",
+                                "x":  4.5,
+                                "y":  85,
+                                "rx":  4.8,
+                                "ry":  7,
+                                "label":  "ひだりの ピンクの み"
+                            },
+                            {
+                                "id":  "berry_right",
+                                "x":  14.8,
+                                "y":  94,
+                                "rx":  4.6,
+                                "ry":  4.6,
+                                "label":  "くさむらの ピンクの み"
                             },
                             {
                                 "id":  "d2",
@@ -3146,12 +3266,20 @@ const STAGES = [
         "diffImage":  "assets/styles3/clay_02_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  20.9,
-                                "y":  60,
-                                "rx":  14.5,
-                                "ry":  21.4,
-                                "label":  "まちがい 1"
+                                "id":  "candy",
+                                "x":  13,
+                                "y":  55,
+                                "rx":  7.5,
+                                "ry":  15,
+                                "label":  "つえの キャンディの いろ（あか → みどり）"
+                            },
+                            {
+                                "id":  "apron",
+                                "x":  26.5,
+                                "y":  70.5,
+                                "rx":  8.5,
+                                "ry":  10,
+                                "label":  "くまの エプロンの いろ（あお → ちゃいろ）"
                             },
                             {
                                 "id":  "d2",
@@ -3592,12 +3720,44 @@ const STAGES = [
         "diffImage":  "assets/styles3/clay_hard_03_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  56.1,
-                                "y":  43.4,
-                                "rx":  23.9,
-                                "ry":  31.6,
-                                "label":  "まちがい 1"
+                                "id":  "carousel",
+                                "x":  61.5,
+                                "y":  45,
+                                "rx":  18,
+                                "ry":  15,
+                                "label":  "メリーゴーランドの いろ（あか → あお）"
+                            },
+                            {
+                                "id":  "balloon",
+                                "x":  55.5,
+                                "y":  68.5,
+                                "rx":  8,
+                                "ry":  8,
+                                "label":  "ふうせんの ならび"
+                            },
+                            {
+                                "id":  "garland",
+                                "x":  52,
+                                "y":  16,
+                                "rx":  6.5,
+                                "ry":  4.8,
+                                "label":  "はたの いろの ならび"
+                            },
+                            {
+                                "id":  "gondola",
+                                "x":  38,
+                                "y":  26,
+                                "rx":  5,
+                                "ry":  5.5,
+                                "label":  "かんらんしゃの ゴンドラの いろ"
+                            },
+                            {
+                                "id":  "price",
+                                "x":  42,
+                                "y":  66.5,
+                                "rx":  4.6,
+                                "ry":  6,
+                                "label":  "かんばんの すうじ"
                             },
                             {
                                 "id":  "d2",
@@ -3775,20 +3935,36 @@ const STAGES = [
         "diffImage":  "assets/styles3/pixel_sample_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  24.8,
-                                "y":  32,
-                                "rx":  24.8,
-                                "ry":  8,
-                                "label":  "まちがい 1"
+                                "id":  "awning_left",
+                                "x":  19,
+                                "y":  32.5,
+                                "rx":  19.5,
+                                "ry":  7,
+                                "label":  "ひだりの やねの いろ（あか → あお）"
                             },
                             {
-                                "id":  "d2",
-                                "x":  80.2,
-                                "y":  33.9,
-                                "rx":  19.3,
+                                "id":  "awning_mid",
+                                "x":  45,
+                                "y":  36,
+                                "rx":  7.5,
+                                "ry":  4.8,
+                                "label":  "おくの やねの いろ"
+                            },
+                            {
+                                "id":  "awning_right",
+                                "x":  85,
+                                "y":  33.5,
+                                "rx":  15.5,
                                 "ry":  7.5,
-                                "label":  "まちがい 2"
+                                "label":  "みぎの やねの いろ（あか → きいろ）"
+                            },
+                            {
+                                "id":  "fountain",
+                                "x":  65,
+                                "y":  36,
+                                "rx":  4.8,
+                                "ry":  5,
+                                "label":  "ふんすいの みず"
                             },
                             {
                                 "id":  "d3",
@@ -4343,12 +4519,36 @@ const STAGES = [
         "diffImage":  "assets/styles3/pixel_hard_03_diff.jpg",
         "differences":  [
                             {
-                                "id":  "d1",
-                                "x":  84.3,
-                                "y":  70.7,
-                                "rx":  15.2,
-                                "ry":  21.1,
-                                "label":  "まちがい 1"
+                                "id":  "stall_awning",
+                                "x":  87,
+                                "y":  59,
+                                "rx":  14,
+                                "ry":  9,
+                                "label":  "おみせの やねの いろ（あか → あお）"
+                            },
+                            {
+                                "id":  "cat",
+                                "x":  89.5,
+                                "y":  70.5,
+                                "rx":  5.5,
+                                "ry":  6,
+                                "label":  "ねこの いろ"
+                            },
+                            {
+                                "id":  "goods",
+                                "x":  82,
+                                "y":  81,
+                                "rx":  12,
+                                "ry":  9,
+                                "label":  "おみせの しなもの（カニ → さかな）"
+                            },
+                            {
+                                "id":  "basket",
+                                "x":  70.5,
+                                "y":  76,
+                                "rx":  6,
+                                "ry":  6.5,
+                                "label":  "かごの なか（ロープ → カニ）"
                             },
                             {
                                 "id":  "d2",
@@ -4359,12 +4559,12 @@ const STAGES = [
                                 "label":  "まちがい 2"
                             },
                             {
-                                "id":  "d3",
-                                "x":  34.1,
-                                "y":  22.7,
-                                "rx":  18.2,
-                                "ry":  15.5,
-                                "label":  "まちがい 3"
+                                "id":  "inn_sign",
+                                "x":  39,
+                                "y":  31,
+                                "rx":  6,
+                                "ry":  6,
+                                "label":  "かんばんの え（いかり → ふね）"
                             },
                             {
                                 "id":  "d4",

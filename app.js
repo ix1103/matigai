@@ -66,11 +66,11 @@
 
   // 効果音（assets/se/*.mp3 を優先再生し、失敗時はWeb Audioへフォールバック）
   const SE_FILES = {
-    button: "assets/se/button.mp3",
-    correct: "assets/se/correct.mp3",
-    miss: "assets/se/miss.mp3",
-    hint: "assets/se/hint.mp3",
-    clear: "assets/se/clear.mp3"
+    button: "assets/se/button.mp3?v=2",
+    correct: "assets/se/correct.mp3?v=2",
+    miss: "assets/se/miss.mp3?v=2",
+    hint: "assets/se/hint.mp3?v=2",
+    clear: "assets/se/clear.mp3?v=2"
   };
 
   function playSe(key, volume = 0.7, fallbackFn = null) {

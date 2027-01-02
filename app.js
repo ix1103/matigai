@@ -752,6 +752,8 @@
   function startStage(index, reset = false) {
     currentStageIndex = index;
     foundIds = new Set();
+    bonusFoundPoints = [];
+    stagePixelCache = null;
     missStreak = 0;
     hintTarget = null;
     clearHintRings();
@@ -850,10 +852,10 @@
     }
   }
 
-  function addFoundMarker(diff, sparkle = true) {
+  function addFoundMarker(diff, sparkle = true, isBonus = false) {
     [overlayOrig, overlayDiff].forEach((layer) => {
       const circle = document.createElement("div");
-      circle.className = "found-circle";
+      circle.className = "found-circle" + (isBonus ? " bonus-circle" : "");
       circle.style.left = `${diff.x}%`;
       circle.style.top = `${diff.y}%`;
       circle.style.width = `${diff.rx * 2.15}%`;
@@ -861,6 +863,122 @@
       layer.appendChild(circle);
       if (sparkle && !prefersReducedMotion()) spawnSparkles(layer, diff.x, diff.y);
     });
+  }
+
+  // リアルタイム画像差分フォールバック（未登録の細かい違いをタップしても「ブー」にしない）
+  let bonusFoundPoints = [];
+  let stagePixelCache = null;
+
+  function ensureStagePixelCache() {
+    const stage = getCurrentStage();
+    if (!stage) return null;
+    if (stagePixelCache && stagePixelCache.stageId === stage.id) return stagePixelCache;
+    if (!imgOrig.complete || !imgDiff.complete || !imgOrig.naturalWidth || !imgDiff.naturalWidth) return null;
+    try {
+      const S = 256;
+      const c1 = document.createElement("canvas");
+      const c2 = document.createElement("canvas");
+      c1.width = c2.width = S;
+      c1.height = c2.height = S;
+      const ctx1 = c1.getContext("2d", { willReadFrequently: true });
+      const ctx2 = c2.getContext("2d", { willReadFrequently: true });
+      ctx1.drawImage(imgOrig, 0, 0, S, S);
+      ctx2.drawImage(imgDiff, 0, 0, S, S);
+      const p1 = ctx1.getImageData(0, 0, S, S).data;
+      const p2 = ctx2.getImageData(0, 0, S, S).data;
+
+      // 最適な全体平行移動 (-3..+3) を探索
+      let bdx = 0, bdy = 0, best = Infinity;
+      for (let dy = -3; dy <= 3; dy++) {
+        for (let dx = -3; dx <= 3; dx++) {
+          let sc = 0;
+          for (let y = 8; y < S - 8; y += 8) {
+            const y2 = y + dy;
+            for (let x = 8; x < S - 8; x += 8) {
+              const i1 = (y * S + x) * 4;
+              const i2 = (y2 * S + (x + dx)) * 4;
+              sc += Math.abs(p1[i1] - p2[i2]) + Math.abs(p1[i1 + 1] - p2[i2 + 1]) + Math.abs(p1[i1 + 2] - p2[i2 + 2]);
+            }
+          }
+          if (sc < best) { best = sc; bdx = dx; bdy = dy; }
+        }
+      }
+
+      // 画像固有のベースラインノイズ（75%点）を計算
+      const samples = [];
+      for (let y = 16; y < S - 16; y += 16) {
+        for (let x = 16; x < S - 16; x += 16) {
+          samples.push(calcPatchDiff(p1, p2, S, x, y, bdx, bdy));
+        }
+      }
+      samples.sort((a, b) => a - b);
+      const p75 = samples[Math.floor(samples.length * 0.75)] || 12;
+      const thresh = Math.max(36, p75 * 2.1 + 12);
+
+      stagePixelCache = { stageId: stage.id, S, p1, p2, bdx, bdy, thresh };
+      return stagePixelCache;
+    } catch {
+      return null;
+    }
+  }
+
+  function calcPatchDiff(p1, p2, S, cx, cy, sdx, sdy) {
+    let minScore = 999999;
+    for (let oy = -2; oy <= 2; oy++) {
+      for (let ox = -2; ox <= 2; ox++) {
+        let sumColor = 0, sumGradDiff = 0, n = 0;
+        for (let py = -3; py <= 3; py++) {
+          const y1 = cy + py;
+          const y2 = y1 + sdy + oy;
+          if (y1 < 1 || y1 >= S - 1 || y2 < 1 || y2 >= S - 1) continue;
+          for (let px = -3; px <= 3; px++) {
+            const x1 = cx + px;
+            const x2 = x1 + sdx + ox;
+            if (x1 < 1 || x1 >= S - 1 || x2 < 1 || x2 >= S - 1) continue;
+            const i1 = (y1 * S + x1) * 4;
+            const i2 = (y2 * S + x2) * 4;
+            sumColor += Math.abs(p1[i1] - p2[i2]) + Math.abs(p1[i1 + 1] - p2[i2 + 1]) + Math.abs(p1[i1 + 2] - p2[i2 + 2]);
+            const l1 = p1[i1] + p1[i1 + 1] + p1[i1 + 2];
+            const l1r = p1[i1 + 4] + p1[i1 + 5] + p1[i1 + 6];
+            const l1d = p1[i1 + S * 4] + p1[i1 + S * 4 + 1] + p1[i1 + S * 4 + 2];
+            const g1 = Math.abs(l1 - l1r) + Math.abs(l1 - l1d);
+
+            const l2 = p2[i2] + p2[i2 + 1] + p2[i2 + 2];
+            const l2r = p2[i2 + 4] + p2[i2 + 5] + p2[i2 + 6];
+            const l2d = p2[i2 + S * 4] + p2[i2 + S * 4 + 1] + p2[i2 + S * 4 + 2];
+            const g2 = Math.abs(l2 - l2r) + Math.abs(l2 - l2d);
+            sumGradDiff += Math.abs(g1 - g2);
+            n++;
+          }
+        }
+        if (n > 0) {
+          const sc = (sumColor / n) * 0.75 + (sumGradDiff / n) * 0.45;
+          if (sc < minScore) minScore = sc;
+        }
+      }
+    }
+    return minScore;
+  }
+
+  function checkRealtimePixelDiff(xPct, yPct) {
+    const cache = ensureStagePixelCache();
+    if (!cache) return null;
+    const { S, p1, p2, bdx, bdy, thresh } = cache;
+    const cx = Math.round((xPct / 100) * S);
+    const cy = Math.round((yPct / 100) * S);
+    let bestScore = 0, bestX = cx, bestY = cy;
+    for (let dy = -10; dy <= 10; dy += 4) {
+      for (let dx = -10; dx <= 10; dx += 4) {
+        const tx = cx + dx, ty = cy + dy;
+        if (tx < 6 || tx >= S - 6 || ty < 6 || ty >= S - 6) continue;
+        const sc = calcPatchDiff(p1, p2, S, tx, ty, bdx, bdy);
+        if (sc > bestScore) { bestScore = sc; bestX = tx; bestY = ty; }
+      }
+    }
+    if (bestScore >= thresh) {
+      return { x: (bestX / S) * 100, y: (bestY / S) * 100, rx: 6.5, ry: 6.5 };
+    }
+    return null;
   }
 
   function showMissMark(layer, xPct, yPct) {
@@ -1016,6 +1134,21 @@
       });
       if (alreadyFound) {
         setFeedback("そこは もう みつけたよ！ ほかの ところを みてみよう！", "");
+        return;
+      }
+      const alreadyBonus = bonusFoundPoints.some((pt) => Math.hypot(xPct - pt.x, yPct - pt.y) < 7.5);
+      if (alreadyBonus) {
+        setFeedback("そこは さっき みつけた おまけの ちがいだよ！ ✨", "");
+        return;
+      }
+      const realtimeHit = checkRealtimePixelDiff(xPct, yPct);
+      if (realtimeHit) {
+        bonusFoundPoints.push({ x: realtimeHit.x, y: realtimeHit.y });
+        missStreak = 0;
+        addFoundMarker(realtimeHit, true, true);
+        playCorrectSound();
+        showPopBanner("✨ おまけ はっけん！");
+        setFeedback("すごい！ こまかい ちがいも みつけたね！ ✨", "good");
         return;
       }
       playMissSound();

@@ -2876,3 +2876,8 @@ h1, h2, h3, p, button {
   color: rgba(78, 52, 46, 0.6);
   text-align: center;
 }
+
+.found-circle.bonus-circle {
+  border-color: #ffb300;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 14px rgba(255, 179, 0, 0.75);
+}

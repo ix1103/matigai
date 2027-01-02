@@ -1,8 +1,12 @@
 (() => {
   const STORAGE_KEY = "machigai_land_progress_v1";
+  const MINI_KEY = "machigai_land_mini_v1";
 
   let currentScreen = "title";
   let prevScreenBeforeStamps = "title";
+  let selectViewMode = "map"; // "map" | "grid"
+  let currentIslandId = "island_picnic";
+  let usedHintInStage = false;
   const SOUND_KEY = "machigai_land_sound_v1";
   const MISS_LIMIT = 3; // つづけて まちがえたら ヒントに さそう
   const IDLE_MS = 20000; // てが とまったら ヒントに さそう
@@ -17,13 +21,17 @@
   let hintTimer = null;
   let confettiAnimId = null;
   let clearedStages = loadProgress();
+  let miniClears = loadMiniClears();
 
   // 画面セクション
   const screens = {
     title: document.getElementById("screen-title"),
     select: document.getElementById("screen-select"),
     play: document.getElementById("screen-play"),
-    stamps: document.getElementById("screen-stamps")
+    stamps: document.getElementById("screen-stamps"),
+    puzzle: document.getElementById("screen-puzzle"),
+    findcrop: document.getElementById("screen-findcrop"),
+    memory: document.getElementById("screen-memory")
   };
 
   // DOM要素
@@ -72,6 +80,20 @@
     } catch {
       // プライベートブラウザ等で保存できない場合は無視
     }
+  }
+
+  function loadMiniClears() {
+    try {
+      const raw = localStorage.getItem(MINI_KEY);
+      return raw ? JSON.parse(raw) : { puzzle: 0, findcrop: 0, memory: 0 };
+    } catch {
+      return { puzzle: 0, findcrop: 0, memory: 0 };
+    }
+  }
+
+  function recordMiniClear(kind) {
+    miniClears[kind] = (miniClears[kind] || 0) + 1;
+    try { localStorage.setItem(MINI_KEY, JSON.stringify(miniClears)); } catch {}
   }
 
   function loadSound() {
@@ -211,8 +233,14 @@
     stopPlayTimers();
     clearHintRings();
     stopConfetti();
+    if (window.AppSpeech) window.AppSpeech.stop();
+    if (window.PuzzleGame) window.PuzzleGame.stop();
+    if (window.FindCropGame) window.FindCropGame.stop();
+    if (window.MemoryGame) window.MemoryGame.stop();
     clearModal.classList.add("hidden");
     resetModal.classList.add("hidden");
+    const miniModal = document.getElementById("mini-clear-modal");
+    if (miniModal) miniModal.classList.add("hidden");
 
     Object.entries(screens).forEach(([key, el]) => {
       el.classList.toggle("hidden", key !== name);
@@ -323,13 +351,90 @@
     pixel: "👾 ドット"
   };
 
+  const ISLANDS = [
+    { id: "island_picnic", name: "🏝️ ピクニックのもり", desc: "かんたんで たのしい ステージが いっぱい！", match: (st) => st.style === "flat" && st.level === "easy" },
+    { id: "island_water",  name: "🎨 すいさいのしま",   desc: "やさしい すいさい えほんの せかい！",       match: (st) => st.style === "watercolor" },
+    { id: "island_clay",   name: "🧸 クレイのしま",     desc: "ぷっくり かわいい ねんどの せかい！",       match: (st) => st.style === "clay" },
+    { id: "island_pixel",  name: "👾 ドットのしま",     desc: "ゲームみたいな ドットえの ぼうけん！",      match: (st) => st.style === "pixel" },
+    { id: "island_adv",    name: "🌟 ぼうけんのしま",   desc: "ふつう〜むずかしい ステージに ちょうせん！", match: (st) => st.style === "flat" && st.level !== "easy" }
+  ];
+
+  function renderWorldMap() {
+    const islandTabsEl = document.getElementById("island-tabs");
+    const worldBannerEl = document.getElementById("world-banner");
+    const worldPathEl = document.getElementById("world-path");
+    if (!islandTabsEl || !worldPathEl) return;
+
+    islandTabsEl.innerHTML = "";
+    ISLANDS.forEach((isl) => {
+      const list = STAGES.filter(isl.match);
+      const clearedCnt = list.filter((s) => Boolean(clearedStages[s.id])).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "island-tab" + (isl.id === currentIslandId ? " active" : "");
+      btn.textContent = `${isl.name} (${clearedCnt}/${list.length})`;
+      btn.addEventListener("click", () => {
+        playButtonSound();
+        currentIslandId = isl.id;
+        renderWorldMap();
+      });
+      islandTabsEl.appendChild(btn);
+    });
+
+    const activeIsland = ISLANDS.find((i) => i.id === currentIslandId) || ISLANDS[0];
+    worldBannerEl.textContent = `${activeIsland.name}：${activeIsland.desc}`;
+
+    worldPathEl.innerHTML = "";
+    let markedNext = false;
+    STAGES.forEach((st, idx) => {
+      if (!activeIsland.match(st)) return;
+      const rec = clearedStages[st.id];
+      const isNext = !rec && !markedNext;
+      if (isNext) markedNext = true;
+      const stars = rec ? (rec.stars === 2 ? "★★☆" : "★★★") : "";
+
+      const node = document.createElement("button");
+      node.type = "button";
+      node.className = "map-node" + (rec ? " cleared" : "") + (isNext ? " next-up" : "");
+      node.dataset.index = String(idx);
+      node.innerHTML = `
+        <span class="map-node-num">${idx + 1}</span>
+        <div class="map-node-circle">
+          <img src="${st.origImage}" alt="${st.title}" loading="lazy" />
+        </div>
+        <div class="map-node-stars">${rec ? stars : (isNext ? "▶ つぎ！" : "☆☆☆")}</div>
+        <p class="map-node-title">${st.stampEmoji || "⭐"} ${st.title}</p>
+      `;
+      node.addEventListener("click", () => {
+        playButtonSound();
+        startStage(idx);
+      });
+      worldPathEl.appendChild(node);
+    });
+  }
+
   function renderStageSelect() {
+    const mapView = document.getElementById("world-map-view");
+    const gridView = document.getElementById("grid-list-view");
+    const btnMap = document.getElementById("btn-view-map");
+    const btnGrid = document.getElementById("btn-view-grid");
+    if (mapView && gridView) {
+      mapView.classList.toggle("hidden", selectViewMode !== "map");
+      gridView.classList.toggle("hidden", selectViewMode !== "grid");
+      btnMap.classList.toggle("active", selectViewMode === "map");
+      btnGrid.classList.toggle("active", selectViewMode === "grid");
+    }
+    renderContinue();
+    if (selectViewMode === "map") {
+      renderWorldMap();
+      return;
+    }
+
     document.querySelectorAll(".level-tab").forEach((tab) => {
       const active = filters[tab.dataset.group] === tab.dataset.filter;
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-pressed", String(active));
     });
-    renderContinue();
 
     stageGrid.innerHTML = "";
     STAGES.forEach((st, idx) => {
@@ -379,7 +484,33 @@
     }
   }
 
+  function renderMedals() {
+    const medalGrid = document.getElementById("medal-grid");
+    if (!medalGrid) return;
+    const earnedTotal = getEarnedCount();
+    const medals = [
+      { emoji: "🌟", name: "はじめの 1ぽ", cond: "1もん クリア", ok: earnedTotal >= 1 },
+      { emoji: "🏅", name: "めいたんてい", cond: "10もん クリア", ok: earnedTotal >= 10 },
+      { emoji: "👑", name: "まちがい マスター", cond: "30もん クリア", ok: earnedTotal >= 30 },
+      { emoji: "🧩", name: "パズル めいじん", cond: "パズル クリア", ok: (miniClears.puzzle || 0) >= 1 },
+      { emoji: "🔎", name: "さがしもの めいじん", cond: "どこにいる？ クリア", ok: (miniClears.findcrop || 0) >= 1 },
+      { emoji: "🧠", name: "きおく マスター", cond: "おぼえて クリア", ok: (miniClears.memory || 0) >= 1 }
+    ];
+    medalGrid.innerHTML = "";
+    medals.forEach((m) => {
+      const el = document.createElement("div");
+      el.className = "medal-card" + (m.ok ? " earned" : "");
+      el.innerHTML = `
+        <span class="medal-emoji">${m.ok ? m.emoji : "🔒"}</span>
+        <p class="medal-name">${m.name}</p>
+        <p class="medal-cond">${m.ok ? "ゲット！" : m.cond}</p>
+      `;
+      medalGrid.appendChild(el);
+    });
+  }
+
   function renderStampBook() {
+    renderMedals();
     const earned = getEarnedCount();
     if (earned === STAGES.length && STAGES.length > 0) {
       stampBookLead.textContent = `ぜんぶの スタンプを あつめたよ！ すごいね！ 💮`;
@@ -417,6 +548,7 @@
     currentStageIndex = index;
     foundIds = new Set();
     missStreak = 0;
+    usedHintInStage = false;
     clearHintRings();
     stopConfetti();
     clearModal.classList.add("hidden");
@@ -433,6 +565,9 @@
     updateStatusUI();
     setFeedback("ちがう ところを タップしてね！", "");
     showScreen("play");
+    if (window.AppSpeech) {
+      window.AppSpeech.speak(`${stage.title}！ まちがいを ${stage.differences.length}こ みつけてね！`);
+    }
   }
 
   function updateStatusUI() {
@@ -533,6 +668,7 @@
 
     clearHintRings();
     playHintSound();
+    usedHintInStage = true;
     missStreak = 0;
     btnHint.classList.remove("nudge");
     restartIdleTimer();
@@ -600,15 +736,23 @@
         showPopBanner("ぜんぶ クリア！ 💮");
         setFeedback("やったー！ ぜんぶ みつけたね！", "good");
         clearTimeout(idleTimer);
-        clearedStages[stage.id] = { clearedAt: new Date().toISOString() };
+        const earnedStars = usedHintInStage ? 2 : 3;
+        const prevStars = (clearedStages[stage.id] && clearedStages[stage.id].stars) || 0;
+        clearedStages[stage.id] = {
+          clearedAt: new Date().toISOString(),
+          stars: Math.max(prevStars, earnedStars)
+        };
         saveProgress();
+        if (window.AppSpeech) window.AppSpeech.speak("すごい！ ぜんぶ みつけたね！ はなまるだよ！");
         clearTimer = setTimeout(showClearModal, 750);
       } else if (remaining === 1) {
         showPopBanner("あと 1こ！ ⭐");
         setFeedback("すごい！ あと 1こ だよ！", "good");
+        if (window.AppSpeech) window.AppSpeech.speak("すごい！ あと 1こ だよ！");
       } else {
         showPopBanner(`せいかい！ あと ${remaining}こ ✨`);
         setFeedback(`せいかい！ あと ${remaining}こ さがそう！`, "good");
+        if (window.AppSpeech) window.AppSpeech.speak(`やったね！ あと ${remaining}こ！`);
       }
     } else {
       const alreadyFound = stage.differences.some((diff) => {
@@ -633,6 +777,10 @@
     const stage = getCurrentStage();
     playClearSound();
 
+    const starsEl = document.getElementById("clear-stars");
+    if (starsEl) {
+      starsEl.textContent = usedHintInStage ? "★★☆" : "★★★";
+    }
     rewardStampEmoji.textContent = stage.stampEmoji || "💮";
     rewardStampName.textContent = stage.stampName || stage.title;
 
@@ -795,7 +943,102 @@
     }
   });
 
-  // 初期化
+  // 初期化 & 新ミニゲーム・ボイス・マップ・PWA登録
+  function syncVoiceButtons() {
+    const on = window.AppSpeech ? window.AppSpeech.isEnabled() : false;
+    document.querySelectorAll(".voice-btn").forEach((b) => b.setAttribute("aria-pressed", String(on)));
+    document.querySelectorAll(".voice-icon-sync").forEach((el) => (el.textContent = on ? "🗣️" : "🤫"));
+    document.querySelectorAll(".voice-label-sync").forEach((el) => (el.textContent = on ? "こえ オン" : "こえ オフ"));
+  }
+
+  document.querySelectorAll(".voice-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (window.AppSpeech) window.AppSpeech.toggle();
+      syncVoiceButtons();
+    });
+  });
+
+  const btnViewMap = document.getElementById("btn-view-map");
+  const btnViewGrid = document.getElementById("btn-view-grid");
+  if (btnViewMap && btnViewGrid) {
+    btnViewMap.addEventListener("click", () => {
+      playButtonSound();
+      selectViewMode = "map";
+      renderStageSelect();
+    });
+    btnViewGrid.addEventListener("click", () => {
+      playButtonSound();
+      selectViewMode = "grid";
+      renderStageSelect();
+    });
+  }
+
+  let miniModalHandlers = { onNext: null, onAgain: null };
+  function showMiniClearModal({ title, emoji, desc, onNext, onAgain }) {
+    const modal = document.getElementById("mini-clear-modal");
+    document.getElementById("mini-clear-title").textContent = title;
+    document.getElementById("mini-clear-emoji").textContent = emoji;
+    document.getElementById("mini-clear-desc").textContent = desc;
+    miniModalHandlers = { onNext, onAgain };
+    modal.classList.remove("hidden");
+  }
+
+  document.getElementById("btn-mini-next").addEventListener("click", () => {
+    playButtonSound();
+    document.getElementById("mini-clear-modal").classList.add("hidden");
+    if (miniModalHandlers.onNext) miniModalHandlers.onNext();
+  });
+  document.getElementById("btn-mini-again").addEventListener("click", () => {
+    playButtonSound();
+    document.getElementById("mini-clear-modal").classList.add("hidden");
+    if (miniModalHandlers.onAgain) miniModalHandlers.onAgain();
+  });
+  document.getElementById("btn-mini-home").addEventListener("click", () => {
+    playButtonSound();
+    showScreen("title");
+  });
+
+  const miniHelpers = {
+    playButton: playButtonSound,
+    playCorrect: playCorrectSound,
+    playMiss: playMissSound,
+    playHint: playHintSound,
+    playClear: playClearSound,
+    recordMiniClear,
+    showMiniClearModal
+  };
+
+  if (window.PuzzleGame) window.PuzzleGame.init(miniHelpers);
+  if (window.FindCropGame) window.FindCropGame.init(miniHelpers);
+  if (window.MemoryGame) window.MemoryGame.init(miniHelpers);
+
+  document.getElementById("btn-open-puzzle").addEventListener("click", () => {
+    playButtonSound();
+    showScreen("puzzle");
+    window.PuzzleGame && window.PuzzleGame.start();
+  });
+  document.getElementById("btn-open-findcrop").addEventListener("click", () => {
+    playButtonSound();
+    showScreen("findcrop");
+    window.FindCropGame && window.FindCropGame.start();
+  });
+  document.getElementById("btn-open-memory").addEventListener("click", () => {
+    playButtonSound();
+    showScreen("memory");
+    window.MemoryGame && window.MemoryGame.start();
+  });
+
+  document.getElementById("btn-puzzle-back").addEventListener("click", () => { playButtonSound(); showScreen("title"); });
+  document.getElementById("btn-findcrop-back").addEventListener("click", () => { playButtonSound(); showScreen("title"); });
+  document.getElementById("btn-memory-back").addEventListener("click", () => { playButtonSound(); showScreen("title"); });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+
   syncSoundButtons();
+  syncVoiceButtons();
   showScreen("title");
 })();

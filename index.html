@@ -4,21 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>まちがいさがし ランド</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f48fb1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <!-- ① タイトル画面 -->
   <section id="screen-title" class="screen title-screen">
-    <button id="btn-sound-title" class="pill-btn sound-btn title-sound-float" type="button" aria-pressed="true" aria-label="おと">
-      <span class="btn-icon sound-icon-sync">🔊</span>
-      <span class="sound-label-sync">おと オン</span>
-    </button>
+    <div class="title-top-floats">
+      <button id="btn-voice-title" class="pill-btn voice-btn" type="button" aria-pressed="true" aria-label="おしゃべり">
+        <span class="btn-icon voice-icon-sync">🗣️</span>
+        <span class="voice-label-sync">こえ オン</span>
+      </button>
+      <button id="btn-sound-title" class="pill-btn sound-btn" type="button" aria-pressed="true" aria-label="おと">
+        <span class="btn-icon sound-icon-sync">🔊</span>
+        <span class="sound-label-sync">おと オン</span>
+      </button>
+    </div>
 
     <div class="title-hero-content">
-      <p class="title-kicker">✨ どこが ちがうかな？ ✨</p>
+      <p class="title-kicker">✨ 4つの ゲームで あそぼう！ ✨</p>
       <h1 class="main-logo" aria-label="まちがいさがし ランド">
         <span class="logo-line">
           <span class="lc c1">ま</span><span class="lc c2">ち</span><span class="lc c3">が</span><span class="lc c4">い</span><span class="lc c5">さ</span><span class="lc c6">が</span><span class="lc c7">し</span>
@@ -30,15 +39,29 @@
 
       <div class="title-stamp-pill" id="title-stamp-pill">
         <span>💮</span>
-        <span id="title-stamp-count">あつめた スタンプ：0 / 83</span>
+        <span id="title-stamp-count">あつめた スタンプ：0 / 96</span>
       </div>
 
       <div class="title-actions">
         <button id="btn-start-game" class="mega-btn play-btn candy-btn pulse-cta" type="button">
-          <span class="play-tri">▶</span> あそぶ！
+          <span>🔍</span> まちがいさがし！
         </button>
-        <button id="btn-open-stamps-from-title" class="mega-btn stamp-btn candy-btn" type="button">
-          <span>💮</span> スタンプちょう
+        <div class="mini-games-row">
+          <button id="btn-open-puzzle" class="mini-game-btn mg-puzzle" type="button">
+            <span class="mg-icon">🧩</span>
+            <span class="mg-name">パズル</span>
+          </button>
+          <button id="btn-open-findcrop" class="mini-game-btn mg-findcrop" type="button">
+            <span class="mg-icon">🔎</span>
+            <span class="mg-name">どこにいる？</span>
+          </button>
+          <button id="btn-open-memory" class="mini-game-btn mg-memory" type="button">
+            <span class="mg-icon">🧠</span>
+            <span class="mg-name">おぼえて</span>
+          </button>
+        </div>
+        <button id="btn-open-stamps-from-title" class="mega-btn stamp-btn candy-btn compact-stamp-btn" type="button">
+          <span>💮</span> スタンプ ＆ メダル
         </button>
       </div>
     </div>
@@ -78,20 +101,36 @@
         <span class="continue-go" aria-hidden="true">▶</span>
       </button>
 
-      <div class="filter-row level-tabs" role="group" aria-label="むずかしさで えらぶ">
-        <button class="level-tab" data-group="level" data-filter="all" type="button"><span>🌟</span>ぜんぶ</button>
-        <button class="level-tab" data-group="level" data-filter="easy" type="button"><span>🐣</span>かんたん</button>
-        <button class="level-tab" data-group="level" data-filter="normal" type="button"><span>🐰</span>ふつう</button>
-        <button class="level-tab" data-group="level" data-filter="hard" type="button"><span>🦁</span>むずかしい</button>
+      <!-- マップ / いちらん 切り替え -->
+      <div class="view-mode-bar">
+        <button id="btn-view-map" class="view-mode-btn active" type="button">🗺️ ぼうけん マップ</button>
+        <button id="btn-view-grid" class="view-mode-btn" type="button">📋 いちらん</button>
       </div>
-      <div class="filter-row style-tabs" role="group" aria-label="えの しゅるいで えらぶ">
-        <button class="level-tab" data-group="style" data-filter="all" type="button"><span>🖼️</span>ぜんぶ</button>
-        <button class="level-tab" data-group="style" data-filter="flat" type="button"><span>📖</span>えほん</button>
-        <button class="level-tab" data-group="style" data-filter="watercolor" type="button"><span>🎨</span>すいさい</button>
-        <button class="level-tab" data-group="style" data-filter="clay" type="button"><span>🧸</span>クレイ</button>
-        <button class="level-tab" data-group="style" data-filter="pixel" type="button"><span>👾</span>ドット</button>
+
+      <!-- 5つのしま ワールドマップ -->
+      <div id="world-map-view" class="world-map-view">
+        <div id="island-tabs" class="island-tabs" role="tablist" aria-label="しまを えらぶ"></div>
+        <div id="world-banner" class="world-banner"></div>
+        <div id="world-path" class="world-path"></div>
       </div>
-      <div id="stage-grid" class="stage-grid"></div>
+
+      <!-- 従来のいちらんビュー -->
+      <div id="grid-list-view" class="hidden">
+        <div class="filter-row level-tabs" role="group" aria-label="むずかしさで えらぶ">
+          <button class="level-tab" data-group="level" data-filter="all" type="button"><span>🌟</span>ぜんぶ</button>
+          <button class="level-tab" data-group="level" data-filter="easy" type="button"><span>🐣</span>かんたん</button>
+          <button class="level-tab" data-group="level" data-filter="normal" type="button"><span>🐰</span>ふつう</button>
+          <button class="level-tab" data-group="level" data-filter="hard" type="button"><span>🦁</span>むずかしい</button>
+        </div>
+        <div class="filter-row style-tabs" role="group" aria-label="えの しゅるいで えらぶ">
+          <button class="level-tab" data-group="style" data-filter="all" type="button"><span>🖼️</span>ぜんぶ</button>
+          <button class="level-tab" data-group="style" data-filter="flat" type="button"><span>📖</span>えほん</button>
+          <button class="level-tab" data-group="style" data-filter="watercolor" type="button"><span>🎨</span>すいさい</button>
+          <button class="level-tab" data-group="style" data-filter="clay" type="button"><span>🧸</span>クレイ</button>
+          <button class="level-tab" data-group="style" data-filter="pixel" type="button"><span>👾</span>ドット</button>
+        </div>
+        <div id="stage-grid" class="stage-grid"></div>
+      </div>
     </main>
   </section>
 
@@ -178,6 +217,11 @@
     </header>
 
     <main class="page-container">
+      <div class="medal-shelf">
+        <h3 class="medal-shelf-title">🏅 ごほうび メダル</h3>
+        <div id="medal-grid" class="medal-grid"></div>
+      </div>
+
       <div class="stamp-book">
         <div class="stamp-book-header">
           <p class="stamp-book-lead" id="stamp-book-lead">スタンプを ぜんぶ あつめよう！</p>
@@ -189,11 +233,121 @@
     </main>
   </section>
 
+  <!-- ⑤ パズルあそび画面 -->
+  <section id="screen-puzzle" class="screen hidden">
+    <header class="top-banner compact-banner">
+      <div class="top-banner-inner">
+        <div class="nav-left">
+          <button id="btn-puzzle-back" class="pill-btn back-btn icon-only-btn" type="button" aria-label="タイトルへ もどる">🏠</button>
+          <h2 id="puzzle-stage-title" class="banner-title">🧩 パズル あそび</h2>
+        </div>
+        <div class="controls-group">
+          <button id="btn-puzzle-hint" class="pill-btn hint-btn" type="button">💡 おてほん</button>
+          <button id="btn-puzzle-next" class="pill-btn sound-btn" type="button">🔀 べつの え</button>
+          <button id="btn-puzzle-reset" class="pill-btn reset-btn icon-only-btn" type="button" aria-label="やりなおす">🔄</button>
+        </div>
+      </div>
+    </header>
+    <main class="mini-game-main">
+      <div class="mini-subbar">
+        <p id="puzzle-status-text" class="instruction-text">あと 4 ピース！</p>
+        <div class="puzzle-size-group">
+          <button class="puzzle-size-btn active" data-size="2" type="button">🐣 2×2</button>
+          <button class="puzzle-size-btn" data-size="3" type="button">🐰 3×3</button>
+          <button class="puzzle-size-btn" data-size="4" type="button">🦁 4×4</button>
+        </div>
+      </div>
+      <div class="puzzle-frame">
+        <div id="puzzle-board" class="puzzle-board"></div>
+        <div id="puzzle-preview-overlay" class="puzzle-preview-overlay hidden">
+          <img id="puzzle-preview-img" src="" alt="おてほん" />
+        </div>
+      </div>
+      <div id="puzzle-feedback" class="feedback-message">2つの ピースを タップして いれかえよう！</div>
+    </main>
+  </section>
+
+  <!-- ⑥ どこにいるかな？（きりぬきさがし）画面 -->
+  <section id="screen-findcrop" class="screen hidden">
+    <header class="top-banner compact-banner">
+      <div class="top-banner-inner">
+        <div class="nav-left">
+          <button id="btn-findcrop-back" class="pill-btn back-btn icon-only-btn" type="button" aria-label="タイトルへ もどる">🏠</button>
+          <h2 id="findcrop-stage-title" class="banner-title">🔎 どこにいるかな？</h2>
+        </div>
+        <div class="controls-group">
+          <button id="btn-findcrop-hint" class="pill-btn hint-btn" type="button">💡 ヒント</button>
+          <button id="btn-findcrop-next" class="pill-btn sound-btn" type="button">🔀 べつの え</button>
+          <button id="btn-findcrop-reset" class="pill-btn reset-btn icon-only-btn" type="button" aria-label="やりなおす">🔄</button>
+        </div>
+      </div>
+    </header>
+    <main class="mini-game-main">
+      <div class="mini-subbar">
+        <p id="findcrop-status-text" class="instruction-text">あと 4 こ さがそう！</p>
+      </div>
+      <div class="findcrop-stage-wrap">
+        <div id="findcrop-stage-box" class="picture-stage findcrop-stage-box" role="button" tabindex="0">
+          <img id="findcrop-img" src="" alt="さがす え" draggable="false" />
+          <div id="findcrop-overlay" class="overlay-layer"></div>
+        </div>
+      </div>
+      <div id="findcrop-tray" class="findcrop-tray" aria-label="さがす もの リスト"></div>
+      <div id="findcrop-feedback" class="feedback-message">したの まるい えと おなじ ところを タップしよう！</div>
+    </main>
+  </section>
+
+  <!-- ⑦ おぼえて クイズ画面 -->
+  <section id="screen-memory" class="screen hidden">
+    <header class="top-banner compact-banner">
+      <div class="top-banner-inner">
+        <div class="nav-left">
+          <button id="btn-memory-back" class="pill-btn back-btn icon-only-btn" type="button" aria-label="タイトルへ もどる">🏠</button>
+          <h2 class="banner-title">🧠 おぼえて クイズ</h2>
+        </div>
+        <div class="controls-group">
+          <button id="btn-memory-reset" class="pill-btn reset-btn" type="button">🔄 やりなおす</button>
+        </div>
+      </div>
+    </header>
+    <main class="mini-game-main">
+      <div class="mini-subbar">
+        <span id="memory-progress" class="stage-card-num">だい 1 もん / 3もん</span>
+        <p id="memory-prompt" class="instruction-text">この え を よーく おぼえてね！</p>
+      </div>
+
+      <div id="memory-memorize-box" class="memory-memorize-box">
+        <div class="memory-timer-wrap">
+          <div id="memory-timer-bar" class="memory-timer-bar"></div>
+        </div>
+        <p id="memory-timer-text" class="memory-timer-text">あと 5 びょう</p>
+        <div class="memory-big-card">
+          <img id="memory-memorize-img" src="" alt="おぼえる え" draggable="false" />
+        </div>
+        <button id="btn-memory-ready" class="mega-btn play-btn candy-btn memory-ready-btn" type="button">もう おぼえた！ ▶</button>
+      </div>
+
+      <div id="memory-quiz-box" class="memory-quiz-box hidden">
+        <button id="memory-choice-a" class="memory-choice-card" type="button">
+          <span class="choice-badge">A</span>
+          <img id="memory-choice-img-a" src="" alt="せんたくし A" draggable="false" />
+        </button>
+        <button id="memory-choice-b" class="memory-choice-card" type="button">
+          <span class="choice-badge">B</span>
+          <img id="memory-choice-img-b" src="" alt="せんたくし B" draggable="false" />
+        </button>
+      </div>
+
+      <div id="memory-feedback" class="feedback-message">どこに なにが あるかな？</div>
+    </main>
+  </section>
+
   <!-- クリア＆スタンプ獲得モーダル -->
   <div id="clear-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clear-title">
     <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
     <div class="modal-card">
       <div class="hanamaru-badge" aria-hidden="true">💮</div>
+      <div id="clear-stars" class="clear-stars" aria-label="ほし ひょうか">★★★</div>
       <h2 id="clear-title" class="clear-title">すごい！ ぜんぶ みつけたね！</h2>
 
       <div class="reward-stamp-box" id="reward-stamp-box">
@@ -226,7 +380,27 @@
     </div>
   </div>
 
-  <script src="stages.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <!-- ミニゲーム共通クリアモーダル -->
+  <div id="mini-clear-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mini-clear-title">
+    <div class="modal-card">
+      <div id="mini-clear-emoji" class="hanamaru-badge" aria-hidden="true">🧩</div>
+      <h2 id="mini-clear-title" class="clear-title">クリア！ すごいね！</h2>
+      <p id="mini-clear-desc" class="confirm-text">よく がんばったね！</p>
+      <div class="modal-actions modal-actions-kids">
+        <button id="btn-mini-next" class="mega-btn next-mega-btn candy-btn" type="button">▶ つぎの えで あそぶ！</button>
+        <div class="modal-sub-row">
+          <button id="btn-mini-again" class="big-btn primary-btn" type="button">🔄 もう1かい</button>
+          <button id="btn-mini-home" class="big-btn select-btn" type="button">🏠 タイトルへ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="stages.js?v=11"></script>
+  <script src="js/speech.js?v=11"></script>
+  <script src="js/games/puzzle.js?v=11"></script>
+  <script src="js/games/findcrop.js?v=11"></script>
+  <script src="js/games/memory.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

@@ -1,0 +1,317 @@
+/* 絵本の広場 */
+:root { --ink:#54362b; --edge:#91503a; --paper:#fff9e6; --leaf:#258867; --jam:#f45341 }
+body,button {font-family:"Hiragino Maru Gothic ProN","Meiryo","Yu Gothic UI",sans-serif}
+button {touch-action:manipulation;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible {outline:4px solid #1754ba;outline-offset:3px}
+.meadow {
+  display:grid;place-items:center;position:relative;padding:80px 16px 30px;
+  background:#c9ecf7 url("assets/title_bg.jpg") center bottom/cover no-repeat;
+  color:var(--ink);font-weight:900;text-align:center
+}
+.meadow button,#pace {
+  font-weight:900;border:3px solid var(--edge);border-radius:26px;
+  background:var(--paper);box-shadow:inset 0 3px #fff,0 4px var(--edge),0 7px 0 #65372521;
+  color:var(--ink);min-height:46px;font-size:17px;padding:6px 17px;
+  transition:transform .14s
+}
+.meadow button:enabled:active,#pace:active {transform:translateY(4px);box-shadow:inset 0 3px #0001}
+.tools {position:absolute;top:max(16px,env(safe-area-inset-top));left:2%;right:2%;display:flex;gap:12px}
+.tools button:first-child {margin-right:auto}
+.tools b {background:#da4237;color:white;display:inline-block;border-radius:20px;padding:1px 9px}
+.tools [aria-pressed=false] {background:#e4e2db;color:#605956}
+.shelf {width:min(890px,78vw);animation:arrive .4s ease-out}
+.shelf h1 {
+  font-size:clamp(40px,5.3vw,77px);line-height:1.14;margin:0 0 .43em;
+  letter-spacing:.015em;color:#f85738;font-weight:1000;
+  -webkit-text-stroke:.048em currentColor;
+  filter:drop-shadow(0 5px 0 #994b27) drop-shadow(0 3px 0 #fff) drop-shadow(0 5px 4px #66390940)
+}
+.shelf h1 span,.shelf h1 strong {display:inline-block;paint-order:stroke fill;-webkit-text-stroke:.16em #fffdf3;transform:rotate(-4deg)}
+.shelf h1 span:nth-child(2){color:#149c87;transform:translateY(-.08em)}
+.shelf h1 strong {color:#ef9012;transform:rotate(5deg)}
+.feature,.lesson {
+  background:var(--paper);border:4px solid var(--edge);border-radius:38px;
+  box-shadow:inset 0 0 0 6px white,0 6px var(--edge),0 13px 0 #6c351b26;
+  padding:16px;display:flex;align-items:center;gap:16px
+}
+.pair {display:flex;gap:6px;width:63%;position:relative}
+.pair img {width:calc(50% - 3px);aspect-ratio:1;object-fit:cover;border-radius:21px;border:3px solid #a26039}
+.pair i {position:absolute;width:14%;aspect-ratio:1;border-radius:100%;border:5px solid #ff373a;box-shadow:0 0 0 3px white;top:20%;left:60%;transform:rotate(-12deg)}
+.invite {flex:1}
+.invite small {color:#885233;font-size:clamp(14px,1.4vw,19px)}
+.invite h2 {font-size:clamp(22px,2.35vw,34px);margin:4px 0 14px;letter-spacing:-.04em}
+#btn-continue,#advance {
+  background:linear-gradient(#ff7956,#f34232);color:white;border-color:#ad3525;
+  text-shadow:0 2px #b32e25;box-shadow:inset 0 4px #ffab85,0 5px #ac3521,0 9px #eac399;
+  width:94%;border-radius:60px;font-size:clamp(23px,2.3vw,32px);padding:10px 4px
+}
+#btn-start-game {margin-top:17px;background:#ffdf71;border-color:#ae632b;box-shadow:inset 0 3px #fff4ba,0 3px #ae632b}
+.shelf h3 {font-size:20px;margin:24px auto 12px;display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 2px white}
+.shelf h3:before,.shelf h3:after {content:"";width:70px;border-bottom:5px dotted #995531}
+.books {display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.books button {
+  position:relative;color:white;background:var(--cover);border:4px solid white;
+  box-shadow:0 0 0 3px var(--spine),0 6px var(--spine),0 12px #53362122;
+  padding:0 0 6px;overflow:hidden;font-size:clamp(18px,1.72vw,24px);text-shadow:0 2px var(--spine);
+  --cover:#199f7b;--spine:#13674d
+}
+.books button:nth-child(2){--cover:#278ccb;--spine:#19588b}
+.books button:nth-child(3){--cover:#965dc1;--spine:#663e99}
+.books button:nth-child(4){--cover:#ee7823;--spine:#ad4925}
+.books img {width:100%;height:clamp(82px,14vh,148px);object-fit:cover;display:block;margin-bottom:5px}
+.books i {position:absolute;left:5px;top:5px;background:var(--paper);border-radius:50%;font-style:normal;padding:4px;text-shadow:none;line-height:1.2}
+@media(hover:hover){
+  .meadow button:enabled:hover,#pace:hover {transform:translateY(-4px) scale(1.035)}
+}
+@keyframes arrive {from {transform:translateY(10px);opacity:.5}}
+.lesson {display:block;width:min(640px,96vw);padding:26px 12px}
+.lesson h2 {font-size:clamp(28px,4vw,42px);margin:0 0 12px}
+.lesson p {font-size:clamp(16px,2vw,21px)}
+#courses button {display:block;margin:18px auto;width:min(95%,400px);background:#ffe181;font-size:clamp(17px,3vw,23px);padding:16px 4px}
+#courses button:nth-of-type(2){background:#ffc9b7}
+#courses button:nth-of-type(3){background:#b7eed4}
+#trail {font-size:32px;color:#ed9116;letter-spacing:5px}
+#fruit {font-size:26px;display:grid;justify-items:center;align-content:center;min-height:170px}
+#fruit div {display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#fruit div:has(:nth-child(-n+4):last-child) {display:flex}
+#fruit button {position:relative;padding:0;font-size:clamp(25px,7vw,44px);width:min(14vw,80px);aspect-ratio:1;border:2px solid #f8ce86;background:#fff3cc;box-shadow:none;border-radius:20%}
+#fruit button[data-number]:after {content:attr(data-number);position:absolute;inset:0;background:#187a60d9;color:white;border-radius:inherit;display:grid;place-content:center}
+#choices button {font-size:32px;width:23%;max-width:100px;margin:0 4px;padding:8px 0;background:#ffe078}
+#choices :disabled {opacity:.45}
+#choices .right {background:#198468;color:white;opacity:1}
+#advance {margin-top:22px;max-width:300px}
+#pace {font-size:15px;min-height:44px}
+@media(max-width:900px){.shelf{width:min(94vw,740px)}}
+@media(max-width:559px){
+  .tools {gap:6px;top:max(10px,env(safe-area-inset-top))}
+  .tools button {font-size:14px;padding:5px 9px;border-width:2px}
+  .meadow {padding:78px 8px 22px}
+  .shelf {width:min(92vw,450px)}
+  .shelf h1 {font-size:min(8.7vw,43px);margin-bottom:18px}
+  .feature {display:block;padding:10px;border-radius:24px;border-width:3px}
+  .pair {width:100%}
+  .pair img {border-radius:15px;border-width:2px;max-height:24vh}
+  .pair i {border-width:3px;box-shadow:0 0 0 2px white}
+  .invite {display:grid;grid-template-columns:1.1fr 1fr;gap:6px;align-items:center;padding:6px 0}
+  .invite h2 {font-size:clamp(16px,5vw,22px);margin:0;grid-area:1/1}
+  .invite small {font-size:12px}
+  #btn-continue,#btn-start-game {margin:0;width:100%;font-size:17px;padding:5px 0}
+  #btn-start-game {font-size:15px}
+  .books {grid-template-columns:repeat(2,1fr);gap:15px}
+  .books button {border-radius:18px;font-size:17px;border-width:3px;padding-bottom:3px}
+  .books img {height:clamp(60px,10vh,104px);margin-bottom:2px}
+  .shelf h3 {font-size:17px;margin:17px auto 9px}
+}
+@media(max-height:745px) and (min-width:691px){
+  .shelf {width:min(78vw,740px)}
+  .shelf h1 {font-size:40px}
+  .meadow {padding-top:65px}
+  .pair {width:min(63%,62dvh);margin:auto}
+  .pair img {max-height:31vh}
+  .books img {height:12vh}
+}
+
+/* 冒険マップと共通の操作パネル */
+:root {--pink-dark:#874024;--pink-main:#e7ae62;--pink-light:#fff1c7;--pink-check:#f3d69d}
+.screen:not(.meadow) {
+  background:radial-gradient(#fff9 1.5px,transparent 2px) 0 0/18px 18px,linear-gradient(#bfecfa,#effaf1 70%,#e5f6ca)
+}
+.screen .top-banner {
+  background:repeating-linear-gradient(110deg,#fff9e7 0 14px,#fff5d8 14px 28px);
+  border-bottom:3px solid #ae693a;box-shadow:0 3px #6f45231f
+}
+.screen .banner-title {color:var(--ink);text-shadow:0 2px white}
+.screen .pill-btn,#map-pages button,.modal-card .big-btn {
+  border:2px solid var(--edge);box-shadow:inset 0 3px #fffc,0 3px var(--edge);
+  background:var(--paper);min-width:44px;min-height:44px;color:var(--ink)
+}
+.screen .hint-btn,.modal-card .primary-btn {background:#ffdc63}
+.screen .back-btn {background:#ffce7c}
+#world-stage-canvas {
+  background:#c5e48f url("assets/meadow.png") center/100% 100% no-repeat;
+  border:4px solid #915032;box-shadow:0 6px #793f28,0 12px #72502c24;
+  padding:10px 6px
+}
+#world-banner {width:fit-content;gap:16px;margin:0 auto;background:var(--paper);border:2px solid var(--edge);font-size:16px}
+#world-road-wrap {height:clamp(378px,calc(100dvh - 334px),560px);max-width:82%}
+#world-path {height:100%}
+#world-path .road-node-circle {overflow:visible;border-color:#fff9df}
+#world-path .road-node-circle img {border-radius:50%}
+#world-path .road-node-num {left:-7px;top:-5px;background:#a04e2b;font-size:16px;width:32px;height:32px}
+#world-path .locked img {filter:saturate(.8) brightness(.88)}
+#world-path .road-node-lock {inset:auto -7px -5px auto;font-size:23px;background:var(--paper);border-radius:50%;padding:3px}
+#world-path .locked .road-node-title,#world-path .road-node-stars:empty {display:none}
+#world-path .next-up .road-node-circle {border-color:#ffc123}
+#world-path .road-node-title {margin-top:5px;max-width:28vw;overflow:hidden;text-overflow:ellipsis}
+#world-path .guide-mascot {top:-34px;font-size:26px}
+#map-pages {display:flex;align-items:center;justify-content:center;gap:10px}
+#map-pages button,#map-pages b {border-radius:30px;padding:6px 16px;background:var(--paper);color:var(--ink);font-size:18px}
+#map-pages button:disabled {opacity:.6;cursor:default}
+#island-tabs .island-chip {border:3px solid #ab6336;box-shadow:0 4px #864220;background:var(--paper)}
+#island-tabs .island-chip.active {background:#ffdd6b;box-shadow:0 4px #864220,inset 0 0 0 3px #fff4bb}
+#island-tabs {padding:4px 0 8px}
+#screen-play .status-bar {border:0;background:none;box-shadow:none;justify-content:center;gap:16px;padding:0}
+#instruction-text {background:var(--paper);border:2px solid var(--edge);padding:2px 14px;border-radius:40px}
+#progress-dots {background:#74472e;border:3px solid #fff6e0;padding:4px 8px;border-radius:40px;box-shadow:inset 0 3px #502b20}
+#progress-dots .progress-dot {background:#513422;border:2px solid #af805c;width:22px;height:22px}
+#progress-dots .found {background:#ffca36;border-color:#fff399}
+#progress-dots .found:after {color:#93481b}
+.picture-card {--frame:#177e73;border-color:var(--frame)}
+.picture-card:nth-child(2){--frame:#bc522a}
+.picture-card .picture-header {background:var(--frame)}
+.screen .feedback-message,.screen .cheer-avatar {border-color:#c68a45;background:var(--paper);color:var(--ink)}
+#pop-banner {top:18%;pointer-events:none;font-size:clamp(16px,3vw,30px)}
+.modal-backdrop {background:#25372b99;backdrop-filter:blur(5px)}
+.modal-backdrop .modal-card {background:var(--paper);border:5px solid #ffda74;box-shadow:0 0 0 4px #904e2c,0 9px #904e2c,0 22px 48px #35281e66}
+.modal-card .clear-title {color:var(--ink)}
+.modal-card .mega-btn,.screen .memory-ready-btn {background:linear-gradient(#ff8058,#ec422f);border:3px solid #aa3627;box-shadow:0 5px #963826;color:white;text-shadow:0 2px #ae3624}
+@media(max-width:690px){
+  #world-stage-canvas {background-size:auto 100%}
+  #world-road-wrap {max-width:100%;height:clamp(355px,calc(100dvh - 315px),500px)}
+  #world-path .road-node-circle {width:21vw;height:21vw;max-width:90px;max-height:90px}
+  #world-banner {font-size:14px;gap:5px;padding:4px 9px}
+  #island-tabs {gap:5px}
+  #island-tabs .island-chip {padding:4px;width:100%;min-width:0}
+  #island-tabs .island-chip-name {font-size:12px}
+  #progress-dots .progress-dot {width:15px;height:15px}
+  #progress-dots {gap:3px;padding:4px}
+  #screen-play .status-bar {flex-direction:row;gap:5px;flex-wrap:nowrap}
+  #instruction-text {white-space:nowrap;font-size:15px;padding:1px 6px}
+  .screen .banner-title {font-size:16px}
+  .screen .controls-group {gap:5px}
+  .screen .pill-btn {padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+.puzzle-slot canvas,.tray-piece canvas,.crop-chip canvas {display:block;width:100%;height:100%;pointer-events:none}
+.screen .mini-subbar {border:2px solid #ba7c42;justify-content:center;gap:14px;background:var(--paper)}
+.screen .mini-game-main {gap:14px}
+#memory-memorize-box .memory-big-card {width:min(88vw,58dvh,660px)}
+#screen-memory .mini-game-main {max-width:min(100vw,1400px,calc(200dvh - 460px))}
+#memory-quiz-box img,.memory-big-card img {object-fit:contain;background:#fffdf6}
+@media(min-width:700px){
+  .tools button,.screen .pill-btn,#map-pages button,#pace {min-width:52px;min-height:50px;font-size:19px}
+  .screen .controls-group {gap:12px}
+  #btn-hint,#btn-findcrop-hint {padding-inline:20px}
+  #world-path .road-node-circle {width:clamp(86px,13dvh,125px);height:clamp(86px,13dvh,125px)}
+  #world-road-wrap {height:clamp(320px,calc(100dvh - 374px),690px)}
+  #map-pages button {width:82px}
+  #screen-play .feedback-message {font-size:19px;padding:7px 20px}
+  #screen-play .progress-dot {width:26px;height:26px}
+  #screen-play .progress-dot.found:after {font-size:20px}
+  .meadow .books button {font-size:clamp(19px,2.2vw,25px)}
+  .lesson {width:min(760px,90vw)}
+  #fruit button {width:min(10vw,11dvh,105px);font-size:clamp(38px,6vw,60px)}
+  #choices button {font-size:42px;max-width:132px;min-height:74px;margin-inline:10px}
+  #courses button {width:490px;min-height:82px;font-size:26px}
+  #courses small {margin-left:16px}
+  #puzzle-tray {display:grid;grid-template-columns:repeat(var(--pieces),1fr);width:100%}
+  #puzzle-tray .tray-piece {width:100%;height:auto;aspect-ratio:1;min-width:0}
+  #findcrop-tray .crop-chip {width:min(11vw,14dvh,122px);height:auto;aspect-ratio:1}
+  .mini-game-main .feedback-message {font-size:19px}
+  .memory-memorize-box .memory-ready-btn {max-width:360px}
+  .modal-backdrop .modal-card {max-width:530px}
+}
+@media(min-width:700px) and (orientation:landscape){
+  #screen-puzzle .mini-game-main,#screen-findcrop .mini-game-main {
+    --board:min(55vw,calc(100dvh - 125px),790px);
+    display:grid;grid-template-columns:var(--board) min(38vw,calc(100dvh - 302px),500px);
+    grid-template-rows:auto auto auto;justify-content:center;align-content:center;
+    min-height:calc(100dvh - 80px);max-width:none;gap:16px 2vw;padding:12px
+  }
+  #puzzle-frame,.screen .findcrop-stage-wrap {grid-area:1/1/4/2;width:100%;align-self:center}
+  :is(#screen-puzzle,#screen-findcrop) .mini-subbar {align-self:end}
+  :is(#puzzle-feedback,#findcrop-feedback) {align-self:start;justify-self:center}
+  #findcrop-tray {padding:18px 10px;gap:18px}
+  #memory-memorize-box .memory-big-card {width:min(60vw,calc(100dvh - 397px),680px)}
+  #screen-memory .mini-game-main {gap:10px;padding-bottom:8px}
+  #screen-memory .memory-stage-area {min-height:0}
+}
+@media(min-width:560px) and (orientation:portrait){
+  .meadow .shelf {width:91vw}
+  .shelf h1 {font-size:7.4vw;margin-bottom:.65em}
+  .feature {padding:2vw;gap:1vw}
+  .invite h2 {font-size:2.9vw}
+  .invite small {font-size:1.8vw}
+  .shelf h3 {margin:3.5vh auto 2vh;font-size:24px}
+  .books {grid-template-columns:repeat(2,1fr);gap:2.1vh 2.8vw}
+  .books img {height:16vh;object-position:center 50%}
+  .books i {font-size:30px}
+  .books button {padding-bottom:9px}
+  #world-stage-canvas {background-size:auto 100%}
+  #world-road-wrap {max-width:98%}
+  #screen-puzzle .mini-game-main,#screen-findcrop .mini-game-main {max-width:100%}
+  #puzzle-frame {width:min(76vw,49dvh)}
+  #puzzle-tray {display:grid;width:100%;grid-template-columns:repeat(8,1fr);max-width:min(95vw,64dvh)}
+  #puzzle-tray .tray-piece {width:100%;height:auto;aspect-ratio:1;min-width:0}
+  #puzzle-tray[data-size="2"] {grid-template-columns:repeat(4,1fr);max-width:52dvh}
+  #puzzle-tray[data-size="3"] {grid-template-columns:repeat(5,1fr);max-width:52dvh}
+  .screen .findcrop-stage-wrap {width:min(90vw,64dvh)}
+  #memory-quiz-box {grid-template-columns:1fr;width:min(88vw,calc(50dvh - 125px));margin:auto}
+  #memory-memorize-box .memory-big-card {width:min(86vw,calc(100dvh - 421px))}
+}
+@media(min-width:970px) and (orientation:landscape){
+  #screen-play {position:relative}
+  #screen-play .status-bar {position:absolute;top:12px;left:29%;right:23%;gap:8px}
+  #screen-play .nav-left {max-width:28%}
+  #screen-play .banner-title {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(17px,2vw,24px)}
+  #screen-play .progress-dots {flex-wrap:nowrap}
+  #screen-play .progress-dot {width:clamp(17px,1.85vw,26px);height:clamp(17px,1.85vw,26px)}
+  #instruction-text {white-space:nowrap}
+}
+@media(max-width:699px){
+  #screen-memory .mini-game-main {max-width:100%}
+  #memory-memorize-box .memory-big-card {width:min(85vw,47dvh)}
+  #screen-select .banner-title {font-size:14px}
+  #screen-select .top-banner-inner {gap:4px}
+  #screen-select .nav-left {gap:4px}
+  #world-path .road-node-title {white-space:normal;font-size:12px;padding:3px}
+  #puzzle-tray .tray-piece {max-width:16vw;max-height:16vw}
+}
+
+@media(min-width:560px) and (max-width:699px) and (orientation:portrait){
+  .invite h2 {font-size:17px}
+  #btn-continue,#btn-start-game {font-size:17px;padding:7px 4px}
+  .books img {height:14dvh}
+  #puzzle-tray {gap:5px}
+  #puzzle-frame {width:min(72vw,48dvh)}
+}
+@media(min-width:700px) and (max-height:695px){
+  #island-tabs .island-chip {flex-direction:row;justify-content:center;gap:6px;padding:4px}
+  #island-tabs .island-chip-thumb {width:42px;height:42px}
+  #island-tabs {margin-bottom:2px}
+  #world-road-wrap {height:calc(100dvh - 305px)}
+  #world-path .road-node-circle {width:76px;height:76px}
+  #world-path .guide-mascot {top:-21px;font-size:20px}
+  #screen-select .map-page-container {padding-bottom:14px}
+  #screen-memory .mini-game-main {max-width:98vw}
+  #memory-quiz-box {max-width:calc(200dvh - 470px)}
+  #fruit {min-height:125px}
+  .lesson {padding:14px}
+}
+@media(min-width:700px) {
+  #memory-memorize-box:has(.memory-timer-row.hidden) .memory-big-card {width:min(78vw,calc(100dvh - 357px),700px)}
+  #screen-count .lesson:has(#round:not([hidden])) {padding-block:16px}
+  #round p {margin:12px 0}
+  .screen .mini-game-main .feedback-message {max-width:100%}
+}
+@media(max-width:559px){
+  #puzzle-tray .tray-piece {width:16vw;height:16vw}
+}
+
+.modal-card .next-mega-btn,.screen .memory-ready-btn {animation:none}
+@media(min-width:560px) and (orientation:portrait){
+  #screen-puzzle .mini-game-main {min-height:calc(100dvh - 84px);justify-content:center}
+  #screen-puzzle #puzzle-frame {width:min(78vw,54dvh)}
+  #screen-puzzle #puzzle-tray[data-size="3"] {max-width:46dvh}
+}
+
+@media(min-width:700px) and (max-height:695px){
+  #round:has(#advance:not([hidden])) #choices {display:none}
+  #round #advance {margin-top:4px}
+  #screen-count .lesson {padding:10px}
+  #courses button {min-height:66px;margin:14px auto}
+  #courses p {margin:12px 0}
+}

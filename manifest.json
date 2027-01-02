@@ -1,12 +1,12 @@
 {
   "name": "まちがいさがし ランド",
   "short_name": "まちがいランド",
-  "description": "5さいからたのしくあそべる！まちがいさがし・パズル・どこにいるかな？・おぼえてクイズの4つのちいくゲーム",
+  "description": "5さいからたのしくあそべる！まちがいさがし・パズル・どこにいるかな？・おぼえてクイズ・かずあそびの5つのちいくゲーム",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffdf7",
-  "theme_color": "#f48fb1",
+  "theme_color": "#fff5d8",
   "lang": "ja",
   "icons": [
     {

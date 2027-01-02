@@ -1,14 +1,32 @@
 (() => {
   const STORAGE_KEY = "machigai_land_progress_v1";
+  const PARTIAL_KEY = "machigai_land_partial_v1";
+  const partial = loadPartial();
+  function loadPartial() {
+    try {
+      const data = JSON.parse(localStorage.getItem(PARTIAL_KEY));
+      if (data && typeof data === "object" && !Array.isArray(data)) return data;
+    } catch {}
+    return {};
+  }
+  function savePartial() {
+    const stage = getCurrentStage();
+    delete partial[stage.id];
+    if (foundIds.size && foundIds.size < stage.differences.length) {
+      partial[stage.id] = [...foundIds];
+    }
+    try { localStorage.setItem(PARTIAL_KEY, JSON.stringify(partial)); } catch {}
+  }
   const MINI_KEY = "machigai_land_mini_v1";
   const MODE_PROGRESS_KEY = "machigai_land_mode_progress_v1";
 
   let currentGameMode = "diff"; // "diff" | "puzzle" | "findcrop" | "memory"
+  let justUnlockedKey = null;
   let currentScreen = "title";
   let prevScreenBeforeStamps = "title";
   let selectViewMode = "map"; // "map" | "grid"
   let currentIslandId = "easy";
-  let usedHintInStage = false;
+  let hintTarget = null;
   const SOUND_KEY = "machigai_land_sound_v1";
   const MISS_LIMIT = 3; // つづけて まちがえたら ヒントに さそう
   const IDLE_MS = 20000; // てが とまったら ヒントに さそう
@@ -28,6 +46,7 @@
 
   // 画面セクション
   const screens = {
+    count: document.getElementById("screen-count"),
     title: document.getElementById("screen-title"),
     select: document.getElementById("screen-select"),
     play: document.getElementById("screen-play"),
@@ -99,8 +118,14 @@
     try { localStorage.setItem(MINI_KEY, JSON.stringify(miniClears)); } catch {}
     if (stageId) {
       if (!modeProgress[kind]) modeProgress[kind] = {};
+      const wasCleared = Boolean(modeProgress[kind][stageId]);
       modeProgress[kind][stageId] = { clearedAt: new Date().toISOString(), stars: 3 };
       saveModeProgress();
+      if (!wasCleared) {
+        const curIdx = STAGES.findIndex((s) => s.id === stageId);
+        const nxt = getNextInSameCourse(curIdx);
+        if (nxt >= 0) justUnlockedKey = `${kind}:${STAGES[nxt].id}`;
+      }
     }
   }
 
@@ -285,7 +310,7 @@
 
     // あそんだ あとは、さっきの ステージの ところへ もどす
     if (name === "select" && from === "play") {
-      const card = stageGrid.querySelector(`[data-index="${currentStageIndex}"]`);
+      const card = selectViewMode === "grid" && stageGrid.querySelector(`[data-index="${currentStageIndex}"]`);
       if (card) card.scrollIntoView({ block: "center", behavior: "instant" });
     }
   }
@@ -333,6 +358,7 @@
   }
 
   function renderTitle() {
+    renderContinue();
     titleStampCount.textContent = String(getEarnedCount());
   }
 
@@ -344,6 +370,10 @@
 
   // つぎに あそぶ ステージ：さいごに クリアした ところの つぎから さがす
   function getContinueIndex() {
+    for (const id of Object.keys(partial).reverse()) {
+      const idx = STAGES.findIndex(st => st.id === id);
+      if (idx >= 0 && Array.isArray(partial[id]) && partial[id].length) return idx;
+    }
     let last = -1;
     let lastAt = "";
     STAGES.forEach((st, idx) => {
@@ -353,16 +383,17 @@
         last = idx;
       }
     });
-    for (let i = 1; i <= STAGES.length; i++) {
-      const idx = (last + i) % STAGES.length;
-      if (!clearedStages[STAGES[idx].id]) return idx;
-    }
-    return -1;
+    // 同じコースの次の問題を優先する
+    const next = last >= 0 ? getNextInSameCourse(last) : -1;
+    if (next >= 0 && !clearedStages[STAGES[next].id]) return next;
+    return STAGES.findIndex(st => !clearedStages[st.id]);
   }
 
   function renderContinue() {
     if (!btnContinue) return;
-    const idx = getContinueIndex();
+    const idx = Math.max(0, getContinueIndex());
+    document.querySelector(".pair i").hidden = idx !== 0;
+    document.getElementById("partner").src = STAGES[idx].diffImage;
     btnContinue.classList.toggle("hidden", idx < 0);
     if (idx < 0) return;
     const st = STAGES[idx];
@@ -370,7 +401,7 @@
     const imgEl = document.getElementById("continue-img");
     if (imgEl) imgEl.src = st.origImage;
     const lblEl = document.getElementById("continue-label");
-    if (lblEl) lblEl.textContent = getEarnedCount() > 0 ? "つづきから あそぶ" : "ここから はじめよう";
+    if (lblEl) lblEl.textContent = partial[st.id] || getEarnedCount() > 0 ? "つづきから" : "あそぶ";
     const ttlEl = document.getElementById("continue-title");
     if (ttlEl) ttlEl.textContent = `${st.stampEmoji || "⭐"} ${st.title}`;
   }
@@ -391,7 +422,7 @@
     diff:     { title: "🔍 まちがいさがし", easySub: "かんたん", normalSub: "ふつう", hardSub: "むずかしい" },
     puzzle:   { title: "🧩 パズル マップ",  easySub: "4こ",     normalSub: "9こ",    hardSub: "16こ" },
     findcrop: { title: "🔎 さがそう マップ", easySub: "3こ",     normalSub: "4こ",    hardSub: "5こ" },
-    memory:   { title: "🧠 おぼえて マップ", easySub: "7びょう", normalSub: "5びょう", hardSub: "3びょう" }
+    memory:   { title: "🧠 おぼえて マップ", easySub: "かんたん", normalSub: "ふつう", hardSub: "むずかしい" }
   };
 
   function launchStageByMode(stageIdx) {
@@ -440,7 +471,7 @@
     return -1;
   }
 
-  function renderWorldMap() {
+  function renderWorldMap(page) {
     const islandTabsEl = document.getElementById("island-tabs");
     const worldCanvasEl = document.getElementById("world-stage-canvas");
     const worldBannerEl = document.getElementById("world-banner");
@@ -450,8 +481,6 @@
 
     const activeMap = getActiveClearedMap();
     const modeInfo = MODE_META[currentGameMode] || MODE_META.diff;
-    const selectHeaderTitle = document.querySelector("#screen-select .banner-title");
-    if (selectHeaderTitle) selectHeaderTitle.textContent = modeInfo.title;
 
     islandTabsEl.innerHTML = "";
     ISLANDS.forEach((isl) => {
@@ -460,6 +489,8 @@
       const subLbl = isl.id === "easy" ? modeInfo.easySub : isl.id === "normal" ? modeInfo.normalSub : modeInfo.hardSub;
       const btn = document.createElement("button");
       btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(isl.id === currentIslandId));
       btn.className = "island-chip" + (isl.id === currentIslandId ? " active" : "");
       btn.innerHTML = `
         <span class="island-chip-thumb">
@@ -484,55 +515,69 @@
       if (activeIsland.match(st)) items.push({ st, idx });
     });
     const clearedInIsland = items.filter((it) => Boolean(activeMap[it.st.id])).length;
+    worldBannerEl.setAttribute("aria-live", "polite");
     worldBannerEl.innerHTML = `<span>${activeIsland.icon} ${activeIsland.name}</span><span class="world-banner-prog">💮 ${clearedInIsland} / ${items.length}</span>`;
 
-    // くねくね1本道の座標を計算（左25% → 中央50% → 右75% → 中央50% → ...）
-    const xPattern = [26, 52, 74, 50];
-    const stepY = 148;
-    const topPad = 104;
-    const totalH = topPad + Math.max(1, items.length) * stepY + 40;
-    worldPathEl.style.height = `${totalH}px`;
+    const size = 6;
+    const pages = Math.ceil(items.length / size);
+    const next = items.findIndex(({st,idx}) => !activeMap[st.id] && isStageUnlocked(idx));
+    page ??= Math.floor(Math.max(0,next) / size);
+    const pager = document.getElementById("map-pages");
+    pager.innerHTML = '<button aria-label="まえの ページ">◀</button><b></b><button aria-label="つぎの ページ">▶</button>';
+    pager.querySelector("b").textContent = (page+1) + " / " + pages;
+    pager.firstChild.disabled = page === 0;
+    pager.lastChild.disabled = page === pages-1;
+    pager.firstChild.onclick = () => { playButtonSound(); renderWorldMap(page-1); };
+    pager.lastChild.onclick = () => { playButtonSound(); renderWorldMap(page+1); };
+    const xPattern = [17,50,83,83,50,17];
+    const totalH = 400;
     worldPathEl.innerHTML = "";
-
     const pts = [];
-    let nextNodeEl = null;
-    let markedNext = false;
-
-    items.forEach(({ st, idx }, order) => {
-      const xPct = xPattern[order % xPattern.length];
-      const yPx = topPad + order * stepY;
-      pts.push({ xPct, yPx });
-
+    items.slice(page*size, (page+1)*size).forEach(({ st, idx }, slot) => {
+      const order = page*size + slot;
+      const xPct = xPattern[slot];
+      const yPx = [116,92,116,290,268,290][slot];
+      pts.push({xPct,yPx});
       const rec = activeMap[st.id];
       const unlocked = isStageUnlocked(idx);
-      const isNext = unlocked && !rec && !markedNext;
-      if (isNext) markedNext = true;
+      const isNext = order === next;
+      const isJustUnlocked = justUnlockedKey === `${currentGameMode}:${st.id}`;
+      const mascot = window.AppExtras ? window.AppExtras.getMascot() : "🐶";
       const stars = rec ? (rec.stars === 2 ? "★★☆" : "★★★") : "";
 
       const node = document.createElement("button");
       node.type = "button";
-      node.className = "road-node" + (rec ? " cleared" : "") + (isNext ? " next-up" : "") + (!unlocked ? " locked" : "");
+      node.className = "road-node" + (rec ? " cleared" : "") + (isNext ? " next-up" : "") + (!unlocked ? " locked" : "") + (isJustUnlocked ? " just-unlocked" : "");
       node.style.left = `${xPct}%`;
-      node.style.top = `${yPx}px`;
+      node.style.top = (yPx / totalH * 100) + "%";
       node.dataset.index = String(idx);
       node.setAttribute("aria-label", unlocked ? `${order + 1} ${st.title}` : `${order + 1} かぎが かかっているよ`);
       node.innerHTML = `
-        ${isNext ? `<span class="guide-mascot" aria-hidden="true">🐶<span class="guide-bubble">ここ！</span></span>` : ""}
+        ${isNext ? `<span class="guide-mascot" aria-hidden="true">${mascot}<span class="guide-bubble">ここ！</span></span>` : ""}
         <span class="road-node-circle">
           <img src="${st.origImage}" alt="${unlocked ? st.title : ""}" loading="lazy" />
           <span class="road-node-num">${order + 1}</span>
           ${rec ? `<span class="road-node-done">💮</span>` : ""}
           ${!unlocked ? `<span class="road-node-lock" aria-hidden="true">🔒</span>` : ""}
+          ${isJustUnlocked ? `<span class="unlock-burst" aria-hidden="true">🔓✨</span>` : ""}
         </span>
         <span class="road-node-stars">${rec ? stars : ""}</span>
         <span class="road-node-title">${unlocked ? st.title : "？？？"}</span>
       `;
+      if (isJustUnlocked) {
+        justUnlockedKey = null;
+        setTimeout(() => {
+          if (window.AppExtras) window.AppExtras.playUnlock();
+          if (window.AppSpeech) window.AppSpeech.speak("あたらしい ステージが ひらいたよ！");
+        }, 250);
+      }
       node.addEventListener("click", () => {
         if (!unlocked) {
           playMissSound();
           node.classList.remove("shake-lock");
           void node.offsetWidth;
           node.classList.add("shake-lock");
+          worldBannerEl.firstChild.textContent = "まえの えを クリアしよう！";
           if (window.AppSpeech) window.AppSpeech.speak("まえの ステージを クリアすると あくよ！");
           return;
         }
@@ -540,13 +585,13 @@
         launchStageByMode(idx);
       });
       worldPathEl.appendChild(node);
-      if (isNext) nextNodeEl = node;
+
     });
 
     // SVGで太いくねくね道路を描画（viewBox 0..100 x totalH）
     roadSvgEl.setAttribute("viewBox", `0 0 100 ${totalH}`);
     roadSvgEl.setAttribute("preserveAspectRatio", "none");
-    roadSvgEl.style.height = `${totalH}px`;
+    roadSvgEl.style.height = "100%";
     if (pts.length >= 2) {
       let d = `M ${pts[0].xPct} ${pts[0].yPx}`;
       for (let i = 1; i < pts.length; i++) {
@@ -556,22 +601,19 @@
         d += ` C ${p0.xPct} ${midY}, ${p1.xPct} ${midY}, ${p1.xPct} ${p1.yPx}`;
       }
       roadSvgEl.innerHTML = `
-        <path d="${d}" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-        <path d="${d}" fill="none" stroke="#ffd59a" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-        <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <path d="${d}" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="29" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <path d="${d}" fill="none" stroke="#edb467" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <path d="${d}" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="8 12" stroke-linecap="round" vector-effect="non-scaling-stroke" />
       `;
     } else {
       roadSvgEl.innerHTML = "";
     }
 
-    if (nextNodeEl) {
-      requestAnimationFrame(() => {
-        nextNodeEl.scrollIntoView({ block: "center", behavior: "instant" });
-      });
-    }
+
   }
 
   function renderStageSelect() {
+    document.querySelector("#screen-select .banner-title").textContent = MODE_META[currentGameMode].title;
     const mapView = document.getElementById("world-map-view");
     const gridView = document.getElementById("grid-list-view");
     const toggleIcon = document.getElementById("toggle-view-icon");
@@ -707,29 +749,44 @@
     return STAGES[currentStageIndex];
   }
 
-  function startStage(index) {
+  function startStage(index, reset = false) {
     currentStageIndex = index;
     foundIds = new Set();
     missStreak = 0;
-    usedHintInStage = false;
+    hintTarget = null;
     clearHintRings();
     stopConfetti();
     clearModal.classList.add("hidden");
 
     const stage = getCurrentStage();
     playStageTitle.textContent = stage.title;
-    cheerAvatar.textContent = stage.stampEmoji || "🐶";
+    cheerAvatar.textContent = window.AppExtras ? window.AppExtras.getMascot() : (stage.stampEmoji || "🐶");
     imgOrig.src = stage.origImage;
     imgDiff.src = stage.diffImage;
 
     overlayOrig.innerHTML = "";
     overlayDiff.innerHTML = "";
+    overlayOrig.style.inset = "0";
+    overlayDiff.style.inset = "0";
+    if (imgOrig.complete && imgOrig.naturalWidth) alignOverlay(imgOrig, overlayOrig);
+    if (imgDiff.complete && imgDiff.naturalWidth) alignOverlay(imgDiff, overlayDiff);
 
     updateStatusUI();
-    setFeedback("ちがう ところを タップしてね！", "");
+    const saved = partial[stage.id];
+    if (reset) savePartial();
+    else if (Array.isArray(saved) && saved.length < stage.differences.length) {
+      for (const diff of stage.differences) {
+        if (saved.includes(diff.id)) {
+          foundIds.add(diff.id);
+          addFoundMarker(diff, false);
+        }
+      }
+      updateStatusUI();
+    }
+    setFeedback(foundIds.size ? "つづきから さがそう！" : "ちがう ところを タップしてね！", "");
     showScreen("play");
     if (window.AppSpeech) {
-      window.AppSpeech.speak(`${stage.title}！ まちがいを ${stage.differences.length}こ みつけてね！`);
+      window.AppSpeech.speak(`${stage.title}！ あと ${stage.differences.length-foundIds.size}こ みつけてね！`);
     }
   }
 
@@ -740,7 +797,7 @@
     const remaining = total - found;
 
     if (remaining > 0) {
-      instructionTextEl.innerHTML = `あと <span class="count-number">${remaining}</span> こ みつけよう！`;
+      instructionTextEl.innerHTML = `あと <span class="count-number">${remaining}</span> こ！`;
     } else {
       instructionTextEl.innerHTML = `ぜんぶ みつけた！ 💮`;
     }
@@ -793,7 +850,7 @@
     }
   }
 
-  function addFoundMarker(diff) {
+  function addFoundMarker(diff, sparkle = true) {
     [overlayOrig, overlayDiff].forEach((layer) => {
       const circle = document.createElement("div");
       circle.className = "found-circle";
@@ -802,7 +859,7 @@
       circle.style.width = `${diff.rx * 2.15}%`;
       circle.style.height = `${diff.ry * 2.15}%`;
       layer.appendChild(circle);
-      spawnSparkles(layer, diff.x, diff.y);
+      if (sparkle && !prefersReducedMotion()) spawnSparkles(layer, diff.x, diff.y);
     });
   }
 
@@ -831,13 +888,27 @@
 
     clearHintRings();
     playHintSound();
-    usedHintInStage = true;
+
     missStreak = 0;
     btnHint.classList.remove("nudge");
     restartIdleTimer();
 
     // 答えそのものを指さず、4つのエリア（ひだりうえ・みぎうえ・ひだりした・みぎした）で教える
     const target = unfound[0];
+    if (hintTarget === target) {
+      for (const layer of [overlayOrig, overlayDiff]) {
+        const ring = document.createElement("div");
+        ring.className = "hint-ring";
+        Object.assign(ring.style, {left: target.x+"%", top: target.y+"%",
+          width: (target.rx*2+7)+"%", height: (target.ry*2+7)+"%"});
+        layer.appendChild(ring);
+      }
+      setFeedback("まるの なかを くらべてね！", "hint");
+      window.AppSpeech.speak("まるの なかを くらべてね！");
+      hintTimer = setTimeout(clearHintRings, 5200);
+      return;
+    }
+    hintTarget = target;
     const isLeft = target.x < 50;
     const isTop = target.y < 50;
     const areaLabel = (isLeft ? "ひだり" : "みぎ") + (isTop ? "うえ" : "した");
@@ -896,10 +967,16 @@
     if (hit) {
       clearHintRings();
       foundIds.add(hit.id);
+        savePartial();
       missStreak = 0;
       btnHint.classList.remove("nudge");
       addFoundMarker(hit);
       playCorrectSound();
+      if (cheerAvatar) {
+        cheerAvatar.classList.remove("cheer-jump");
+        void cheerAvatar.offsetWidth;
+        cheerAvatar.classList.add("cheer-jump");
+      }
       updateStatusUI();
 
       const remaining = stage.differences.length - foundIds.size;
@@ -907,13 +984,18 @@
         showPopBanner("ぜんぶ クリア！ 💮");
         setFeedback("やったー！ ぜんぶ みつけたね！", "good");
         clearTimeout(idleTimer);
-        const earnedStars = usedHintInStage ? 2 : 3;
+        const wasCleared = Boolean(clearedStages[stage.id]);
+        const earnedStars = 3;
         const prevStars = (clearedStages[stage.id] && clearedStages[stage.id].stars) || 0;
         clearedStages[stage.id] = {
           clearedAt: new Date().toISOString(),
           stars: Math.max(prevStars, earnedStars)
         };
         saveProgress();
+        if (!wasCleared) {
+          const nxt = getNextInSameCourse(currentStageIndex);
+          if (nxt >= 0) justUnlockedKey = `diff:${STAGES[nxt].id}`;
+        }
         if (window.AppSpeech) window.AppSpeech.speak("すごい！ ぜんぶ みつけたね！ はなまるだよ！");
         clearTimer = setTimeout(showClearModal, 750);
       } else if (remaining === 1) {
@@ -947,10 +1029,11 @@
   function showClearModal() {
     const stage = getCurrentStage();
     playClearSound();
+    if (window.AppExtras) window.AppExtras.playClap();
 
     const starsEl = document.getElementById("clear-stars");
     if (starsEl) {
-      starsEl.textContent = usedHintInStage ? "★★☆" : "★★★";
+      starsEl.textContent = "★★★";
     }
     rewardStampEmoji.textContent = stage.stampEmoji || "💮";
     rewardStampName.textContent = stage.stampName || stage.title;
@@ -1063,6 +1146,8 @@
   if (btnContinue) {
     btnContinue.addEventListener("click", () => {
       playButtonSound();
+      currentGameMode = "diff";
+      currentIslandId = STAGES[btnContinue.dataset.index].level;
       startStage(Number(btnContinue.dataset.index));
     });
   }
@@ -1078,7 +1163,7 @@
     if (foundIds.size >= getCurrentStage().differences.length) return;
     playButtonSound();
     if (foundIds.size === 0) {
-      startStage(currentStageIndex);
+      startStage(currentStageIndex, true);
       return;
     }
     resetModal.classList.remove("hidden");
@@ -1092,12 +1177,12 @@
 
   document.getElementById("btn-reset-ok").addEventListener("click", () => {
     playButtonSound();
-    startStage(currentStageIndex);
+    startStage(currentStageIndex, true);
   });
 
   document.getElementById("btn-play-again").addEventListener("click", () => {
     playButtonSound();
-    startStage(currentStageIndex);
+    startStage(currentStageIndex, true);
   });
 
   document.getElementById("btn-modal-select").addEventListener("click", () => {
@@ -1181,6 +1266,7 @@
     showMiniClearModal
   };
 
+  window.initCount(miniHelpers, showScreen);
   if (window.PuzzleGame) window.PuzzleGame.init(miniHelpers);
   if (window.FindCropGame) window.FindCropGame.init(miniHelpers);
   if (window.MemoryGame) window.MemoryGame.init(miniHelpers);

@@ -1,10 +1,11 @@
 (() => {
   // 🔎 どこにいるかな？（きりぬきさがし）
   let currentStageIdx = 0;
-  let targets = []; // { id, x, y, r, thumbUrl, found }
+  let targets = []; // { id, x, y, r, canvas, found }
   let targetCount = 4;
   let hintTimer = null;
   let helpers = null;
+  let pendingImage, resultTimer;
 
   const stageTitleEl = document.getElementById("findcrop-stage-title");
   const statusEl = document.getElementById("findcrop-status-text");
@@ -21,6 +22,9 @@
   }
 
   function start(stageIdx, level) {
+    stop();
+    trayEl.replaceChildren();
+    targets = [];
     currentStageIdx = typeof stageIdx === "number" ? stageIdx : 0;
     targetCount = level === "easy" ? 3 : level === "hard" ? 5 : 4;
     clearHint();
@@ -29,9 +33,9 @@
     const stage = STAGES[currentStageIdx];
     stageTitleEl.textContent = `${stage.stampEmoji || "🔎"} ${stage.title}`;
     imgEl.src = stage.origImage;
-    feedbackEl.textContent = "したの まるい えと おなじ ところを タップしよう！";
+    feedbackEl.textContent = "まるい えと おなじ ところを タップしよう！";
 
-    const img = new Image();
+    const img = pendingImage = new Image();
     img.onload = () => {
       generateTargets(img);
       renderTray();
@@ -56,11 +60,7 @@
       [zones[i], zones[j]] = [zones[j], zones[i]];
     }
 
-    const canvas = document.createElement("canvas");
-    const sz = 140;
-    canvas.width = sz;
-    canvas.height = sz;
-    const ctx = canvas.getContext("2d");
+    const sz = 160;
 
     const cropRatio = 0.18; // 元画像の18%四方を切り抜き
     const sw = img.naturalWidth * cropRatio;
@@ -72,14 +72,16 @@
       const cx = (x / 100) * img.naturalWidth;
       const cy = (y / 100) * img.naturalHeight;
 
-      ctx.clearRect(0, 0, sz, sz);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = sz;
+      const ctx = canvas.getContext("2d");
       ctx.drawImage(img, cx - sw / 2, cy - sh / 2, sw, sh, 0, 0, sz, sz);
       return {
         id: `fc_${idx}`,
         x,
         y,
         r: 11.5,
-        thumbUrl: canvas.toDataURL("image/jpeg", 0.9),
+        canvas,
         found: false
       };
     });
@@ -92,7 +94,8 @@
       const isFocus = idx === firstUnfound;
       const item = document.createElement("div");
       item.className = "crop-chip" + (t.found ? " found" : "") + (isFocus ? " focus-chip" : "");
-      item.innerHTML = `<img src="${t.thumbUrl}" alt="" draggable="false" />${t.found ? `<span class="crop-check">💮</span>` : (isFocus ? `<span class="crop-loupe-tag">🔎</span>` : "")}`;
+      item.innerHTML = `${t.found ? `<span class="crop-check">💮</span>` : (isFocus ? `<span class="crop-loupe-tag">🔎</span>` : "")}`;
+      item.prepend(t.canvas);
       trayEl.appendChild(item);
     });
   }
@@ -146,7 +149,7 @@
         helpers.recordMiniClear("findcrop", st.id);
         window.AppSpeech && window.AppSpeech.speak("すごい！ ぜんぶ みつけたね！ つぎの ステージが あいたよ！");
         const nextIdx = helpers.getNextInSameCourse(currentStageIdx);
-        setTimeout(() => {
+        resultTimer = setTimeout(() => {
           helpers.showMiniClearModal({
             title: "ぜんぶ みつけたね！ 💮",
             emoji: "🔎",
@@ -199,6 +202,8 @@
   }
 
   function stop() {
+    if (pendingImage) pendingImage.onload = null;
+    clearTimeout(resultTimer);
     clearHint();
   }
 

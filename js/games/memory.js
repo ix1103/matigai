@@ -24,6 +24,15 @@
   const choiceImgB = document.getElementById("memory-choice-img-b");
   const feedbackEl = document.getElementById("memory-feedback");
 
+  const pace = document.getElementById("pace");
+  let relaxed = true;
+  try { relaxed = localStorage.getItem("memory-pace") !== "timer"; } catch {}
+  pace.onclick = () => {
+    relaxed = !relaxed;
+    try { localStorage.setItem("memory-pace", relaxed ? "free" : "timer"); } catch {}
+    start(currentStageIdx, currentLevel);
+  };
+
   function init(h) {
     helpers = h;
     document.getElementById("btn-memory-ready").addEventListener("click", () => {
@@ -66,6 +75,20 @@
 
     window.AppSpeech && window.AppSpeech.speak(`${st.title}！ この え を よーく おぼえてね！`);
 
+    pace.textContent = relaxed ? "⏳ タイマーを つかう" : "🌱 ゆっくり あそぶ";
+    pace.setAttribute("aria-pressed", String(!relaxed));
+    timerBar.closest(".memory-timer-row").classList.toggle("hidden", relaxed);
+    if (relaxed) {
+      feedbackEl.textContent = "おぼえたら ボタンを おしてね！";
+      return;
+    }
+    if (!memorizeImg.complete) {
+      memorizeImg.onload = beginTimer;
+    } else beginTimer();
+  }
+
+  function beginTimer() {
+    memorizeImg.onload = null;
     const startTime = Date.now();
     timerId = setInterval(() => {
       const elapsed = (Date.now() - startTime) / 1000;
@@ -142,6 +165,7 @@
   }
 
   function stop() {
+    memorizeImg.onload = null;
     if (timerId) {
       clearInterval(timerId);
       clearTimeout(timerId);

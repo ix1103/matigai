@@ -2715,3 +2715,164 @@ h1, h2, h3, p, button {
 .memory-choice-card.correct .choice-stamp {
   display: flex;
 }
+
+
+/* ========== v14 追加: 相棒キャラ選択・カギ解放アニメ・応援ジャンプ・ペタペタ シールちょう ========== */
+.mascot-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.mascot-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border-radius: 20px;
+  border: 4px solid #f8bbd0;
+  background: #fff9fb;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.mascot-choice-btn span { font-size: 2.5rem; line-height: 1; }
+.mascot-choice-btn b { font-size: 0.96rem; color: var(--brown-text); }
+.mascot-choice-btn.active {
+  border-color: #ff9800;
+  background: #fff8e1;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.28);
+}
+
+.cheer-jump {
+  animation: cheerJumpAnim 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes cheerJumpAnim {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-14px) scale(1.25) rotate(-8deg); }
+  75% { transform: translateY(-4px) scale(1.1) rotate(6deg); }
+}
+
+.unlock-burst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  background: rgba(255, 241, 118, 0.72);
+  animation: unlockBurstAnim 1.4s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes unlockBurstAnim {
+  0%   { transform: scale(0.6) rotate(-15deg); opacity: 1; }
+  35%  { transform: scale(1.3) rotate(12deg); opacity: 1; }
+  75%  { transform: scale(1.5) rotate(-6deg); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* ペタペタ シールちょう */
+.sticker-board-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sticker-canvas-wrap {
+  width: 100%;
+  max-width: 680px;
+  border: 6px solid #ffd54f;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  background: #e1f5fe;
+}
+
+.sticker-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  user-select: none;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.sticker-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.placed-sticker {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 2px;
+  font-size: clamp(2.1rem, 7vw, 3.1rem);
+  line-height: 1;
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+  transition: filter 0.12s ease;
+}
+.placed-sticker.dragging {
+  cursor: grabbing;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+  z-index: 10;
+}
+
+.sticker-tip {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #6d4c41;
+  text-align: center;
+}
+
+.sticker-palette {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #ffffff;
+  border: 4px solid #f8bbd0;
+  border-radius: 22px;
+  box-shadow: var(--shadow-soft);
+}
+
+.sticker-palette-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid #ffe082;
+  background: #fffde7;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.sticker-palette-btn:active { transform: scale(0.9); }
+
+.sticker-actions {
+  display: flex;
+  justify-content: center;
+}
+
+
+.voice-credit {
+  margin: 10px 0 0;
+  font-size: 0.72rem;
+  color: rgba(78, 52, 46, 0.6);
+  text-align: center;
+}

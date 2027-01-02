@@ -2,7 +2,7 @@
   // 🧩 5歳児向け 型はめジグソーパズル（ドラッグ＆ドロップ ＋ タップ両対応）
   let gridSize = 2;
   let currentStageIdx = 0;
-  let pieceUrls = [];
+  let pieces = [];
   let placed = []; // placed[slotIdx] = true/false
   let trayOrder = []; // シャッフルされたピース番号リスト
   let selectedPiece = null;
@@ -10,6 +10,7 @@
   let draggingPiece = null;
   let isCleared = false;
   let helpers = null;
+  let pendingImage, resultTimer;
 
   const boardEl = document.getElementById("puzzle-board");
   const trayEl = document.getElementById("puzzle-tray");
@@ -28,7 +29,9 @@
   }
 
   function start(stageIdx, level) {
-    cleanupDrag();
+    stop();
+    trayEl.replaceChildren();
+    boardEl.replaceChildren();
     currentStageIdx = typeof stageIdx === "number" ? stageIdx : 0;
     if (level) {
       gridSize = level === "easy" ? 2 : level === "normal" ? 3 : 4;
@@ -39,9 +42,9 @@
     const stage = STAGES[currentStageIdx];
     stageTitleEl.textContent = `${stage.stampEmoji || "🧩"} ${stage.title}`;
     ghostBgEl.src = stage.origImage;
-    feedbackEl.textContent = "したの ピースを ぴったりの ばしょに はめよう！";
+    feedbackEl.textContent = "ピースを ぴったりの ばしょに はめよう！";
 
-    const img = new Image();
+    const img = pendingImage = new Image();
     img.onload = () => {
       sliceImage(img);
       const total = gridSize * gridSize;
@@ -65,17 +68,14 @@
     const cellSrc = side / n;
     const outCell = 220;
 
-    pieceUrls = [];
-    const canvas = document.createElement("canvas");
-    canvas.width = outCell;
-    canvas.height = outCell;
-    const ctx = canvas.getContext("2d");
-
+    pieces = [];
     for (let r = 0; r < n; r++) {
       for (let c = 0; c < n; c++) {
-        ctx.clearRect(0, 0, outCell, outCell);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = outCell;
+        const ctx = canvas.getContext("2d");
         ctx.drawImage(img, sx0 + c * cellSrc, sy0 + r * cellSrc, cellSrc, cellSrc, 0, 0, outCell, outCell);
-        pieceUrls.push(canvas.toDataURL("image/jpeg", 0.9));
+        pieces.push(canvas);
       }
     }
   }
@@ -96,6 +96,8 @@
   }
 
   function renderBoard() {
+    trayEl.dataset.size = gridSize;
+    trayEl.style.setProperty("--pieces", gridSize);
     boardEl.style.gridTemplateColumns = `repeat(${gridSize}, minmax(0, 1fr))`;
     boardEl.style.gridTemplateRows = `repeat(${gridSize}, minmax(0, 1fr))`;
     boardEl.innerHTML = "";
@@ -106,7 +108,7 @@
       slot.dataset.slot = String(slotIdx);
       slot.setAttribute("aria-label", `わく ${slotIdx + 1}`);
       if (isDone) {
-        slot.innerHTML = `<img src="${pieceUrls[slotIdx]}" alt="" draggable="false" />`;
+        slot.append(pieces[slotIdx]);
       } else {
         slot.addEventListener("click", () => {
           if (selectedPiece !== null) {
@@ -126,7 +128,8 @@
       chip.type = "button";
       chip.className = "tray-piece" + (selectedPiece === pieceIdx ? " selected" : "");
       chip.dataset.piece = String(pieceIdx);
-      chip.innerHTML = `<img src="${pieceUrls[pieceIdx]}" alt="" draggable="false" />`;
+      chip.append(pieces[pieceIdx]);
+      chip.setAttribute("aria-label", "ピース " + (pieceIdx+1));
 
       // タップ選択＆指ドラッグ両対応
       chip.addEventListener("pointerdown", (e) => onPiecePointerDown(e, pieceIdx, chip));
@@ -135,20 +138,21 @@
   }
 
   function onPiecePointerDown(e, pieceIdx, chipEl) {
-    if (isCleared || placed[pieceIdx]) return;
+    if (!e.isPrimary || isCleared || placed[pieceIdx]) return;
     e.preventDefault();
     const startX = e.clientX;
     const startY = e.clientY;
     let moved = false;
 
     function onMove(ev) {
+      if (ev.pointerId !== e.pointerId) return;
       if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) {
         moved = true;
         draggingPiece = pieceIdx;
         selectedPiece = pieceIdx;
         chipEl.classList.add("dragging-src");
-        dragGhost = document.createElement("img");
-        dragGhost.src = pieceUrls[pieceIdx];
+        dragGhost = pieces[pieceIdx].cloneNode();
+        dragGhost.getContext("2d").drawImage(pieces[pieceIdx],0,0);
         dragGhost.className = "puzzle-drag-ghost";
         document.body.appendChild(dragGhost);
       }
@@ -159,10 +163,12 @@
     }
 
     function onUp(ev) {
+      if (ev.pointerId !== e.pointerId) return;
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onUp);
       window.removeEventListener("pointercancel", onUp);
 
+      if (ev.type === "pointercancel") { cleanupDrag(); renderAll(); return; }
       if (moved) {
         cleanupDrag();
         const dropEl = document.elementFromPoint(ev.clientX, ev.clientY);
@@ -177,7 +183,7 @@
         // タップ操作
         helpers.playButton();
         selectedPiece = selectedPiece === pieceIdx ? null : pieceIdx;
-        feedbackEl.textContent = selectedPiece !== null ? "はめたい わくを タップしよう！" : "したの ピースを ぴったりの ばしょに はめよう！";
+        feedbackEl.textContent = selectedPiece !== null ? "はめたい わくを タップしよう！" : "ピースを ぴったりの ばしょに はめよう！";
         renderAll();
       }
     }
@@ -211,7 +217,7 @@
         feedbackEl.textContent = "やったー！ パズル かんせい だよ！ 💮";
         window.AppSpeech && window.AppSpeech.speak("すごい！ パズルが かんせい したね！ つぎの ステージが あいたよ！");
         const nextIdx = helpers.getNextInSameCourse(currentStageIdx);
-        setTimeout(() => {
+        resultTimer = setTimeout(() => {
           helpers.showMiniClearModal({
             title: "パズル かんせい！ 💮",
             emoji: "🧩",
@@ -237,6 +243,8 @@
   }
 
   function stop() {
+    if (pendingImage) pendingImage.onload = null;
+    clearTimeout(resultTimer);
     cleanupDrag();
   }
 

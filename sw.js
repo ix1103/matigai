@@ -1,14 +1,16 @@
-const CACHE_NAME = "machigai-land-v13";
+const CACHE_NAME = "machigai-land-v18";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=13",
-  "./stages.js?v=13",
-  "./js/speech.js?v=13",
-  "./js/games/puzzle.js?v=13",
-  "./js/games/findcrop.js?v=13",
-  "./js/games/memory.js?v=13",
-  "./app.js?v=13",
+  "./style.css?v=18",
+  "./stages.js?v=18",
+  "./js/speech.js?v=18",
+  "./js/extras.js?v=18",
+  "./js/games/puzzle.js?v=18",
+  "./js/games/findcrop.js?v=18",
+  "./js/games/memory.js?v=18",
+  "./js/games/count.js?v=18",
+  "./app.js?v=18",
   "./assets/title_bg.jpg"
 ];
 
@@ -28,7 +30,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// Network-First: オンライン時は常に最新を取得し、オフライン時のみキャッシュを返す
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(

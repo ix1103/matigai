@@ -1,4 +1,4 @@
-// 全96ステージのデータ定義（editor.html で追加可能）
+// 全126ステージのデータ定義
 const STAGES = [
   {
     "id": "stage1",
@@ -410,7 +410,7 @@ const STAGES = [
         "label": "まちがい 2"
       },
       {
-        "id": "crab",
+        "id": "d3",
         "x": 70,
         "y": 88.5,
         "rx": 11,
@@ -418,7 +418,7 @@ const STAGES = [
         "label": "カニの いろ（あか → オレンジ）"
       },
       {
-        "id": "star_right",
+        "id": "d4",
         "x": 50.3,
         "y": 88.3,
         "rx": 5.5,
@@ -426,15 +426,7 @@ const STAGES = [
         "label": "ヒトデの いろ（オレンジ → きいろ）"
       },
       {
-        "id": "star_left",
-        "x": 39,
-        "y": 94.5,
-        "rx": 5.5,
-        "ry": 5,
-        "label": "ヒトデの いろ（きいろ → オレンジ）"
-      },
-      {
-        "id": "shell",
+        "id": "d5",
         "x": 54,
         "y": 94.5,
         "rx": 4.8,
@@ -442,36 +434,36 @@ const STAGES = [
         "label": "むらさきの かいがら"
       },
       {
-        "id": "d4",
+        "id": "d6",
         "x": 50.7,
         "y": 11,
         "rx": 12.2,
         "ry": 6.5,
-        "label": "まちがい 4"
-      },
-      {
-        "id": "d5",
-        "x": 89.2,
-        "y": 63.5,
-        "rx": 10.2,
-        "ry": 12.5,
-        "label": "まちがい 5"
-      },
-      {
-        "id": "d6",
-        "x": 37.2,
-        "y": 45.8,
-        "rx": 6.8,
-        "ry": 6.2,
         "label": "まちがい 6"
       },
       {
         "id": "d7",
+        "x": 89.2,
+        "y": 63.5,
+        "rx": 10.2,
+        "ry": 12.5,
+        "label": "まちがい 7"
+      },
+      {
+        "id": "d8",
+        "x": 37.2,
+        "y": 45.8,
+        "rx": 6.8,
+        "ry": 6.2,
+        "label": "まちがい 8"
+      },
+      {
+        "id": "d9",
         "x": 86.2,
         "y": 30.5,
         "rx": 6.2,
         "ry": 5,
-        "label": "まちがい 7"
+        "label": "まちがい 9"
       }
     ]
   },
@@ -1185,7 +1177,7 @@ const STAGES = [
     "diffImage": "assets/zip/stage_15_diff.jpg",
     "differences": [
       {
-        "id": "snowboard",
+        "id": "d1",
         "x": 74.5,
         "y": 63.5,
         "rx": 10,
@@ -1193,7 +1185,7 @@ const STAGES = [
         "label": "スノーボードと くつの いろ"
       },
       {
-        "id": "robin",
+        "id": "d2",
         "x": 94.5,
         "y": 65.5,
         "rx": 5.5,
@@ -1201,7 +1193,7 @@ const STAGES = [
         "label": "きに とまった ことり"
       },
       {
-        "id": "penguin",
+        "id": "d3",
         "x": 58,
         "y": 74,
         "rx": 9,
@@ -1209,60 +1201,52 @@ const STAGES = [
         "label": "ペンギンの ぼうし"
       },
       {
-        "id": "d2",
+        "id": "d4",
         "x": 55.5,
         "y": 46.2,
         "rx": 11.5,
         "ry": 9.8,
-        "label": "まちがい 2"
-      },
-      {
-        "id": "d3",
-        "x": 12.5,
-        "y": 74.2,
-        "rx": 7,
-        "ry": 6.2,
-        "label": "まちがい 3"
-      },
-      {
-        "id": "d4",
-        "x": 75,
-        "y": 46.2,
-        "rx": 7,
-        "ry": 5.8,
         "label": "まちがい 4"
       },
       {
         "id": "d5",
-        "x": 94.2,
-        "y": 9.5,
-        "rx": 5.2,
-        "ry": 5,
+        "x": 12.5,
+        "y": 74.2,
+        "rx": 7,
+        "ry": 6.2,
         "label": "まちがい 5"
       },
       {
         "id": "d6",
-        "x": 31.5,
-        "y": 20.8,
-        "rx": 5,
-        "ry": 4.8,
+        "x": 75,
+        "y": 46.2,
+        "rx": 7,
+        "ry": 5.8,
         "label": "まちがい 6"
       },
       {
         "id": "d7",
-        "x": 48,
-        "y": 21.5,
-        "rx": 8.5,
-        "ry": 5,
+        "x": 31.5,
+        "y": 20.8,
+        "rx": 5,
+        "ry": 4.8,
         "label": "まちがい 7"
       },
       {
         "id": "d8",
+        "x": 48,
+        "y": 21.5,
+        "rx": 8.5,
+        "ry": 5,
+        "label": "まちがい 8"
+      },
+      {
+        "id": "d9",
         "x": 27.5,
         "y": 75.5,
         "rx": 4.8,
         "ry": 4.8,
-        "label": "まちがい 8"
+        "label": "まちがい 9"
       }
     ]
   },
@@ -1602,7 +1586,7 @@ const STAGES = [
     "diffImage": "assets/zip/stage_20_diff.jpg",
     "differences": [
       {
-        "id": "awning",
+        "id": "d1",
         "x": 34,
         "y": 10,
         "rx": 33,
@@ -1610,7 +1594,7 @@ const STAGES = [
         "label": "パンやさんの やねの いろ（ピンク → きいろ）"
       },
       {
-        "id": "sign",
+        "id": "d2",
         "x": 11,
         "y": 29.5,
         "rx": 7.5,
@@ -1618,15 +1602,7 @@ const STAGES = [
         "label": "かんばんの パン"
       },
       {
-        "id": "awning_far",
-        "x": 90.5,
-        "y": 20.5,
-        "rx": 9.5,
-        "ry": 5,
-        "label": "おくの おみせの やねの いろ"
-      },
-      {
-        "id": "customer",
+        "id": "d3",
         "x": 87,
         "y": 36.5,
         "rx": 6,
@@ -1634,15 +1610,7 @@ const STAGES = [
         "label": "おくの おきゃくさん（ぶた → ねこ）"
       },
       {
-        "id": "cupcake",
-        "x": 62.5,
-        "y": 41.5,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "カップケーキの いろ"
-      },
-      {
-        "id": "counter",
+        "id": "d4",
         "x": 73.5,
         "y": 46.5,
         "rx": 8,
@@ -1650,36 +1618,36 @@ const STAGES = [
         "label": "カウンターの うえの パン"
       },
       {
-        "id": "d2",
+        "id": "d5",
         "x": 16.5,
         "y": 80.2,
         "rx": 14,
         "ry": 8.2,
-        "label": "まちがい 2"
+        "label": "まちがい 5"
       },
       {
-        "id": "d3",
+        "id": "d6",
         "x": 41.8,
         "y": 53,
         "rx": 9.2,
         "ry": 10.5,
-        "label": "まちがい 3"
+        "label": "まちがい 6"
       },
       {
-        "id": "d4",
+        "id": "d7",
         "x": 75,
         "y": 86.8,
         "rx": 8,
         "ry": 6.8,
-        "label": "まちがい 4"
+        "label": "まちがい 7"
       },
       {
-        "id": "d5",
+        "id": "d8",
         "x": 96,
         "y": 44,
         "rx": 4.8,
         "ry": 5.5,
-        "label": "まちがい 5"
+        "label": "まちがい 8"
       }
     ]
   },
@@ -2516,30 +2484,6 @@ const STAGES = [
         "rx": 5.9,
         "ry": 4.6,
         "label": "まちがい 5"
-      },
-      {
-        "id": "d6",
-        "x": 43.6,
-        "y": 39.5,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 6"
-      },
-      {
-        "id": "d7",
-        "x": 28.9,
-        "y": 49.1,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 7"
-      },
-      {
-        "id": "d8",
-        "x": 25,
-        "y": 21.1,
-        "rx": 6.4,
-        "ry": 4.6,
-        "label": "まちがい 8"
       }
     ]
   },
@@ -2861,38 +2805,6 @@ const STAGES = [
         "rx": 4.6,
         "ry": 6.8,
         "label": "まちがい 4"
-      },
-      {
-        "id": "d5",
-        "x": 22.5,
-        "y": 21.1,
-        "rx": 4.6,
-        "ry": 4.8,
-        "label": "まちがい 5"
-      },
-      {
-        "id": "d6",
-        "x": 60,
-        "y": 63.2,
-        "rx": 5.9,
-        "ry": 4.6,
-        "label": "まちがい 6"
-      },
-      {
-        "id": "d7",
-        "x": 88.2,
-        "y": 56.6,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 7"
-      },
-      {
-        "id": "d8",
-        "x": 48.9,
-        "y": 71.1,
-        "rx": 7.5,
-        "ry": 4.6,
-        "label": "まちがい 8"
       }
     ]
   },
@@ -2930,22 +2842,6 @@ const STAGES = [
         "rx": 5.2,
         "ry": 4.8,
         "label": "まちがい 3"
-      },
-      {
-        "id": "d4",
-        "x": 74.8,
-        "y": 76.4,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 4"
-      },
-      {
-        "id": "d5",
-        "x": 44.3,
-        "y": 71.1,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 5"
       }
     ]
   },
@@ -3007,14 +2903,6 @@ const STAGES = [
         "rx": 4.6,
         "ry": 4.6,
         "label": "まちがい 6"
-      },
-      {
-        "id": "d7",
-        "x": 28.2,
-        "y": 59.5,
-        "rx": 4.6,
-        "ry": 6.4,
-        "label": "まちがい 7"
       }
     ]
   },
@@ -3599,35 +3487,11 @@ const STAGES = [
       },
       {
         "id": "d6",
-        "x": 61.6,
-        "y": 54.8,
-        "rx": 9.8,
-        "ry": 6.6,
-        "label": "まちがい 6"
-      },
-      {
-        "id": "d7",
-        "x": 97.3,
-        "y": 43.9,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 7"
-      },
-      {
-        "id": "d8",
         "x": 38,
         "y": 77.3,
         "rx": 4.6,
         "ry": 4.6,
-        "label": "まちがい 8"
-      },
-      {
-        "id": "d9",
-        "x": 14.5,
-        "y": 42.5,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 9"
+        "label": "まちがい 6"
       }
     ]
   },
@@ -3681,30 +3545,6 @@ const STAGES = [
         "rx": 4.6,
         "ry": 5,
         "label": "まちがい 5"
-      },
-      {
-        "id": "d6",
-        "x": 38.4,
-        "y": 80.7,
-        "rx": 4.6,
-        "ry": 5.2,
-        "label": "まちがい 6"
-      },
-      {
-        "id": "d7",
-        "x": 16.4,
-        "y": 83.6,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 7"
-      },
-      {
-        "id": "d8",
-        "x": 60.2,
-        "y": 33.4,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 8"
       }
     ]
   },
@@ -3720,7 +3560,7 @@ const STAGES = [
     "diffImage": "assets/styles3/clay_hard_03_diff.jpg",
     "differences": [
       {
-        "id": "carousel",
+        "id": "d1",
         "x": 61.5,
         "y": 45,
         "rx": 18,
@@ -3728,7 +3568,7 @@ const STAGES = [
         "label": "メリーゴーランドの いろ（あか → あお）"
       },
       {
-        "id": "balloon",
+        "id": "d2",
         "x": 55.5,
         "y": 68.5,
         "rx": 8,
@@ -3736,7 +3576,7 @@ const STAGES = [
         "label": "ふうせんの ならび"
       },
       {
-        "id": "garland",
+        "id": "d3",
         "x": 52,
         "y": 16,
         "rx": 6.5,
@@ -3744,7 +3584,7 @@ const STAGES = [
         "label": "はたの いろの ならび"
       },
       {
-        "id": "gondola",
+        "id": "d4",
         "x": 38,
         "y": 26,
         "rx": 5,
@@ -3752,68 +3592,60 @@ const STAGES = [
         "label": "かんらんしゃの ゴンドラの いろ"
       },
       {
-        "id": "price",
-        "x": 42,
-        "y": 66.5,
-        "rx": 4.6,
-        "ry": 6,
-        "label": "かんばんの すうじ"
-      },
-      {
-        "id": "d2",
+        "id": "d5",
         "x": 10.7,
         "y": 15,
         "rx": 6.1,
         "ry": 6.4,
-        "label": "まちがい 2"
-      },
-      {
-        "id": "d3",
-        "x": 6.6,
-        "y": 48.2,
-        "rx": 6.6,
-        "ry": 5.9,
-        "label": "まちがい 3"
-      },
-      {
-        "id": "d4",
-        "x": 33.6,
-        "y": 14.1,
-        "rx": 5.5,
-        "ry": 5.9,
-        "label": "まちがい 4"
-      },
-      {
-        "id": "d5",
-        "x": 6.4,
-        "y": 64.1,
-        "rx": 5.9,
-        "ry": 5,
         "label": "まちがい 5"
       },
       {
         "id": "d6",
-        "x": 90,
-        "y": 6.4,
-        "rx": 5,
-        "ry": 4.6,
+        "x": 6.6,
+        "y": 48.2,
+        "rx": 6.6,
+        "ry": 5.9,
         "label": "まちがい 6"
       },
       {
         "id": "d7",
-        "x": 23,
-        "y": 43.9,
-        "rx": 4.8,
-        "ry": 4.6,
+        "x": 33.6,
+        "y": 14.1,
+        "rx": 5.5,
+        "ry": 5.9,
         "label": "まちがい 7"
       },
       {
         "id": "d8",
+        "x": 6.4,
+        "y": 64.1,
+        "rx": 5.9,
+        "ry": 5,
+        "label": "まちがい 8"
+      },
+      {
+        "id": "d9",
+        "x": 90,
+        "y": 6.4,
+        "rx": 5,
+        "ry": 4.6,
+        "label": "まちがい 9"
+      },
+      {
+        "id": "d10",
+        "x": 23,
+        "y": 43.9,
+        "rx": 4.8,
+        "ry": 4.6,
+        "label": "まちがい 10"
+      },
+      {
+        "id": "d11",
         "x": 6.1,
         "y": 28.9,
         "rx": 5.7,
         "ry": 5.7,
-        "label": "まちがい 8"
+        "label": "まちがい 11"
       }
     ]
   },
@@ -3846,27 +3678,11 @@ const STAGES = [
       },
       {
         "id": "d3",
-        "x": 65,
-        "y": 90.5,
-        "rx": 5.9,
-        "ry": 6.4,
-        "label": "まちがい 3"
-      },
-      {
-        "id": "d4",
         "x": 88.2,
         "y": 22.5,
         "rx": 7.3,
         "ry": 7.5,
-        "label": "まちがい 4"
-      },
-      {
-        "id": "d5",
-        "x": 55.5,
-        "y": 20.7,
-        "rx": 4.6,
-        "ry": 4.6,
-        "label": "まちがい 5"
+        "label": "まちがい 3"
       }
     ]
   },
@@ -5302,14 +5118,6 @@ const STAGES = [
         "rx": 4.6,
         "ry": 4.6,
         "label": "まちがい 3"
-      },
-      {
-        "id": "d4",
-        "x": 85,
-        "y": 60.9,
-        "rx": 5,
-        "ry": 4.6,
-        "label": "まちがい 4"
       }
     ]
   },
@@ -6277,6 +6085,1828 @@ const STAGES = [
         "rx": 7,
         "ry": 7.3,
         "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "s5_01_kyoryu_park",
+    "level": "easy",
+    "style": "clay",
+    "title": "きょうりゅう パーク",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🦖",
+    "stampName": "きょうりゅう",
+    "origImage": "assets/styles5/s5_01_kyoryu_park_orig.jpg",
+    "diffImage": "assets/styles5/s5_01_kyoryu_park_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 25.5,
+        "y": 31.8,
+        "rx": 21.4,
+        "ry": 19.1,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 22.5,
+        "y": 83.2,
+        "rx": 18.9,
+        "ry": 13.2,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 58,
+        "y": 80.9,
+        "rx": 10.7,
+        "ry": 11.4,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 64.5,
+        "y": 60.9,
+        "rx": 8.2,
+        "ry": 8.2,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 50,
+        "y": 20.2,
+        "rx": 9.5,
+        "ry": 4.8,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 89.3,
+        "y": 36.1,
+        "rx": 7.5,
+        "ry": 7.5,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 22.7,
+        "y": 58.2,
+        "rx": 14.5,
+        "ry": 5.9,
+        "label": "まちがい 7"
+      }
+    ]
+  },
+  {
+    "id": "s5_02_konchu_mori",
+    "level": "easy",
+    "style": "clay",
+    "title": "こんちゅうの もり",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🪲",
+    "stampName": "カブトムシ",
+    "origImage": "assets/styles5/s5_02_konchu_mori_orig.jpg",
+    "diffImage": "assets/styles5/s5_02_konchu_mori_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 85.7,
+        "y": 32.5,
+        "rx": 10.7,
+        "ry": 11.6,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 73.9,
+        "y": 87,
+        "rx": 9.3,
+        "ry": 12,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 75.9,
+        "y": 55.2,
+        "rx": 10.9,
+        "ry": 8.4,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 20.2,
+        "y": 20.2,
+        "rx": 13.4,
+        "ry": 7.5,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 40.2,
+        "y": 56.8,
+        "rx": 9.8,
+        "ry": 7.3,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 14.3,
+        "y": 76.8,
+        "rx": 6.6,
+        "ry": 6.4,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 56.1,
+        "y": 22.7,
+        "rx": 9.3,
+        "ry": 5,
+        "label": "まちがい 7"
+      }
+    ]
+  },
+  {
+    "id": "s5_03_shinkai_sensuikan",
+    "level": "easy",
+    "style": "clay",
+    "title": "しんかい せんすいかん",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🐳",
+    "stampName": "しんかい クジラ",
+    "origImage": "assets/styles5/s5_03_shinkai_sensuikan_orig.jpg",
+    "diffImage": "assets/styles5/s5_03_shinkai_sensuikan_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 58,
+        "y": 25.9,
+        "rx": 31.6,
+        "ry": 17.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 14.1,
+        "y": 81.6,
+        "rx": 14.1,
+        "ry": 17.5,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 86.1,
+        "y": 83,
+        "rx": 13.4,
+        "ry": 11.1,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 37.5,
+        "y": 51.4,
+        "rx": 8,
+        "ry": 10,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 59.1,
+        "y": 78,
+        "rx": 10,
+        "ry": 7,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "s5_01_hataraku_kuruma",
+    "level": "easy",
+    "style": "watercolor",
+    "title": "はたらく くるま",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🚒",
+    "stampName": "しょうぼうしゃ",
+    "origImage": "assets/styles5/s5_01_hataraku_kuruma_orig.jpg",
+    "diffImage": "assets/styles5/s5_01_hataraku_kuruma_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 76.6,
+        "y": 20.2,
+        "rx": 23,
+        "ry": 15.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 62.5,
+        "y": 46.4,
+        "rx": 36.1,
+        "ry": 17.7,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 19.5,
+        "y": 87,
+        "rx": 8.2,
+        "ry": 12.5,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 17.3,
+        "y": 43.4,
+        "rx": 17.3,
+        "ry": 4.8,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 23.4,
+        "y": 31.8,
+        "rx": 10.2,
+        "ry": 6.4,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 84.5,
+        "y": 87.7,
+        "rx": 11.4,
+        "ry": 10.9,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 92.5,
+        "y": 10.7,
+        "rx": 7,
+        "ry": 6.1,
+        "label": "まちがい 7"
+      }
+    ]
+  },
+  {
+    "id": "s5_02_nigiyaka_eki",
+    "level": "easy",
+    "style": "watercolor",
+    "title": "にぎやかな えき",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🚆",
+    "stampName": "でんしゃ",
+    "origImage": "assets/styles5/s5_02_nigiyaka_eki_orig.jpg",
+    "diffImage": "assets/styles5/s5_02_nigiyaka_eki_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 77,
+        "y": 27.7,
+        "rx": 22.5,
+        "ry": 20.5,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 25,
+        "y": 63.4,
+        "rx": 25,
+        "ry": 16.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 18.6,
+        "y": 27.7,
+        "rx": 14.1,
+        "ry": 11.8,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 74.8,
+        "y": 88,
+        "rx": 12.5,
+        "ry": 10.7,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 54.8,
+        "y": 40.5,
+        "rx": 4.8,
+        "ry": 5.9,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "s5_03_mori_picnic_cafe",
+    "level": "easy",
+    "style": "watercolor",
+    "title": "もりの ピクニックカフェ",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "☕",
+    "stampName": "もり カフェ",
+    "origImage": "assets/styles5/s5_03_mori_picnic_cafe_orig.jpg",
+    "diffImage": "assets/styles5/s5_03_mori_picnic_cafe_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 31.4,
+        "y": 86.6,
+        "rx": 13.2,
+        "ry": 12,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 83.6,
+        "y": 87.5,
+        "rx": 15.9,
+        "ry": 11.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 49.8,
+        "y": 53,
+        "rx": 12.5,
+        "ry": 8.9,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 26.4,
+        "y": 22.7,
+        "rx": 13.2,
+        "ry": 14.1,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 58.4,
+        "y": 21.4,
+        "rx": 11.1,
+        "ry": 9.5,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 79.1,
+        "y": 49.5,
+        "rx": 13.2,
+        "ry": 8.6,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 28.4,
+        "y": 58.9,
+        "rx": 6.1,
+        "ry": 5.7,
+        "label": "まちがい 7"
+      },
+      {
+        "id": "d8",
+        "x": 7.3,
+        "y": 16.4,
+        "rx": 5,
+        "ry": 5,
+        "label": "まちがい 8"
+      }
+    ]
+  },
+  {
+    "id": "s5_01_okashi_teaparty",
+    "level": "easy",
+    "style": "flat",
+    "title": "おかしの ティーパーティー",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🍰",
+    "stampName": "ティーパーティー",
+    "origImage": "assets/styles5/s5_01_okashi_teaparty_orig.jpg",
+    "diffImage": "assets/styles5/s5_01_okashi_teaparty_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 49.8,
+        "y": 45,
+        "rx": 49.8,
+        "ry": 37.3,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 89.8,
+        "y": 83,
+        "rx": 9.8,
+        "ry": 10.2,
+        "label": "まちがい 2"
+      }
+    ]
+  },
+  {
+    "id": "s5_02_circus_tent",
+    "level": "easy",
+    "style": "flat",
+    "title": "フェルトの サーカス",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🎪",
+    "stampName": "フェルト サーカス",
+    "origImage": "assets/styles5/s5_02_circus_tent_orig.jpg",
+    "diffImage": "assets/styles5/s5_02_circus_tent_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 49.8,
+        "y": 49.8,
+        "rx": 49.8,
+        "ry": 49.8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 51.1,
+        "y": 2.3,
+        "rx": 25.7,
+        "ry": 4.8,
+        "label": "まちがい 2"
+      }
+    ]
+  },
+  {
+    "id": "s5_03_winter_village",
+    "level": "easy",
+    "style": "flat",
+    "title": "ふゆの むら",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "⛄",
+    "stampName": "ゆきだるま",
+    "origImage": "assets/styles5/s5_03_winter_village_orig.jpg",
+    "diffImage": "assets/styles5/s5_03_winter_village_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 49.8,
+        "y": 49.8,
+        "rx": 49.8,
+        "ry": 49.8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 43.2,
+        "y": 2.5,
+        "rx": 17.3,
+        "ry": 4.8,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 69.1,
+        "y": 2.3,
+        "rx": 7.3,
+        "ry": 4.8,
+        "label": "まちがい 3"
+      }
+    ]
+  },
+  {
+    "id": "s5_01_robo_space_station",
+    "level": "easy",
+    "style": "pixel",
+    "title": "ロボット うちゅうきち",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🤖",
+    "stampName": "ロボット",
+    "origImage": "assets/styles5/s5_01_robo_space_station_orig.jpg",
+    "diffImage": "assets/styles5/s5_01_robo_space_station_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 19.8,
+        "y": 47.7,
+        "rx": 16.1,
+        "ry": 28.6,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 72.5,
+        "y": 35.2,
+        "rx": 22.5,
+        "ry": 12.5,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 57.3,
+        "y": 21.4,
+        "rx": 16.8,
+        "ry": 10,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 49.8,
+        "y": 73.2,
+        "rx": 13.4,
+        "ry": 10,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 21.1,
+        "y": 84.8,
+        "rx": 10.2,
+        "ry": 5.2,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 76.8,
+        "y": 84.1,
+        "rx": 8.6,
+        "ry": 6.4,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 35.5,
+        "y": 52.5,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 7"
+      }
+    ]
+  },
+  {
+    "id": "s5_02_wakuwaku_yuenchi",
+    "level": "easy",
+    "style": "pixel",
+    "title": "わくわく ゆうえんち",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🎡",
+    "stampName": "レトロ ゆうえんち",
+    "origImage": "assets/styles5/s5_02_wakuwaku_yuenchi_orig.jpg",
+    "diffImage": "assets/styles5/s5_02_wakuwaku_yuenchi_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 70.2,
+        "y": 33.2,
+        "rx": 29.3,
+        "ry": 30,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 13.9,
+        "y": 63.2,
+        "rx": 13.9,
+        "ry": 24.5,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 83.9,
+        "y": 81.8,
+        "rx": 15.7,
+        "ry": 17.7,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 38.6,
+        "y": 13.2,
+        "rx": 8.2,
+        "ry": 11.4,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 44.8,
+        "y": 78.6,
+        "rx": 6.1,
+        "ry": 6.4,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 26.6,
+        "y": 39.8,
+        "rx": 12.5,
+        "ry": 9.8,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "s5_03_retro_robo_diner",
+    "level": "easy",
+    "style": "pixel",
+    "title": "ロボット ダイナー",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🍔",
+    "stampName": "ロボ ハンバーガー",
+    "origImage": "assets/styles5/s5_03_retro_robo_diner_orig.jpg",
+    "diffImage": "assets/styles5/s5_03_retro_robo_diner_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 75.9,
+        "y": 59.5,
+        "rx": 23.6,
+        "ry": 40,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 50,
+        "y": 16.6,
+        "rx": 9.5,
+        "ry": 9.3,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 40.5,
+        "y": 63.4,
+        "rx": 9.5,
+        "ry": 10.2,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 20.9,
+        "y": 46.4,
+        "rx": 9.5,
+        "ry": 5.9,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 33.6,
+        "y": 31.8,
+        "rx": 8.2,
+        "ry": 10.5,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 86.6,
+        "y": 30.9,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "s5_01_umi_ongakukai",
+    "level": "easy",
+    "style": "watercolor",
+    "title": "うみの おんがくかい",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🎻",
+    "stampName": "うみ おんがく",
+    "origImage": "assets/styles5/s5_01_umi_ongakukai_orig.jpg",
+    "diffImage": "assets/styles5/s5_01_umi_ongakukai_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 35.7,
+        "y": 70.9,
+        "rx": 32.5,
+        "ry": 28.6,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 79.3,
+        "y": 36.8,
+        "rx": 17.5,
+        "ry": 23.2,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 34.5,
+        "y": 13.6,
+        "rx": 12.7,
+        "ry": 10,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 65,
+        "y": 68.2,
+        "rx": 7.7,
+        "ry": 4.8,
+        "label": "まちがい 4"
+      }
+    ]
+  },
+  {
+    "id": "s5_02_satoyama_aki",
+    "level": "easy",
+    "style": "watercolor",
+    "title": "あきの さとやま",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🍁",
+    "stampName": "あき もみじ",
+    "origImage": "assets/styles5/s5_02_satoyama_aki_orig.jpg",
+    "diffImage": "assets/styles5/s5_02_satoyama_aki_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 40,
+        "y": 21.8,
+        "rx": 40,
+        "ry": 20.5,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 61.4,
+        "y": 68.4,
+        "rx": 29.1,
+        "ry": 14.8,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 17.5,
+        "y": 90.2,
+        "rx": 9.3,
+        "ry": 9.3,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 72.7,
+        "y": 92.7,
+        "rx": 5,
+        "ry": 4.8,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 75.7,
+        "y": 31.8,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "s5_03_tenku_mahou_shima",
+    "level": "easy",
+    "style": "watercolor",
+    "title": "てんくうの まほうじま",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "✨",
+    "stampName": "まほうじま",
+    "origImage": "assets/styles5/s5_03_tenku_mahou_shima_orig.jpg",
+    "diffImage": "assets/styles5/s5_03_tenku_mahou_shima_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 64.1,
+        "y": 28.2,
+        "rx": 19.5,
+        "ry": 19.1,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 78.9,
+        "y": 81.6,
+        "rx": 20.7,
+        "ry": 11.1,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 27.3,
+        "y": 53.9,
+        "rx": 9.5,
+        "ry": 10.2,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 30.7,
+        "y": 15,
+        "rx": 11.1,
+        "ry": 8.2,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 27.5,
+        "y": 87.7,
+        "rx": 10.7,
+        "ry": 9.1,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 14.5,
+        "y": 33,
+        "rx": 7.7,
+        "ry": 9.3,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "k2_01_umi_beach",
+    "level": "easy",
+    "style": "flat",
+    "title": "うみの ビーチ",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🏖️",
+    "stampName": "ビーチ",
+    "origImage": "assets/kantan15v2/k2_01_umi_beach_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_01_umi_beach_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 16.4,
+        "y": 82.3,
+        "rx": 15,
+        "ry": 16.8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 69.1,
+        "y": 58.4,
+        "rx": 15.5,
+        "ry": 10.2,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 84.5,
+        "y": 90.9,
+        "rx": 13.6,
+        "ry": 8.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 13,
+        "y": 40.2,
+        "rx": 10.7,
+        "ry": 8.4,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 50.7,
+        "y": 7.7,
+        "rx": 11.1,
+        "ry": 7.7,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 52.7,
+        "y": 85.2,
+        "rx": 10,
+        "ry": 8,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 22.7,
+        "y": 10.2,
+        "rx": 14.1,
+        "ry": 8,
+        "label": "まちがい 7"
+      },
+      {
+        "id": "d8",
+        "x": 90,
+        "y": 39.5,
+        "rx": 5.9,
+        "ry": 6.4,
+        "label": "まちがい 8"
+      }
+    ]
+  },
+  {
+    "id": "k2_02_mori_kouen",
+    "level": "easy",
+    "style": "flat",
+    "title": "もりの こうえん",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🌳",
+    "stampName": "こうえん",
+    "origImage": "assets/kantan15v2/k2_02_mori_kouen_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_02_mori_kouen_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 23.9,
+        "y": 18.2,
+        "rx": 18.4,
+        "ry": 11.8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 84.5,
+        "y": 90.5,
+        "rx": 15,
+        "ry": 9.1,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 24.1,
+        "y": 89.8,
+        "rx": 8.2,
+        "ry": 9.3,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 16.6,
+        "y": 59.5,
+        "rx": 9.8,
+        "ry": 10,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 44.8,
+        "y": 69.1,
+        "rx": 6.1,
+        "ry": 5.5,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 75.7,
+        "y": 45.5,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "k2_03_tanjoubi_party",
+    "level": "easy",
+    "style": "flat",
+    "title": "たんじょうび パーティー",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🎂",
+    "stampName": "たんじょうび",
+    "origImage": "assets/kantan15v2/k2_03_tanjoubi_party_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_03_tanjoubi_party_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 53.9,
+        "y": 12,
+        "rx": 13,
+        "ry": 10.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 77.5,
+        "y": 86.6,
+        "rx": 14.8,
+        "ry": 11.6,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 19.5,
+        "y": 35.9,
+        "rx": 8.2,
+        "ry": 9.1,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 72.3,
+        "y": 64.3,
+        "rx": 8.6,
+        "ry": 8.4,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 21.1,
+        "y": 87.5,
+        "rx": 13.4,
+        "ry": 8.4,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 8.2,
+        "y": 16.1,
+        "rx": 8.2,
+        "ry": 5.2,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 43.9,
+        "y": 53.4,
+        "rx": 5.2,
+        "ry": 7.5,
+        "label": "まちがい 7"
+      },
+      {
+        "id": "d8",
+        "x": 56.1,
+        "y": 53.2,
+        "rx": 5.2,
+        "ry": 7.3,
+        "label": "まちがい 8"
+      }
+    ]
+  },
+  {
+    "id": "k2_04_youchien_kousaku",
+    "level": "easy",
+    "style": "flat",
+    "title": "ようちえん こうさく",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "✂️",
+    "stampName": "こうさく",
+    "origImage": "assets/kantan15v2/k2_04_youchien_kousaku_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_04_youchien_kousaku_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 18,
+        "y": 90.7,
+        "rx": 10.2,
+        "ry": 8.9,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 48,
+        "y": 74.8,
+        "rx": 13.9,
+        "ry": 10.7,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 75.5,
+        "y": 89.8,
+        "rx": 7.7,
+        "ry": 9.3,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 74.5,
+        "y": 30.2,
+        "rx": 15.9,
+        "ry": 12.5,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 8.2,
+        "y": 41.8,
+        "rx": 7.7,
+        "ry": 6.4,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 70,
+        "y": 59.5,
+        "rx": 12.7,
+        "ry": 10.9,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 95.9,
+        "y": 47,
+        "rx": 4.8,
+        "ry": 11.1,
+        "label": "まちがい 7"
+      },
+      {
+        "id": "d8",
+        "x": 90.5,
+        "y": 95.9,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 8"
+      }
+    ]
+  },
+  {
+    "id": "k2_05_makiba_noujou",
+    "level": "easy",
+    "style": "flat",
+    "title": "まきばの のうじょう",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🐄",
+    "stampName": "まきば",
+    "origImage": "assets/kantan15v2/k2_05_makiba_noujou_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_05_makiba_noujou_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 35,
+        "y": 69.8,
+        "rx": 20.9,
+        "ry": 29.3,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 19.8,
+        "y": 40.5,
+        "rx": 14.8,
+        "ry": 10.9,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 84.5,
+        "y": 90.5,
+        "rx": 15,
+        "ry": 9.1,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 80.7,
+        "y": 8.9,
+        "rx": 11.6,
+        "ry": 8,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 73.6,
+        "y": 61.1,
+        "rx": 8.6,
+        "ry": 6.1,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 53,
+        "y": 10,
+        "rx": 6.1,
+        "ry": 5,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 60,
+        "y": 39.3,
+        "rx": 5,
+        "ry": 4.8,
+        "label": "まちがい 7"
+      }
+    ]
+  },
+  {
+    "id": "k2_06_ringoen_kudamonogari",
+    "level": "easy",
+    "style": "flat",
+    "title": "りんごえん くだものがり",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🍎",
+    "stampName": "りんごえん",
+    "origImage": "assets/kantan15v2/k2_06_ringoen_kudamonogari_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_06_ringoen_kudamonogari_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 74.3,
+        "y": 24.8,
+        "rx": 12,
+        "ry": 19.3,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 46.1,
+        "y": 67.5,
+        "rx": 15.2,
+        "ry": 13,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 84.5,
+        "y": 90.5,
+        "rx": 15,
+        "ry": 9.1,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 33,
+        "y": 91.8,
+        "rx": 7.5,
+        "ry": 7.7,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 50.2,
+        "y": 12.3,
+        "rx": 8,
+        "ry": 5.5,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 15,
+        "y": 82.5,
+        "rx": 11.8,
+        "ry": 6.1,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 93.9,
+        "y": 9.3,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 7"
+      },
+      {
+        "id": "d8",
+        "x": 18,
+        "y": 43.9,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 8"
+      }
+    ]
+  },
+  {
+    "id": "k2_07_amenohi_osanpo",
+    "level": "easy",
+    "style": "flat",
+    "title": "あめのひ おさんぽ",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "☔",
+    "stampName": "おさんぽ",
+    "origImage": "assets/kantan15v2/k2_07_amenohi_osanpo_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_07_amenohi_osanpo_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 30.9,
+        "y": 28.2,
+        "rx": 25,
+        "ry": 26.8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 68.6,
+        "y": 66.4,
+        "rx": 14.1,
+        "ry": 18.2,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 20,
+        "y": 87.7,
+        "rx": 15.5,
+        "ry": 10.5,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 90.9,
+        "y": 73,
+        "rx": 8.6,
+        "ry": 7,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 94.1,
+        "y": 92,
+        "rx": 5.5,
+        "ry": 7.5,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 39.1,
+        "y": 65.9,
+        "rx": 4.8,
+        "ry": 5.5,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "k2_08_tanoshii_camp",
+    "level": "easy",
+    "style": "flat",
+    "title": "たのしい キャンプ",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "⛺",
+    "stampName": "キャンプ",
+    "origImage": "assets/kantan15v2/k2_08_tanoshii_camp_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_08_tanoshii_camp_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 44.5,
+        "y": 35.7,
+        "rx": 41.8,
+        "ry": 35.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 84.3,
+        "y": 87.3,
+        "rx": 15.2,
+        "ry": 12.3,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 18.9,
+        "y": 86.6,
+        "rx": 9.3,
+        "ry": 9.8,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 95,
+        "y": 39.1,
+        "rx": 4.8,
+        "ry": 9.5,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 74.5,
+        "y": 64.5,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "k2_09_natsumatsuri",
+    "level": "easy",
+    "style": "flat",
+    "title": "わくわく なつまつり",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🏮",
+    "stampName": "なつまつり",
+    "origImage": "assets/kantan15v2/k2_09_natsumatsuri_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_09_natsumatsuri_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 26.6,
+        "y": 88.4,
+        "rx": 9.3,
+        "ry": 10.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 81.8,
+        "y": 33,
+        "rx": 16.8,
+        "ry": 9.3,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 30.5,
+        "y": 36.8,
+        "rx": 10.9,
+        "ry": 6.4,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 58,
+        "y": 60.9,
+        "rx": 8.4,
+        "ry": 12.7,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 13.2,
+        "y": 67.3,
+        "rx": 13.2,
+        "ry": 9.1,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 29.8,
+        "y": 9.8,
+        "rx": 10.7,
+        "ry": 8,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 80.2,
+        "y": 59.5,
+        "rx": 10.7,
+        "ry": 15,
+        "label": "まちがい 7"
+      },
+      {
+        "id": "d8",
+        "x": 92.7,
+        "y": 49.8,
+        "rx": 6.4,
+        "ry": 6.6,
+        "label": "まちがい 8"
+      }
+    ]
+  },
+  {
+    "id": "k2_10_yuenchi",
+    "level": "easy",
+    "style": "flat",
+    "title": "たのしい ゆうえんち",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🎡",
+    "stampName": "ゆうえんち",
+    "origImage": "assets/kantan15v2/k2_10_yuenchi_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_10_yuenchi_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 37.5,
+        "y": 33.9,
+        "rx": 37.5,
+        "ry": 33,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 61.1,
+        "y": 90.2,
+        "rx": 8.9,
+        "ry": 9.3,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 50,
+        "y": 11.1,
+        "rx": 7.7,
+        "ry": 4.8,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 83.4,
+        "y": 53.9,
+        "rx": 6.1,
+        "ry": 5.2,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 74.3,
+        "y": 68.2,
+        "rx": 7,
+        "ry": 7.7,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 21.6,
+        "y": 75.7,
+        "rx": 4.8,
+        "ry": 5.2,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 94.3,
+        "y": 92,
+        "rx": 5.2,
+        "ry": 7.5,
+        "label": "まちがい 7"
+      }
+    ]
+  },
+  {
+    "id": "k2_11_yukiasobi",
+    "level": "easy",
+    "style": "flat",
+    "title": "ゆきあそび",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "⛄",
+    "stampName": "ゆきあそび",
+    "origImage": "assets/kantan15v2/k2_11_yukiasobi_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_11_yukiasobi_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 78.4,
+        "y": 66.8,
+        "rx": 21.1,
+        "ry": 25.5,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 50,
+        "y": 11.1,
+        "rx": 10,
+        "ry": 8.4,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 34.5,
+        "y": 50.7,
+        "rx": 19.1,
+        "ry": 12,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 63.2,
+        "y": 27,
+        "rx": 7.7,
+        "ry": 13.4,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 70.2,
+        "y": 90.7,
+        "rx": 6.1,
+        "ry": 6.1,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "k2_12_suizokukan",
+    "level": "easy",
+    "style": "flat",
+    "title": "わくわく すいぞくかん",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🐬",
+    "stampName": "すいぞくかん",
+    "origImage": "assets/kantan15v2/k2_12_suizokukan_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_12_suizokukan_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 36.1,
+        "y": 37.7,
+        "rx": 33.4,
+        "ry": 27.7,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 43,
+        "y": 88.4,
+        "rx": 9.3,
+        "ry": 10.7,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 77,
+        "y": 62.3,
+        "rx": 8.9,
+        "ry": 8.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 87,
+        "y": 47,
+        "rx": 5.7,
+        "ry": 5.2,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 18.4,
+        "y": 73,
+        "rx": 4.8,
+        "ry": 4.8,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "k2_13_panya",
+    "level": "easy",
+    "style": "flat",
+    "title": "おいしい パンやさん",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🥐",
+    "stampName": "パンやさん",
+    "origImage": "assets/kantan15v2/k2_13_panya_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_13_panya_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 39.1,
+        "y": 47,
+        "rx": 16.8,
+        "ry": 14.8,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 31.8,
+        "y": 76.4,
+        "rx": 30.5,
+        "ry": 12.7,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 64.3,
+        "y": 88.2,
+        "rx": 8.9,
+        "ry": 10.9,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 93,
+        "y": 5,
+        "rx": 6.1,
+        "ry": 5,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 77.7,
+        "y": 70.2,
+        "rx": 6.8,
+        "ry": 4.8,
+        "label": "まちがい 5"
+      }
+    ]
+  },
+  {
+    "id": "k2_14_mori_ensoukai",
+    "level": "easy",
+    "style": "flat",
+    "title": "もりの えんそうかい",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🎵",
+    "stampName": "えんそうかい",
+    "origImage": "assets/kantan15v2/k2_14_mori_ensoukai_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_14_mori_ensoukai_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 56.4,
+        "y": 65.9,
+        "rx": 24.5,
+        "ry": 19.1,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 80.9,
+        "y": 89.5,
+        "rx": 18.6,
+        "ry": 10,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 27.3,
+        "y": 90,
+        "rx": 11.4,
+        "ry": 8.6,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 51.1,
+        "y": 8.4,
+        "rx": 12,
+        "ry": 7.5,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 21.8,
+        "y": 69.1,
+        "rx": 5.9,
+        "ry": 7.3,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 50,
+        "y": 35.7,
+        "rx": 18.2,
+        "ry": 5.2,
+        "label": "まちがい 6"
+      }
+    ]
+  },
+  {
+    "id": "k2_15_uchuu_tanken",
+    "level": "easy",
+    "style": "flat",
+    "title": "うちゅう たんけん",
+    "subtitle": "どこが ちがうかな？",
+    "stampEmoji": "🚀",
+    "stampName": "うちゅう",
+    "origImage": "assets/kantan15v2/k2_15_uchuu_tanken_orig.jpg",
+    "diffImage": "assets/kantan15v2/k2_15_uchuu_tanken_diff.jpg",
+    "differences": [
+      {
+        "id": "d1",
+        "x": 18.2,
+        "y": 41.6,
+        "rx": 15,
+        "ry": 23,
+        "label": "まちがい 1"
+      },
+      {
+        "id": "d2",
+        "x": 91.6,
+        "y": 45,
+        "rx": 8,
+        "ry": 7.3,
+        "label": "まちがい 2"
+      },
+      {
+        "id": "d3",
+        "x": 37,
+        "y": 91.6,
+        "rx": 8,
+        "ry": 8,
+        "label": "まちがい 3"
+      },
+      {
+        "id": "d4",
+        "x": 46.4,
+        "y": 68.4,
+        "rx": 11.8,
+        "ry": 8.9,
+        "label": "まちがい 4"
+      },
+      {
+        "id": "d5",
+        "x": 20.9,
+        "y": 78.6,
+        "rx": 8.2,
+        "ry": 10,
+        "label": "まちがい 5"
+      },
+      {
+        "id": "d6",
+        "x": 36.1,
+        "y": 13.2,
+        "rx": 10.2,
+        "ry": 5.9,
+        "label": "まちがい 6"
+      },
+      {
+        "id": "d7",
+        "x": 66.6,
+        "y": 26.4,
+        "rx": 7,
+        "ry": 5.5,
+        "label": "まちがい 7"
       }
     ]
   }

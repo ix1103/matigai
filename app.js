@@ -1,11 +1,13 @@
 (() => {
   const STORAGE_KEY = "machigai_land_progress_v1";
   const MINI_KEY = "machigai_land_mini_v1";
+  const MODE_PROGRESS_KEY = "machigai_land_mode_progress_v1";
 
+  let currentGameMode = "diff"; // "diff" | "puzzle" | "findcrop" | "memory"
   let currentScreen = "title";
   let prevScreenBeforeStamps = "title";
   let selectViewMode = "map"; // "map" | "grid"
-  let currentIslandId = "island_picnic";
+  let currentIslandId = "easy";
   let usedHintInStage = false;
   const SOUND_KEY = "machigai_land_sound_v1";
   const MISS_LIMIT = 3; // つづけて まちがえたら ヒントに さそう
@@ -22,6 +24,7 @@
   let confettiAnimId = null;
   let clearedStages = loadProgress();
   let miniClears = loadMiniClears();
+  let modeProgress = loadModeProgress();
 
   // 画面セクション
   const screens = {
@@ -91,9 +94,33 @@
     }
   }
 
-  function recordMiniClear(kind) {
+  function recordMiniClear(kind, stageId) {
     miniClears[kind] = (miniClears[kind] || 0) + 1;
     try { localStorage.setItem(MINI_KEY, JSON.stringify(miniClears)); } catch {}
+    if (stageId) {
+      if (!modeProgress[kind]) modeProgress[kind] = {};
+      modeProgress[kind][stageId] = { clearedAt: new Date().toISOString(), stars: 3 };
+      saveModeProgress();
+    }
+  }
+
+  function loadModeProgress() {
+    try {
+      const raw = localStorage.getItem(MODE_PROGRESS_KEY);
+      return raw ? JSON.parse(raw) : { puzzle: {}, findcrop: {}, memory: {} };
+    } catch {
+      return { puzzle: {}, findcrop: {}, memory: {} };
+    }
+  }
+
+  function saveModeProgress() {
+    try { localStorage.setItem(MODE_PROGRESS_KEY, JSON.stringify(modeProgress)); } catch {}
+  }
+
+  function getActiveClearedMap() {
+    if (currentGameMode === "diff") return clearedStages;
+    if (!modeProgress[currentGameMode]) modeProgress[currentGameMode] = {};
+    return modeProgress[currentGameMode];
   }
 
   function loadSound() {
@@ -306,7 +333,7 @@
   }
 
   function renderTitle() {
-    titleStampCount.textContent = `あつめた スタンプ：${getEarnedCount()} / ${STAGES.length}`;
+    titleStampCount.textContent = String(getEarnedCount());
   }
 
   const LEVEL_LABELS = {
@@ -334,15 +361,18 @@
   }
 
   function renderContinue() {
+    if (!btnContinue) return;
     const idx = getContinueIndex();
     btnContinue.classList.toggle("hidden", idx < 0);
     if (idx < 0) return;
     const st = STAGES[idx];
     btnContinue.dataset.index = String(idx);
-    document.getElementById("continue-img").src = st.origImage;
-    document.getElementById("continue-label").textContent =
-      getEarnedCount() > 0 ? "つづきから あそぶ" : "ここから はじめよう";
-    document.getElementById("continue-title").textContent = `${st.stampEmoji || "⭐"} ${st.title}`;
+    const imgEl = document.getElementById("continue-img");
+    if (imgEl) imgEl.src = st.origImage;
+    const lblEl = document.getElementById("continue-label");
+    if (lblEl) lblEl.textContent = getEarnedCount() > 0 ? "つづきから あそぶ" : "ここから はじめよう";
+    const ttlEl = document.getElementById("continue-title");
+    if (ttlEl) ttlEl.textContent = `${st.stampEmoji || "⭐"} ${st.title}`;
   }
 
   const STYLE_LABELS = {
@@ -352,27 +382,92 @@
   };
 
   const ISLANDS = [
-    { id: "island_picnic", name: "🏝️ ピクニックのもり", desc: "かんたんで たのしい ステージが いっぱい！", match: (st) => st.style === "flat" && st.level === "easy" },
-    { id: "island_water",  name: "🎨 すいさいのしま",   desc: "やさしい すいさい えほんの せかい！",       match: (st) => st.style === "watercolor" },
-    { id: "island_clay",   name: "🧸 クレイのしま",     desc: "ぷっくり かわいい ねんどの せかい！",       match: (st) => st.style === "clay" },
-    { id: "island_pixel",  name: "👾 ドットのしま",     desc: "ゲームみたいな ドットえの ぼうけん！",      match: (st) => st.style === "pixel" },
-    { id: "island_adv",    name: "🌟 ぼうけんのしま",   desc: "ふつう〜むずかしい ステージに ちょうせん！", match: (st) => st.style === "flat" && st.level !== "easy" }
+    { id: "easy",   short: "かんたん",   icon: "🐣", thumb: "assets/stage1_orig.jpg",                     theme: "theme-forest", name: "かんたん コース",   match: (st) => st.level === "easy" },
+    { id: "normal", short: "ふつう",     icon: "🐰", thumb: "assets/styles3/clay_sample_orig.jpg",        theme: "theme-water",  name: "ふつう コース",     match: (st) => st.level === "normal" },
+    { id: "hard",   short: "むずかしい", icon: "🦁", thumb: "assets/styles3/pixel_sample_orig.jpg",       theme: "theme-pixel",  name: "むずかしい コース", match: (st) => st.level === "hard" }
   ];
+
+  const MODE_META = {
+    diff:     { title: "🔍 まちがいさがし", easySub: "かんたん", normalSub: "ふつう", hardSub: "むずかしい" },
+    puzzle:   { title: "🧩 パズル マップ",  easySub: "4こ",     normalSub: "9こ",    hardSub: "16こ" },
+    findcrop: { title: "🔎 さがそう マップ", easySub: "3こ",     normalSub: "4こ",    hardSub: "5こ" },
+    memory:   { title: "🧠 おぼえて マップ", easySub: "7びょう", normalSub: "5びょう", hardSub: "3びょう" }
+  };
+
+  function launchStageByMode(stageIdx) {
+    currentStageIndex = stageIdx;
+    const st = STAGES[stageIdx];
+    if (currentGameMode === "diff") {
+      startStage(stageIdx);
+    } else if (currentGameMode === "puzzle") {
+      showScreen("puzzle");
+      window.PuzzleGame && window.PuzzleGame.start(stageIdx, st.level);
+    } else if (currentGameMode === "findcrop") {
+      showScreen("findcrop");
+      window.FindCropGame && window.FindCropGame.start(stageIdx, st.level);
+    } else if (currentGameMode === "memory") {
+      showScreen("memory");
+      window.MemoryGame && window.MemoryGame.start(stageIdx, st.level);
+    }
+  }
+
+  // コース内で「解放済み」かどうか判定（各ゲーム・各難易度コースの1番目と、クリア済み＋次の1マスが解放）
+  function getCourseStages(level) {
+    const res = [];
+    STAGES.forEach((st, idx) => {
+      if (st.level === level) res.push({ st, idx });
+    });
+    return res;
+  }
+
+  function isStageUnlocked(stageIdx) {
+    const target = STAGES[stageIdx];
+    if (!target) return false;
+    const map = getActiveClearedMap();
+    if (map[target.id]) return true;
+    const course = getCourseStages(target.level);
+    const pos = course.findIndex((it) => it.idx === stageIdx);
+    if (pos <= 0) return true; // 各コースの1番目は最初から解放
+    return Boolean(map[course[pos - 1].st.id]);
+  }
+
+  function getNextInSameCourse(stageIdx) {
+    const target = STAGES[stageIdx];
+    if (!target) return -1;
+    const course = getCourseStages(target.level);
+    const pos = course.findIndex((it) => it.idx === stageIdx);
+    if (pos >= 0 && pos + 1 < course.length) return course[pos + 1].idx;
+    return -1;
+  }
 
   function renderWorldMap() {
     const islandTabsEl = document.getElementById("island-tabs");
+    const worldCanvasEl = document.getElementById("world-stage-canvas");
     const worldBannerEl = document.getElementById("world-banner");
     const worldPathEl = document.getElementById("world-path");
-    if (!islandTabsEl || !worldPathEl) return;
+    const roadSvgEl = document.getElementById("world-road-svg");
+    if (!islandTabsEl || !worldPathEl || !roadSvgEl) return;
+
+    const activeMap = getActiveClearedMap();
+    const modeInfo = MODE_META[currentGameMode] || MODE_META.diff;
+    const selectHeaderTitle = document.querySelector("#screen-select .banner-title");
+    if (selectHeaderTitle) selectHeaderTitle.textContent = modeInfo.title;
 
     islandTabsEl.innerHTML = "";
     ISLANDS.forEach((isl) => {
       const list = STAGES.filter(isl.match);
-      const clearedCnt = list.filter((s) => Boolean(clearedStages[s.id])).length;
+      const clearedCnt = list.filter((s) => Boolean(activeMap[s.id])).length;
+      const subLbl = isl.id === "easy" ? modeInfo.easySub : isl.id === "normal" ? modeInfo.normalSub : modeInfo.hardSub;
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "island-tab" + (isl.id === currentIslandId ? " active" : "");
-      btn.textContent = `${isl.name} (${clearedCnt}/${list.length})`;
+      btn.className = "island-chip" + (isl.id === currentIslandId ? " active" : "");
+      btn.innerHTML = `
+        <span class="island-chip-thumb">
+          <img src="${isl.thumb}" alt="" />
+          <span class="island-chip-count">${clearedCnt}/${list.length}</span>
+        </span>
+        <span class="island-chip-name">${isl.icon} ${subLbl}</span>
+      `;
       btn.addEventListener("click", () => {
         playButtonSound();
         currentIslandId = isl.id;
@@ -382,49 +477,109 @@
     });
 
     const activeIsland = ISLANDS.find((i) => i.id === currentIslandId) || ISLANDS[0];
-    worldBannerEl.textContent = `${activeIsland.name}：${activeIsland.desc}`;
+    worldCanvasEl.className = `world-stage-canvas ${activeIsland.theme}`;
 
-    worldPathEl.innerHTML = "";
-    let markedNext = false;
+    const items = [];
     STAGES.forEach((st, idx) => {
-      if (!activeIsland.match(st)) return;
-      const rec = clearedStages[st.id];
-      const isNext = !rec && !markedNext;
+      if (activeIsland.match(st)) items.push({ st, idx });
+    });
+    const clearedInIsland = items.filter((it) => Boolean(activeMap[it.st.id])).length;
+    worldBannerEl.innerHTML = `<span>${activeIsland.icon} ${activeIsland.name}</span><span class="world-banner-prog">💮 ${clearedInIsland} / ${items.length}</span>`;
+
+    // くねくね1本道の座標を計算（左25% → 中央50% → 右75% → 中央50% → ...）
+    const xPattern = [26, 52, 74, 50];
+    const stepY = 148;
+    const topPad = 104;
+    const totalH = topPad + Math.max(1, items.length) * stepY + 40;
+    worldPathEl.style.height = `${totalH}px`;
+    worldPathEl.innerHTML = "";
+
+    const pts = [];
+    let nextNodeEl = null;
+    let markedNext = false;
+
+    items.forEach(({ st, idx }, order) => {
+      const xPct = xPattern[order % xPattern.length];
+      const yPx = topPad + order * stepY;
+      pts.push({ xPct, yPx });
+
+      const rec = activeMap[st.id];
+      const unlocked = isStageUnlocked(idx);
+      const isNext = unlocked && !rec && !markedNext;
       if (isNext) markedNext = true;
       const stars = rec ? (rec.stars === 2 ? "★★☆" : "★★★") : "";
 
       const node = document.createElement("button");
       node.type = "button";
-      node.className = "map-node" + (rec ? " cleared" : "") + (isNext ? " next-up" : "");
+      node.className = "road-node" + (rec ? " cleared" : "") + (isNext ? " next-up" : "") + (!unlocked ? " locked" : "");
+      node.style.left = `${xPct}%`;
+      node.style.top = `${yPx}px`;
       node.dataset.index = String(idx);
+      node.setAttribute("aria-label", unlocked ? `${order + 1} ${st.title}` : `${order + 1} かぎが かかっているよ`);
       node.innerHTML = `
-        <span class="map-node-num">${idx + 1}</span>
-        <div class="map-node-circle">
-          <img src="${st.origImage}" alt="${st.title}" loading="lazy" />
-        </div>
-        <div class="map-node-stars">${rec ? stars : (isNext ? "▶ つぎ！" : "☆☆☆")}</div>
-        <p class="map-node-title">${st.stampEmoji || "⭐"} ${st.title}</p>
+        ${isNext ? `<span class="guide-mascot" aria-hidden="true">🐶<span class="guide-bubble">ここ！</span></span>` : ""}
+        <span class="road-node-circle">
+          <img src="${st.origImage}" alt="${unlocked ? st.title : ""}" loading="lazy" />
+          <span class="road-node-num">${order + 1}</span>
+          ${rec ? `<span class="road-node-done">💮</span>` : ""}
+          ${!unlocked ? `<span class="road-node-lock" aria-hidden="true">🔒</span>` : ""}
+        </span>
+        <span class="road-node-stars">${rec ? stars : ""}</span>
+        <span class="road-node-title">${unlocked ? st.title : "？？？"}</span>
       `;
       node.addEventListener("click", () => {
+        if (!unlocked) {
+          playMissSound();
+          node.classList.remove("shake-lock");
+          void node.offsetWidth;
+          node.classList.add("shake-lock");
+          if (window.AppSpeech) window.AppSpeech.speak("まえの ステージを クリアすると あくよ！");
+          return;
+        }
         playButtonSound();
-        startStage(idx);
+        launchStageByMode(idx);
       });
       worldPathEl.appendChild(node);
+      if (isNext) nextNodeEl = node;
     });
+
+    // SVGで太いくねくね道路を描画（viewBox 0..100 x totalH）
+    roadSvgEl.setAttribute("viewBox", `0 0 100 ${totalH}`);
+    roadSvgEl.setAttribute("preserveAspectRatio", "none");
+    roadSvgEl.style.height = `${totalH}px`;
+    if (pts.length >= 2) {
+      let d = `M ${pts[0].xPct} ${pts[0].yPx}`;
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1];
+        const p1 = pts[i];
+        const midY = (p0.yPx + p1.yPx) / 2;
+        d += ` C ${p0.xPct} ${midY}, ${p1.xPct} ${midY}, ${p1.xPct} ${p1.yPx}`;
+      }
+      roadSvgEl.innerHTML = `
+        <path d="${d}" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <path d="${d}" fill="none" stroke="#ffd59a" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+      `;
+    } else {
+      roadSvgEl.innerHTML = "";
+    }
+
+    if (nextNodeEl) {
+      requestAnimationFrame(() => {
+        nextNodeEl.scrollIntoView({ block: "center", behavior: "instant" });
+      });
+    }
   }
 
   function renderStageSelect() {
     const mapView = document.getElementById("world-map-view");
     const gridView = document.getElementById("grid-list-view");
-    const btnMap = document.getElementById("btn-view-map");
-    const btnGrid = document.getElementById("btn-view-grid");
+    const toggleIcon = document.getElementById("toggle-view-icon");
     if (mapView && gridView) {
       mapView.classList.toggle("hidden", selectViewMode !== "map");
       gridView.classList.toggle("hidden", selectViewMode !== "grid");
-      btnMap.classList.toggle("active", selectViewMode === "map");
-      btnGrid.classList.toggle("active", selectViewMode === "grid");
+      if (toggleIcon) toggleIcon.textContent = selectViewMode === "map" ? "📋" : "🗺️";
     }
-    renderContinue();
     if (selectViewMode === "map") {
       renderWorldMap();
       return;
@@ -436,21 +591,24 @@
       tab.setAttribute("aria-pressed", String(active));
     });
 
+    const activeMapGrid = getActiveClearedMap();
     stageGrid.innerHTML = "";
     STAGES.forEach((st, idx) => {
       if (filters.level !== "all" && st.level !== filters.level) return;
       if (filters.style !== "all" && st.style !== filters.style) return;
-      const isCleared = Boolean(clearedStages[st.id]);
+      const isCleared = Boolean(activeMapGrid[st.id]);
+      const unlocked = isStageUnlocked(idx);
       const lv = st.level || "easy";
       const styleTag = STYLE_LABELS[st.style] ? `<span class="level-badge special">${STYLE_LABELS[st.style]}</span>` : "";
       const card = document.createElement("button");
       card.type = "button";
-      card.className = "stage-card" + (isCleared ? " cleared" : "");
+      card.className = "stage-card" + (isCleared ? " cleared" : "") + (!unlocked ? " locked" : "");
       card.dataset.index = String(idx);
       card.innerHTML = `
         <div class="stage-card-thumb">
-          <img src="${st.origImage}" alt="${st.title}" loading="lazy" />
+          <img src="${st.origImage}" alt="${unlocked ? st.title : ""}" loading="lazy" />
           ${isCleared ? `<span class="stage-clear-badge">💮 はなまる</span>` : ""}
+          ${!unlocked ? `<span class="card-lock-overlay">🔒</span>` : ""}
         </div>
         <div class="stage-card-body">
           <div class="stage-card-badges">
@@ -458,13 +616,18 @@
             <span class="level-badge ${lv}">${LEVEL_LABELS[lv] || ""}</span>
             ${styleTag}
           </div>
-          <h3 class="stage-card-title">${st.stampEmoji || "⭐"} ${st.title}</h3>
-          <p class="stage-card-meta">★ ${st.differences.length}こ みつけよう</p>
+          <h3 class="stage-card-title">${unlocked ? `${st.stampEmoji || "⭐"} ${st.title}` : "🔒 ？？？"}</h3>
+          <p class="stage-card-meta">${unlocked ? `★ あそべるよ` : "まえを クリアで ひらくよ"}</p>
         </div>
       `;
       card.addEventListener("click", () => {
+        if (!unlocked) {
+          playMissSound();
+          if (window.AppSpeech) window.AppSpeech.speak("まえの ステージを クリアすると あくよ！");
+          return;
+        }
         playButtonSound();
-        startStage(idx);
+        launchStageByMode(idx);
       });
       stageGrid.appendChild(card);
     });
@@ -658,7 +821,7 @@
       clearTimeout(hintTimer);
       hintTimer = null;
     }
-    document.querySelectorAll(".hint-ring").forEach((el) => el.remove());
+    document.querySelectorAll(".hint-ring, .hint-zone").forEach((el) => el.remove());
   }
 
   function showHint() {
@@ -673,18 +836,26 @@
     btnHint.classList.remove("nudge");
     restartIdleTimer();
 
+    // 答えそのものを指さず、4つのエリア（ひだりうえ・みぎうえ・ひだりした・みぎした）で教える
     const target = unfound[0];
+    const isLeft = target.x < 50;
+    const isTop = target.y < 50;
+    const areaLabel = (isLeft ? "ひだり" : "みぎ") + (isTop ? "うえ" : "した");
+
     [overlayOrig, overlayDiff].forEach((layer) => {
-      const ring = document.createElement("div");
-      ring.className = "hint-ring";
-      ring.style.left = `${target.x}%`;
-      ring.style.top = `${target.y}%`;
-      ring.style.width = `${target.rx * 2.5}%`;
-      ring.style.height = `${target.ry * 2.5}%`;
-      layer.appendChild(ring);
+      const zone = document.createElement("div");
+      zone.className = "hint-zone";
+      zone.style.left = isLeft ? "0%" : "44%";
+      zone.style.top = isTop ? "0%" : "44%";
+      zone.style.width = "56%";
+      zone.style.height = "56%";
+      layer.appendChild(zone);
     });
 
-    setFeedback("きらきらの ところを みてみてね！", "hint");
+    setFeedback(`💡 ${areaLabel} の あたりを よく みてみてね！`, "hint");
+    if (window.AppSpeech) {
+      window.AppSpeech.speak(`${areaLabel} の あたりを よく みてみてね！`);
+    }
     hintTimer = setTimeout(clearHintRings, 3600);
   }
 
@@ -784,7 +955,8 @@
     rewardStampEmoji.textContent = stage.stampEmoji || "💮";
     rewardStampName.textContent = stage.stampName || stage.title;
 
-    if (currentStageIndex + 1 < STAGES.length) {
+    const nextIdx = getNextInSameCourse(currentStageIndex);
+    if (nextIdx >= 0) {
       btnNextStage.classList.remove("hidden");
     } else {
       btnNextStage.classList.add("hidden");
@@ -849,6 +1021,7 @@
   // イベント登録
   document.getElementById("btn-start-game").addEventListener("click", () => {
     playButtonSound();
+    currentGameMode = "diff";
     showScreen("select");
   });
 
@@ -887,10 +1060,12 @@
     });
   });
 
-  btnContinue.addEventListener("click", () => {
-    playButtonSound();
-    startStage(Number(btnContinue.dataset.index));
-  });
+  if (btnContinue) {
+    btnContinue.addEventListener("click", () => {
+      playButtonSound();
+      startStage(Number(btnContinue.dataset.index));
+    });
+  }
 
   document.querySelectorAll(".sound-btn").forEach((btn) => {
     btn.addEventListener("click", toggleSound);
@@ -938,8 +1113,9 @@
 
   btnNextStage.addEventListener("click", () => {
     playButtonSound();
-    if (currentStageIndex + 1 < STAGES.length) {
-      startStage(currentStageIndex + 1);
+    const nextIdx = getNextInSameCourse(currentStageIndex);
+    if (nextIdx >= 0) {
+      startStage(nextIdx);
     }
   });
 
@@ -958,27 +1134,23 @@
     });
   });
 
-  const btnViewMap = document.getElementById("btn-view-map");
-  const btnViewGrid = document.getElementById("btn-view-grid");
-  if (btnViewMap && btnViewGrid) {
-    btnViewMap.addEventListener("click", () => {
+  const btnToggleView = document.getElementById("btn-toggle-view");
+  if (btnToggleView) {
+    btnToggleView.addEventListener("click", () => {
       playButtonSound();
-      selectViewMode = "map";
-      renderStageSelect();
-    });
-    btnViewGrid.addEventListener("click", () => {
-      playButtonSound();
-      selectViewMode = "grid";
+      selectViewMode = selectViewMode === "map" ? "grid" : "map";
       renderStageSelect();
     });
   }
 
   let miniModalHandlers = { onNext: null, onAgain: null };
-  function showMiniClearModal({ title, emoji, desc, onNext, onAgain }) {
+  function showMiniClearModal({ title, emoji, desc, onNext, onAgain, hideNext }) {
     const modal = document.getElementById("mini-clear-modal");
     document.getElementById("mini-clear-title").textContent = title;
     document.getElementById("mini-clear-emoji").textContent = emoji;
     document.getElementById("mini-clear-desc").textContent = desc;
+    const btnNext = document.getElementById("btn-mini-next");
+    if (btnNext) btnNext.classList.toggle("hidden", Boolean(hideNext));
     miniModalHandlers = { onNext, onAgain };
     modal.classList.remove("hidden");
   }
@@ -995,7 +1167,7 @@
   });
   document.getElementById("btn-mini-home").addEventListener("click", () => {
     playButtonSound();
-    showScreen("title");
+    showScreen("select");
   });
 
   const miniHelpers = {
@@ -1005,6 +1177,7 @@
     playHint: playHintSound,
     playClear: playClearSound,
     recordMiniClear,
+    getNextInSameCourse,
     showMiniClearModal
   };
 
@@ -1014,23 +1187,23 @@
 
   document.getElementById("btn-open-puzzle").addEventListener("click", () => {
     playButtonSound();
-    showScreen("puzzle");
-    window.PuzzleGame && window.PuzzleGame.start();
+    currentGameMode = "puzzle";
+    showScreen("select");
   });
   document.getElementById("btn-open-findcrop").addEventListener("click", () => {
     playButtonSound();
-    showScreen("findcrop");
-    window.FindCropGame && window.FindCropGame.start();
+    currentGameMode = "findcrop";
+    showScreen("select");
   });
   document.getElementById("btn-open-memory").addEventListener("click", () => {
     playButtonSound();
-    showScreen("memory");
-    window.MemoryGame && window.MemoryGame.start();
+    currentGameMode = "memory";
+    showScreen("select");
   });
 
-  document.getElementById("btn-puzzle-back").addEventListener("click", () => { playButtonSound(); showScreen("title"); });
-  document.getElementById("btn-findcrop-back").addEventListener("click", () => { playButtonSound(); showScreen("title"); });
-  document.getElementById("btn-memory-back").addEventListener("click", () => { playButtonSound(); showScreen("title"); });
+  document.getElementById("btn-puzzle-back").addEventListener("click", () => { playButtonSound(); showScreen("select"); });
+  document.getElementById("btn-findcrop-back").addEventListener("click", () => { playButtonSound(); showScreen("select"); });
+  document.getElementById("btn-memory-back").addEventListener("click", () => { playButtonSound(); showScreen("select"); });
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

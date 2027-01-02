@@ -18,27 +18,11 @@
     helpers = h;
     stageBox.addEventListener("click", handleBoardTap);
     document.getElementById("btn-findcrop-hint").addEventListener("click", showHint);
-    document.getElementById("btn-findcrop-next").addEventListener("click", () => {
-      helpers.playButton();
-      start(pickRandomStage(currentStageIdx));
-    });
-    document.getElementById("btn-findcrop-reset").addEventListener("click", () => {
-      helpers.playButton();
-      start(currentStageIdx);
-    });
   }
 
-  function pickRandomStage(excludeIdx) {
-    if (STAGES.length <= 1) return 0;
-    let idx = excludeIdx;
-    while (idx === excludeIdx) {
-      idx = Math.floor(Math.random() * STAGES.length);
-    }
-    return idx;
-  }
-
-  function start(stageIdx) {
-    currentStageIdx = typeof stageIdx === "number" ? stageIdx : pickRandomStage(-1);
+  function start(stageIdx, level) {
+    currentStageIdx = typeof stageIdx === "number" ? stageIdx : 0;
+    targetCount = level === "easy" ? 3 : level === "hard" ? 5 : 4;
     clearHint();
     overlayEl.innerHTML = "";
 
@@ -60,10 +44,11 @@
   function generateTargets(img) {
     // 画面を4象限ベースでバランスよくランダム配置（重ならないように）
     const zones = [
-      { xMin: 18, xMax: 44, yMin: 18, yMax: 45 },
-      { xMin: 56, xMax: 82, yMin: 18, yMax: 45 },
-      { xMin: 18, xMax: 44, yMin: 55, yMax: 82 },
-      { xMin: 56, xMax: 82, yMin: 55, yMax: 82 }
+      { xMin: 18, xMax: 42, yMin: 18, yMax: 42 },
+      { xMin: 58, xMax: 82, yMin: 18, yMax: 42 },
+      { xMin: 18, xMax: 42, yMin: 58, yMax: 82 },
+      { xMin: 58, xMax: 82, yMin: 58, yMax: 82 },
+      { xMin: 42, xMax: 58, yMin: 42, yMax: 58 }
     ];
     // シャッフルして targetCount 個選ぶ
     for (let i = zones.length - 1; i > 0; i--) {
@@ -102,10 +87,12 @@
 
   function renderTray() {
     trayEl.innerHTML = "";
-    targets.forEach((t) => {
+    const firstUnfound = targets.findIndex((t) => !t.found);
+    targets.forEach((t, idx) => {
+      const isFocus = idx === firstUnfound;
       const item = document.createElement("div");
-      item.className = "crop-chip" + (t.found ? " found" : "");
-      item.innerHTML = `<img src="${t.thumbUrl}" alt="" draggable="false" />${t.found ? `<span class="crop-check">💮</span>` : ""}`;
+      item.className = "crop-chip" + (t.found ? " found" : "") + (isFocus ? " focus-chip" : "");
+      item.innerHTML = `<img src="${t.thumbUrl}" alt="" draggable="false" />${t.found ? `<span class="crop-check">💮</span>` : (isFocus ? `<span class="crop-loupe-tag">🔎</span>` : "")}`;
       trayEl.appendChild(item);
     });
   }
@@ -153,17 +140,20 @@
 
       const rem = targets.filter((t) => !t.found).length;
       if (rem === 0) {
+        const st = STAGES[currentStageIdx];
         feedbackEl.textContent = "すごい！ ぜんぶ みつけたね！ 💮";
         helpers.playClear();
-        helpers.recordMiniClear("findcrop");
-        window.AppSpeech && window.AppSpeech.speak("すごい！ ぜんぶ みつけたね！ はなまる！");
+        helpers.recordMiniClear("findcrop", st.id);
+        window.AppSpeech && window.AppSpeech.speak("すごい！ ぜんぶ みつけたね！ つぎの ステージが あいたよ！");
+        const nextIdx = helpers.getNextInSameCourse(currentStageIdx);
         setTimeout(() => {
           helpers.showMiniClearModal({
             title: "ぜんぶ みつけたね！ 💮",
             emoji: "🔎",
-            desc: `${STAGES[currentStageIdx].title} クリア！`,
-            onNext: () => start(pickRandomStage(currentStageIdx)),
-            onAgain: () => start(currentStageIdx)
+            desc: `${st.title} クリア！`,
+            hideNext: nextIdx < 0,
+            onNext: () => nextIdx >= 0 && start(nextIdx, STAGES[nextIdx].level),
+            onAgain: () => start(currentStageIdx, st.level)
           });
         }, 550);
       } else {
@@ -185,7 +175,7 @@
 
   function clearHint() {
     clearTimeout(hintTimer);
-    overlayEl.querySelectorAll(".hint-ring").forEach((el) => el.remove());
+    overlayEl.querySelectorAll(".hint-ring, .hint-zone").forEach((el) => el.remove());
   }
 
   function showHint() {
@@ -193,14 +183,18 @@
     if (!target) return;
     clearHint();
     helpers.playHint();
-    const ring = document.createElement("div");
-    ring.className = "hint-ring";
-    ring.style.left = `${target.x}%`;
-    ring.style.top = `${target.y}%`;
-    ring.style.width = "22%";
-    ring.style.height = "22%";
-    overlayEl.appendChild(ring);
-    feedbackEl.textContent = "きらきらの あたりを みてみてね！";
+    const isLeft = target.x < 50;
+    const isTop = target.y < 50;
+    const areaLabel = (isLeft ? "ひだり" : "みぎ") + (isTop ? "うえ" : "した");
+    const zone = document.createElement("div");
+    zone.className = "hint-zone";
+    zone.style.left = isLeft ? "0%" : "44%";
+    zone.style.top = isTop ? "0%" : "44%";
+    zone.style.width = "56%";
+    zone.style.height = "56%";
+    overlayEl.appendChild(zone);
+    feedbackEl.textContent = `💡 ${areaLabel} の あたりを みてみてね！`;
+    window.AppSpeech && window.AppSpeech.speak(`${areaLabel} の あたりを みてみてね！`);
     hintTimer = setTimeout(clearHint, 3200);
   }
 

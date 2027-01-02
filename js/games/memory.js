@@ -1,19 +1,18 @@
 (() => {
-  // 🧠 おぼえて クイズ（5秒記憶 → 2択「さっき みた え は どっち？」3問チャレンジ）
-  const TOTAL_Q = 3;
-  const MEMORIZE_SEC = 5;
-
-  let roundStages = [];
-  let qIndex = 0;
-  let score = 0;
-  let answerSide = 0; // 0 = left/top, 1 = right/bottom
-  let phase = "idle"; // memorize | quiz | result
+  // 🧠 5歳児向け おぼえて クイズ（ストーリーモード対応：選んだステージを記憶→カーテン→2択→クリアで次解放）
+  let currentStageIdx = 0;
+  let currentLevel = "easy";
+  let memorizeSec = 6;
+  let answerSide = 0;
+  let phase = "idle"; // memorize | curtain | quiz | result
   let timerId = null;
-  let secLeft = MEMORIZE_SEC;
+  let secLeft = 6;
   let helpers = null;
 
-  const progressEl = document.getElementById("memory-progress");
+  const titleEl = document.getElementById("memory-stage-title");
+  const dotsEl = document.getElementById("memory-dots");
   const promptEl = document.getElementById("memory-prompt");
+  const curtainEl = document.getElementById("memory-curtain");
   const memorizeBox = document.getElementById("memory-memorize-box");
   const memorizeImg = document.getElementById("memory-memorize-img");
   const timerBar = document.getElementById("memory-timer-bar");
@@ -30,121 +29,116 @@
     document.getElementById("btn-memory-ready").addEventListener("click", () => {
       if (phase === "memorize") {
         helpers.playButton();
-        enterQuizPhase();
+        transitionWithCurtain();
       }
     });
     choiceA.addEventListener("click", () => handleChoice(0));
     choiceB.addEventListener("click", () => handleChoice(1));
     document.getElementById("btn-memory-reset").addEventListener("click", () => {
       helpers.playButton();
-      start();
+      start(currentStageIdx, currentLevel);
     });
   }
 
-  function start() {
+  function start(stageIdx, level) {
     stop();
-    qIndex = 0;
-    score = 0;
-    // ランダムに3問ピックアップ
-    const indices = STAGES.map((_, i) => i);
-    for (let i = indices.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [indices[i], indices[j]] = [indices[j], indices[i]];
-    }
-    roundStages = indices.slice(0, TOTAL_Q).map((i) => STAGES[i]);
-    startQuestion();
-  }
+    currentStageIdx = typeof stageIdx === "number" ? stageIdx : 0;
+    currentLevel = level || STAGES[currentStageIdx].level || "easy";
+    memorizeSec = currentLevel === "easy" ? 7 : currentLevel === "normal" ? 5 : 3;
 
-  function startQuestion() {
-    stop();
     phase = "memorize";
-    const st = roundStages[qIndex];
-    progressEl.textContent = `だい ${qIndex + 1} もん / ${TOTAL_Q}もん`;
-    promptEl.textContent = `この え を よーく おぼえてね！`;
-    feedbackEl.textContent = `どこに なにが あるかな？`;
+    const st = STAGES[currentStageIdx];
+    if (titleEl) titleEl.textContent = `${st.stampEmoji || "🧠"} ${st.title}`;
+    if (dotsEl) dotsEl.innerHTML = `<span class="memory-dot now">🧠</span>`;
+    promptEl.textContent = "よーく おぼえてね！";
+    feedbackEl.textContent = "じーっと みて おぼえよう！";
 
+    curtainEl.classList.add("hidden");
     memorizeImg.src = st.origImage;
     memorizeBox.classList.remove("hidden");
     quizBox.classList.add("hidden");
     choiceA.className = "memory-choice-card";
     choiceB.className = "memory-choice-card";
 
-    secLeft = MEMORIZE_SEC;
-    timerText.textContent = `あと ${secLeft} びょう`;
+    secLeft = memorizeSec;
+    timerText.textContent = String(secLeft);
     timerBar.style.width = "100%";
 
-    window.AppSpeech && window.AppSpeech.speak(`だい ${qIndex + 1} もん！ この え を よーく おぼえてね！`);
+    window.AppSpeech && window.AppSpeech.speak(`${st.title}！ この え を よーく おぼえてね！`);
 
     const startTime = Date.now();
     timerId = setInterval(() => {
       const elapsed = (Date.now() - startTime) / 1000;
-      const remain = Math.max(0, MEMORIZE_SEC - elapsed);
-      timerBar.style.width = `${(remain / MEMORIZE_SEC) * 100}%`;
+      const remain = Math.max(0, memorizeSec - elapsed);
+      timerBar.style.width = `${(remain / memorizeSec) * 100}%`;
       const ceilSec = Math.ceil(remain);
       if (ceilSec !== secLeft) {
         secLeft = ceilSec;
-        timerText.textContent = `あと ${secLeft} びょう`;
+        timerText.textContent = String(secLeft);
       }
       if (remain <= 0) {
-        enterQuizPhase();
+        transitionWithCurtain();
       }
     }, 80);
   }
 
-  function enterQuizPhase() {
+  function transitionWithCurtain() {
     stop();
-    phase = "quiz";
-    const st = roundStages[qIndex];
+    phase = "curtain";
+    const st = STAGES[currentStageIdx];
     answerSide = Math.random() < 0.5 ? 0 : 1;
-
     choiceImgA.src = answerSide === 0 ? st.origImage : st.diffImage;
     choiceImgB.src = answerSide === 1 ? st.origImage : st.diffImage;
 
-    memorizeBox.classList.add("hidden");
-    quizBox.classList.remove("hidden");
-    promptEl.textContent = "さっき みた え は どっち？";
-    feedbackEl.textContent = "おなじ え を タップしてね！";
-    window.AppSpeech && window.AppSpeech.speak("さっき みた え は どっちかな？");
+    curtainEl.classList.remove("hidden");
+    timerId = setTimeout(() => {
+      memorizeBox.classList.add("hidden");
+      quizBox.classList.remove("hidden");
+      promptEl.textContent = "さっき みた のは どっち？";
+      feedbackEl.textContent = "おなじ え を タップしてね！";
+      curtainEl.classList.add("hidden");
+      phase = "quiz";
+      window.AppSpeech && window.AppSpeech.speak("さっき みた え は どっちかな？");
+    }, 650);
   }
 
   function handleChoice(side) {
     if (phase !== "quiz") return;
     phase = "result";
 
+    const st = STAGES[currentStageIdx];
     const isCorrect = side === answerSide;
     const correctCard = answerSide === 0 ? choiceA : choiceB;
     const wrongCard = answerSide === 0 ? choiceB : choiceA;
 
     correctCard.classList.add("correct");
+
     if (isCorrect) {
-      score++;
-      helpers.playCorrect();
-      feedbackEl.textContent = "ピンポーン！ せいかい だよ！ 💮";
-      window.AppSpeech && window.AppSpeech.speak("せいかい！ すごいね！");
+      helpers.playClear();
+      helpers.recordMiniClear("memory", st.id);
+      if (dotsEl) dotsEl.innerHTML = `<span class="memory-dot ok">💮</span>`;
+      feedbackEl.textContent = "すごい！ せいかい だよ！ 💮";
+      window.AppSpeech && window.AppSpeech.speak("せいかい！ つぎの ステージが あいたよ！");
+      const nextIdx = helpers.getNextInSameCourse(currentStageIdx);
+      timerId = setTimeout(() => {
+        helpers.showMiniClearModal({
+          title: "せいかい！ すごいね！ 💮",
+          emoji: "🧠",
+          desc: `${st.title} クリア！`,
+          hideNext: nextIdx < 0,
+          onNext: () => nextIdx >= 0 && start(nextIdx, STAGES[nextIdx].level),
+          onAgain: () => start(currentStageIdx, currentLevel)
+        });
+      }, 900);
     } else {
       wrongCard.classList.add("wrong");
       helpers.playMiss();
-      feedbackEl.textContent = "おしい！ 〇が ついた ほう だったよ！";
-      window.AppSpeech && window.AppSpeech.speak("おしい！ つぎ がんばろう！");
+      feedbackEl.textContent = "おしい！ 💮 の ほう だったよ！ もう1かい やってみよう！";
+      window.AppSpeech && window.AppSpeech.speak("おしい！ もう1かい ちょうせん しよう！");
+      timerId = setTimeout(() => {
+        start(currentStageIdx, currentLevel);
+      }, 1700);
     }
-
-    timerId = setTimeout(() => {
-      qIndex++;
-      if (qIndex < TOTAL_Q) {
-        startQuestion();
-      } else {
-        helpers.playClear();
-        helpers.recordMiniClear("memory");
-        window.AppSpeech && window.AppSpeech.speak(`${TOTAL_Q}もん ちゅう ${score}もん せいかい！ よく がんばったね！`);
-        helpers.showMiniClearModal({
-          title: `${score} / ${TOTAL_Q} もん せいかい！ 💮`,
-          emoji: "🧠",
-          desc: score === TOTAL_Q ? "パーフェクト！ きおく マスター だね！" : "よく がんばったね！ もう1かい ちょうせんしよう！",
-          onNext: () => start(),
-          onAgain: () => start()
-        });
-      }
-    }, 1500);
   }
 
   function stop() {
@@ -153,6 +147,7 @@
       clearTimeout(timerId);
       timerId = null;
     }
+    if (curtainEl) curtainEl.classList.add("hidden");
   }
 
   window.MemoryGame = { init, start, stop };

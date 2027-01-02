@@ -1,16 +1,16 @@
-const CACHE_NAME = "machigai-land-v20";
+const CACHE_NAME = "machigai-land-v24";
 const CORE_ASSETS = [
   "./",
   "./index.html",
-  "./style.css?v=20",
-  "./stages.js?v=20",
-  "./js/speech.js?v=20",
-  "./js/extras.js?v=20",
-  "./js/games/puzzle.js?v=20",
-  "./js/games/findcrop.js?v=20",
-  "./js/games/memory.js?v=20",
-  "./js/games/count.js?v=20",
-  "./app.js?v=20",
+  "./style.css?v=24",
+  "./stages.js?v=24",
+  "./js/speech.js?v=24",
+  "./js/extras.js?v=24",
+  "./js/games/puzzle.js?v=24",
+  "./js/games/findcrop.js?v=24",
+  "./js/games/memory.js?v=24",
+  "./js/games/count.js?v=24",
+  "./app.js?v=24",
   "./assets/title_bg.jpg"
 ];
 

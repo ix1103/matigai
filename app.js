@@ -976,7 +976,18 @@
       }
     }
     if (bestScore >= thresh) {
-      return { x: (bestX / S) * 100, y: (bestY / S) * 100, rx: 6.5, ry: 6.5 };
+      const rxPct = (bestX / S) * 100;
+      const ryPct = (bestY / S) * 100;
+      // 既存の登録済み正解の中にある差分を「おまけ」として二重拾いしない
+      const st = getCurrentStage();
+      if (st && st.differences.some((d) => {
+        const dx = (rxPct - d.x) / (d.rx + 3.5);
+        const dy = (ryPct - d.y) / (d.ry + 3.5);
+        return dx * dx + dy * dy <= 1;
+      })) {
+        return null;
+      }
+      return { x: rxPct, y: ryPct, rx: 6.5, ry: 6.5 };
     }
     return null;
   }

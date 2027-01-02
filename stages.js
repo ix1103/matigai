@@ -1,4 +1,4 @@
-// 全126ステージのデータ定義（構造差スキャン補完＋リアルタイム差分対応 v20）
+// 全126ステージのデータ定義（全件目視精査・偽丸除去・合体丸33箇所分離済み v24）
 const STAGES = [
   {
     "id": "stage1",
@@ -8,8 +8,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐶",
     "stampName": "ピクニック いぬ",
-    "origImage": "assets/stage1_orig.jpg?v=20",
-    "diffImage": "assets/stage1_diff.jpg?v=20",
+    "origImage": "assets/stage1_orig.jpg?v=24",
+    "diffImage": "assets/stage1_diff.jpg?v=24",
     "differences": [
       {
         "id": "beret",
@@ -77,8 +77,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍓",
     "stampName": "いちご くま",
-    "origImage": "assets/zip/stage_01_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_01_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_01_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -146,8 +146,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎪",
     "stampName": "サーカス いぬ",
-    "origImage": "assets/zip/stage_02_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_02_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_02_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -231,8 +231,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐷",
     "stampName": "おやすみ こぶた",
-    "origImage": "assets/zip/stage_03_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_03_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_03_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_03_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -289,14 +289,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 7"
-      },
-      {
-        "id": "d_st_2",
-        "x": 11.7,
-        "y": 86.7,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 8"
       }
     ]
   },
@@ -308,8 +300,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🥐",
     "stampName": "パンや ねこ",
-    "origImage": "assets/zip/stage_04_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_04_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_04_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_04_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -377,8 +369,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚂",
     "stampName": "きしゃ ぽっぽ",
-    "origImage": "assets/zip/stage_05_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_05_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_05_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_05_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -421,12 +413,20 @@ const STAGES = [
         "label": "まちがい 5"
       },
       {
-        "id": "d6",
-        "x": 57.4,
-        "y": 51.4,
-        "rx": 13.2,
-        "ry": 9.7,
-        "label": "まちがい 6"
+        "id": "d_bear_hat",
+        "x": 51,
+        "y": 45,
+        "rx": 6.5,
+        "ry": 5.5,
+        "label": "くまの ぼうし（あお → あか）"
+      },
+      {
+        "id": "d_rabbit_flag",
+        "x": 61.5,
+        "y": 53.5,
+        "rx": 5.5,
+        "ry": 6,
+        "label": "うさぎの はた（きいろ → みどり）"
       },
       {
         "id": "d7",
@@ -443,14 +443,6 @@ const STAGES = [
         "rx": 5.6,
         "ry": 5.9,
         "label": "まちがい 8"
-      },
-      {
-        "id": "d_add_1",
-        "x": 27.8,
-        "y": 48.6,
-        "rx": 5.5,
-        "ry": 5.5,
-        "label": "ちがい 9"
       }
     ]
   },
@@ -462,8 +454,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐙",
     "stampName": "うみの たこさん",
-    "origImage": "assets/zip/stage_06_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_06_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_06_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_06_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -571,8 +563,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎡",
     "stampName": "ゆうえんち",
-    "origImage": "assets/zip/stage_07_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_07_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_07_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_07_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -639,14 +631,6 @@ const STAGES = [
         "label": "ちがい 8"
       },
       {
-        "id": "d_add_2",
-        "x": 58.2,
-        "y": 40.2,
-        "rx": 5.5,
-        "ry": 6.1,
-        "label": "ちがい 9"
-      },
-      {
         "id": "d_fix_10",
         "x": 44,
         "y": 83,
@@ -672,16 +656,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛺",
     "stampName": "キャンプ うさぎ",
-    "origImage": "assets/zip/stage_08_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_08_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_08_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_08_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 46.4,
-        "y": 65.3,
-        "rx": 13.6,
-        "ry": 10.4,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 39.4,
+        "y": 60.8,
+        "rx": 7.3,
+        "ry": 6.1,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 52.9,
+        "y": 70.1,
+        "rx": 6.5,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -722,30 +714,6 @@ const STAGES = [
         "rx": 7.5,
         "ry": 6.5,
         "label": "ねぶくろの もよう"
-      },
-      {
-        "id": "d_st_1",
-        "x": 53.9,
-        "y": 47.7,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 7"
-      },
-      {
-        "id": "d_st_2",
-        "x": 72.7,
-        "y": 66.4,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 8"
-      },
-      {
-        "id": "d_st_3",
-        "x": 16.4,
-        "y": 69.5,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 9"
       }
     ]
   },
@@ -757,8 +725,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐧",
     "stampName": "アイス ペンギン",
-    "origImage": "assets/zip/stage_09_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_09_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_09_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_09_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -769,12 +737,20 @@ const STAGES = [
         "label": "まちがい 1"
       },
       {
-        "id": "d2",
-        "x": 35.9,
-        "y": 66.8,
-        "rx": 15.7,
-        "ry": 11.2,
-        "label": "まちがい 2"
+        "id": "d2_s1",
+        "x": 42.5,
+        "y": 65.3,
+        "rx": 11,
+        "ry": 9.6,
+        "label": "まちがい 2 (1)"
+      },
+      {
+        "id": "d2_s2",
+        "x": 36,
+        "y": 73.7,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 2 (2)"
       },
       {
         "id": "d3",
@@ -793,12 +769,20 @@ const STAGES = [
         "label": "まちがい 4"
       },
       {
-        "id": "d5",
-        "x": 55.7,
-        "y": 49.3,
-        "rx": 15.5,
-        "ry": 6.8,
-        "label": "まちがい 5"
+        "id": "d5_s1",
+        "x": 62.5,
+        "y": 48.9,
+        "rx": 9.2,
+        "ry": 6.5,
+        "label": "まちがい 5 (1)"
+      },
+      {
+        "id": "d5_s2",
+        "x": 49,
+        "y": 48.7,
+        "rx": 7.3,
+        "ry": 6,
+        "label": "まちがい 5 (2)"
       },
       {
         "id": "d6",
@@ -826,8 +810,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏖️",
     "stampName": "なつの うみ",
-    "origImage": "assets/zip/stage_10_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_10_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_10_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_10_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -895,8 +879,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌳",
     "stampName": "すべりだい 1",
-    "origImage": "assets/zip/prototype_01_orig.jpg?v=20",
-    "diffImage": "assets/zip/prototype_01_diff.jpg?v=20",
+    "origImage": "assets/zip/prototype_01_orig.jpg?v=24",
+    "diffImage": "assets/zip/prototype_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -964,8 +948,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐿️",
     "stampName": "すべりだい 2",
-    "origImage": "assets/zip/prototype_02_orig.jpg?v=20",
-    "diffImage": "assets/zip/prototype_02_diff.jpg?v=20",
+    "origImage": "assets/zip/prototype_02_orig.jpg?v=24",
+    "diffImage": "assets/zip/prototype_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1057,16 +1041,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌸",
     "stampName": "おはなみ くま",
-    "origImage": "assets/zip/stage_11_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_11_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_11_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_11_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 52,
-        "y": 71.9,
-        "rx": 14.4,
-        "ry": 8.4,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 46.7,
+        "y": 69.2,
+        "rx": 10.4,
+        "ry": 6.9,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 58.1,
+        "y": 76.4,
+        "rx": 8.1,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -1142,8 +1134,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎵",
     "stampName": "おんがくかい",
-    "origImage": "assets/zip/stage_12_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_12_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_12_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_12_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1216,30 +1208,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 9"
-      },
-      {
-        "id": "d_st_2",
-        "x": 33.6,
-        "y": 66.4,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
-      },
-      {
-        "id": "d_st_3",
-        "x": 72.7,
-        "y": 3.9,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 11"
-      },
-      {
-        "id": "d_st_4",
-        "x": 22.7,
-        "y": 75.8,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 12"
       }
     ]
   },
@@ -1251,8 +1219,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚀",
     "stampName": "うちゅう くま",
-    "origImage": "assets/zip/stage_13_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_13_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_13_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_13_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1325,22 +1293,6 @@ const STAGES = [
         "rx": 8.1,
         "ry": 12.6,
         "label": "ちがい 9"
-      },
-      {
-        "id": "d_add_3",
-        "x": 68.7,
-        "y": 27.1,
-        "rx": 5.5,
-        "ry": 6.9,
-        "label": "ちがい 10"
-      },
-      {
-        "id": "d_st_1",
-        "x": 8.6,
-        "y": 83.6,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 11"
       }
     ]
   },
@@ -1352,8 +1304,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌰",
     "stampName": "あきの もり",
-    "origImage": "assets/zip/stage_14_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_14_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_14_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_14_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1445,8 +1397,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛷️",
     "stampName": "スキー くま",
-    "origImage": "assets/zip/stage_15_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_15_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_15_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_15_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1546,8 +1498,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🧸",
     "stampName": "おもちゃ ばこ",
-    "origImage": "assets/zip/stage_16_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_16_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_16_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_16_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1558,12 +1510,20 @@ const STAGES = [
         "label": "まちがい 1"
       },
       {
-        "id": "d2",
-        "x": 55.2,
-        "y": 87,
-        "rx": 7.6,
-        "ry": 12,
-        "label": "まちがい 2"
+        "id": "d2_s1",
+        "x": 54,
+        "y": 80.4,
+        "rx": 7.7,
+        "ry": 6.9,
+        "label": "まちがい 2 (1)"
+      },
+      {
+        "id": "d2_s2",
+        "x": 57.5,
+        "y": 94.2,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 2 (2)"
       },
       {
         "id": "d3",
@@ -1639,16 +1599,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌻",
     "stampName": "むしとり",
-    "origImage": "assets/zip/stage_17_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_17_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_17_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_17_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 50.4,
-        "y": 39.6,
-        "rx": 9.3,
-        "ry": 15.1,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 53.7,
+        "y": 31.7,
+        "rx": 6.9,
+        "ry": 7.7,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 48.8,
+        "y": 45.5,
+        "rx": 6.5,
+        "ry": 8.1,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -1716,16 +1684,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐢",
     "stampName": "うみの ゆうえんち",
-    "origImage": "assets/zip/stage_18_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_18_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_18_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_18_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 73.9,
-        "y": 48.9,
-        "rx": 16.3,
-        "ry": 18,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 70.8,
+        "y": 47.4,
+        "rx": 7.3,
+        "ry": 8.9,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 82.2,
+        "y": 34.3,
+        "rx": 8.1,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -1798,14 +1774,6 @@ const STAGES = [
         "rx": 5.5,
         "ry": 5.5,
         "label": "ちがい 10"
-      },
-      {
-        "id": "d_add_2",
-        "x": 32.7,
-        "y": 30.8,
-        "rx": 5.5,
-        "ry": 5.7,
-        "label": "ちがい 11"
       }
     ]
   },
@@ -1817,8 +1785,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎃",
     "stampName": "ハロウィン",
-    "origImage": "assets/zip/stage_19_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_19_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_19_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_19_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1926,8 +1894,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🥖",
     "stampName": "まちの パンや",
-    "origImage": "assets/zip/stage_20_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_20_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_20_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_20_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -1978,22 +1946,6 @@ const STAGES = [
         "label": "まちがい 6"
       },
       {
-        "id": "d_add_1",
-        "x": 6.8,
-        "y": 8.7,
-        "rx": 9,
-        "ry": 10.7,
-        "label": "ちがい 7"
-      },
-      {
-        "id": "d_add_2",
-        "x": 97.2,
-        "y": 19.1,
-        "rx": 5.5,
-        "ry": 5.8,
-        "label": "ちがい 8"
-      },
-      {
         "id": "d_add_3",
         "x": 82.8,
         "y": 61.2,
@@ -2027,8 +1979,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "📚",
     "stampName": "としょかん",
-    "origImage": "assets/zip/stage_21_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_21_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_21_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_21_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -2112,8 +2064,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🛒",
     "stampName": "おかいもの",
-    "origImage": "assets/zip/stage_22_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_22_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_22_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_22_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -2205,8 +2157,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎄",
     "stampName": "クリスマス",
-    "origImage": "assets/zip/stage_23_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_23_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_23_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_23_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -2233,12 +2185,20 @@ const STAGES = [
         "label": "まちがい 3"
       },
       {
-        "id": "d4",
-        "x": 47.4,
-        "y": 22.7,
-        "rx": 7.3,
-        "ry": 18,
-        "label": "まちがい 4"
+        "id": "d4_s1",
+        "x": 47.9,
+        "y": 35.4,
+        "rx": 6,
+        "ry": 6.9,
+        "label": "まちがい 4 (1)"
+      },
+      {
+        "id": "d4_s2",
+        "x": 51,
+        "y": 19.7,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 4 (2)"
       },
       {
         "id": "d5",
@@ -2306,16 +2266,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏮",
     "stampName": "なつまつり",
-    "origImage": "assets/zip/stage_24_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_24_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_24_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_24_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 52.5,
-        "y": 64.5,
-        "rx": 18,
-        "ry": 20,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 43.4,
+        "y": 62,
+        "rx": 11,
+        "ry": 11,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 61.3,
+        "y": 61.7,
+        "rx": 10.4,
+        "ry": 11,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -2364,30 +2332,6 @@ const STAGES = [
         "rx": 6.7,
         "ry": 8.6,
         "label": "ちがい 7"
-      },
-      {
-        "id": "d_add_2",
-        "x": 3.3,
-        "y": 45.9,
-        "rx": 5.5,
-        "ry": 6.2,
-        "label": "ちがい 8"
-      },
-      {
-        "id": "d_fix_9",
-        "x": 12,
-        "y": 12.5,
-        "rx": 8,
-        "ry": 8,
-        "label": "ひだりうえの はなび"
-      },
-      {
-        "id": "d_st_1",
-        "x": 28.9,
-        "y": 53.9,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -2399,8 +2343,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐬",
     "stampName": "すいぞくかん",
-    "origImage": "assets/zip/stage_25_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_25_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_25_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_25_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -2427,12 +2371,20 @@ const STAGES = [
         "label": "まちがい 3"
       },
       {
-        "id": "d4",
-        "x": 40.8,
-        "y": 69.4,
-        "rx": 14.3,
-        "ry": 9.4,
-        "label": "まちがい 4"
+        "id": "d4_s1",
+        "x": 42,
+        "y": 72.9,
+        "rx": 6,
+        "ry": 6.9,
+        "label": "まちがい 4 (1)"
+      },
+      {
+        "id": "d4_s2",
+        "x": 32.5,
+        "y": 70.3,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 4 (2)"
       },
       {
         "id": "d5",
@@ -2484,8 +2436,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍕",
     "stampName": "クッキング",
-    "origImage": "assets/zip/stage_26_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_26_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_26_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_26_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -2550,22 +2502,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 8"
-      },
-      {
-        "id": "d_st_2",
-        "x": 25.8,
-        "y": 66.4,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 9"
-      },
-      {
-        "id": "d_st_3",
-        "x": 39.8,
-        "y": 39.8,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -2577,8 +2513,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦒",
     "stampName": "サファリ",
-    "origImage": "assets/zip/stage_27_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_27_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_27_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_27_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -2662,8 +2598,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏫",
     "stampName": "がっこう",
-    "origImage": "assets/zip/stage_28_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_28_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_28_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_28_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -2720,30 +2656,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 7"
-      },
-      {
-        "id": "d_st_2",
-        "x": 75.8,
-        "y": 74.2,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 8"
-      },
-      {
-        "id": "d_st_3",
-        "x": 86.7,
-        "y": 86.7,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 9"
-      },
-      {
-        "id": "d_st_4",
-        "x": 88.3,
-        "y": 75.8,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -2755,16 +2667,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "✈️",
     "stampName": "ひこうき",
-    "origImage": "assets/zip/stage_29_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_29_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_29_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_29_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 63,
-        "y": 86.4,
-        "rx": 18,
-        "ry": 15.2,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 70.4,
+        "y": 91.9,
+        "rx": 9.6,
+        "ry": 9.6,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 58,
+        "y": 90.1,
+        "rx": 7.7,
+        "ry": 7.3,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -2807,14 +2727,6 @@ const STAGES = [
         "label": "ちがい 9"
       },
       {
-        "id": "d_st_1",
-        "x": 24.2,
-        "y": 85.2,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 7"
-      },
-      {
         "id": "d_st_2",
         "x": 55.5,
         "y": 30.5,
@@ -2832,16 +2744,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍵",
     "stampName": "おちゃかい",
-    "origImage": "assets/zip/stage_30_orig.jpg?v=20",
-    "diffImage": "assets/zip/stage_30_diff.jpg?v=20",
+    "origImage": "assets/zip/stage_30_orig.jpg?v=24",
+    "diffImage": "assets/zip/stage_30_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 45.1,
-        "y": 59.8,
-        "rx": 13.8,
-        "ry": 12,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 52.3,
+        "y": 61.8,
+        "rx": 7.3,
+        "ry": 6.1,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 37.1,
+        "y": 53.7,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -2876,14 +2796,6 @@ const STAGES = [
         "label": "まちがい 5"
       },
       {
-        "id": "d_add_1",
-        "x": 57,
-        "y": 17.8,
-        "rx": 10.7,
-        "ry": 5.5,
-        "label": "ちがい 6"
-      },
-      {
         "id": "d_fix_7",
         "x": 20,
         "y": 78,
@@ -2901,8 +2813,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🥖",
     "stampName": "もりの パンや",
-    "origImage": "assets/styles3/watercolor_sample_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_sample_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_sample_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_sample_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3002,8 +2914,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎻",
     "stampName": "あきの バイオリン",
-    "origImage": "assets/styles3/watercolor_01_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_01_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_01_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3076,14 +2988,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 9"
-      },
-      {
-        "id": "d_st_4",
-        "x": 35.2,
-        "y": 72.7,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -3095,8 +2999,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍯",
     "stampName": "はちみつ くま",
-    "origImage": "assets/styles3/watercolor_02_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_02_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_02_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3164,8 +3068,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌠",
     "stampName": "ほしぞら キャンプ",
-    "origImage": "assets/styles3/watercolor_03_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_03_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_03_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_03_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3238,14 +3142,6 @@ const STAGES = [
         "rx": 5.5,
         "ry": 11.9,
         "label": "ちがい 9"
-      },
-      {
-        "id": "d_st_1",
-        "x": 28.9,
-        "y": 80.5,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -3257,8 +3153,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "📖",
     "stampName": "きの としょかん",
-    "origImage": "assets/styles3/watercolor_04_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_04_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_04_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_04_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3350,8 +3246,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛄",
     "stampName": "ゆきの まち",
-    "origImage": "assets/styles3/watercolor_05_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_05_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_05_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_05_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3418,14 +3314,6 @@ const STAGES = [
         "label": "ちがい 8"
       },
       {
-        "id": "d_add_2",
-        "x": 88.7,
-        "y": 96.7,
-        "rx": 5.5,
-        "ry": 5.5,
-        "label": "ちがい 9"
-      },
-      {
         "id": "d_add_3",
         "x": 54.6,
         "y": 43.6,
@@ -3443,8 +3331,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "☕",
     "stampName": "ティータイム",
-    "origImage": "assets/styles3/watercolor_hard_01_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_hard_01_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_hard_01_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_hard_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3496,8 +3384,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌿",
     "stampName": "ガラスの にわ",
-    "origImage": "assets/styles3/watercolor_hard_02_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_hard_02_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_hard_02_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_hard_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3533,8 +3421,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌾",
     "stampName": "すいしゃ ごや",
-    "origImage": "assets/styles3/watercolor_hard_03_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_hard_03_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_hard_03_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_hard_03_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3586,8 +3474,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🔭",
     "stampName": "てんもんだい",
-    "origImage": "assets/styles3/watercolor_hard_04_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_hard_04_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_hard_04_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_hard_04_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3612,22 +3500,6 @@ const STAGES = [
         "rx": 5.5,
         "ry": 7,
         "label": "ちがい 3"
-      },
-      {
-        "id": "d4",
-        "x": 28.4,
-        "y": 37.6,
-        "rx": 5.5,
-        "ry": 5.6,
-        "label": "ちがい 4"
-      },
-      {
-        "id": "d5",
-        "x": 25.8,
-        "y": 50.3,
-        "rx": 5.5,
-        "ry": 6.3,
-        "label": "ちがい 5"
       }
     ]
   },
@@ -3639,8 +3511,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍇",
     "stampName": "ぶどう がり",
-    "origImage": "assets/styles3/watercolor_hard_05_orig.jpg?v=20",
-    "diffImage": "assets/styles3/watercolor_hard_05_diff.jpg?v=20",
+    "origImage": "assets/styles3/watercolor_hard_05_orig.jpg?v=24",
+    "diffImage": "assets/styles3/watercolor_hard_05_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3708,8 +3580,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐙",
     "stampName": "うみの カフェ",
-    "origImage": "assets/styles3/clay_sample_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_sample_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_sample_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_sample_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3720,12 +3592,20 @@ const STAGES = [
         "label": "まちがい 1"
       },
       {
-        "id": "d2",
-        "x": 49.3,
-        "y": 60.2,
-        "rx": 12.9,
-        "ry": 10.2,
-        "label": "まちがい 2"
+        "id": "d2_s1",
+        "x": 43.8,
+        "y": 60.1,
+        "rx": 8.1,
+        "ry": 10,
+        "label": "まちがい 2 (1)"
+      },
+      {
+        "id": "d2_s2",
+        "x": 57.7,
+        "y": 58.9,
+        "rx": 6.5,
+        "ry": 6,
+        "label": "まちがい 2 (2)"
       },
       {
         "id": "d3",
@@ -3785,8 +3665,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌙",
     "stampName": "つきの くま",
-    "origImage": "assets/styles3/clay_01_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_01_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_01_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -3862,8 +3742,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎂",
     "stampName": "おかしの いえ",
-    "origImage": "assets/styles3/clay_02_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_02_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_02_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "candy",
@@ -3939,8 +3819,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐘",
     "stampName": "サファリ ぞう",
-    "origImage": "assets/styles3/clay_03_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_03_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_03_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_03_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4008,8 +3888,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎃",
     "stampName": "まほう くま",
-    "origImage": "assets/styles3/clay_04_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_04_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_04_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_04_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4076,14 +3956,6 @@ const STAGES = [
         "label": "まちがい 8"
       },
       {
-        "id": "d9",
-        "x": 52.8,
-        "y": 87.9,
-        "rx": 5.6,
-        "ry": 4.8,
-        "label": "まちがい 9"
-      },
-      {
         "id": "d_add_1",
         "x": 47.2,
         "y": 77.9,
@@ -4109,8 +3981,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦕",
     "stampName": "きょうりゅう",
-    "origImage": "assets/styles3/clay_05_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_05_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_05_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_05_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4186,8 +4058,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🛩️",
     "stampName": "ひこうき くま",
-    "origImage": "assets/styles3/clay_hard_01_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_hard_01_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_hard_01_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_hard_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4252,22 +4124,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 8"
-      },
-      {
-        "id": "d_st_2",
-        "x": 55.5,
-        "y": 53.9,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 9"
-      },
-      {
-        "id": "d_st_3",
-        "x": 66.4,
-        "y": 53.9,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -4279,8 +4135,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚂",
     "stampName": "えきちょう くま",
-    "origImage": "assets/styles3/clay_hard_02_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_hard_02_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_hard_02_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_hard_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4337,22 +4193,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 7"
-      },
-      {
-        "id": "d_st_3",
-        "x": 36.7,
-        "y": 78.9,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 8"
-      },
-      {
-        "id": "d_st_4",
-        "x": 14.8,
-        "y": 82,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 9"
       }
     ]
   },
@@ -4364,8 +4204,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎠",
     "stampName": "メリーゴーランド",
-    "origImage": "assets/styles3/clay_hard_03_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_hard_03_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_hard_03_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_hard_03_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4465,8 +4305,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "💎",
     "stampName": "たからばこ",
-    "origImage": "assets/styles3/clay_hard_04_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_hard_04_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_hard_04_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_hard_04_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4526,8 +4366,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐄",
     "stampName": "ぼくじょう",
-    "origImage": "assets/styles3/clay_hard_05_orig.jpg?v=20",
-    "diffImage": "assets/styles3/clay_hard_05_diff.jpg?v=20",
+    "origImage": "assets/styles3/clay_hard_05_orig.jpg?v=24",
+    "diffImage": "assets/styles3/clay_hard_05_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4595,8 +4435,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🛡️",
     "stampName": "ゆうしゃ いぬ",
-    "origImage": "assets/styles3/pixel_sample_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_sample_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_sample_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_sample_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4688,8 +4528,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🧙",
     "stampName": "まほう がっこう",
-    "origImage": "assets/styles3/pixel_01_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_01_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_01_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4765,8 +4605,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏴‍☠️",
     "stampName": "かいぞく くま",
-    "origImage": "assets/styles3/pixel_02_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_02_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_02_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -4850,16 +4690,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "💎",
     "stampName": "ほうせき ほり",
-    "origImage": "assets/styles3/pixel_03_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_03_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_03_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_03_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 43,
-        "y": 49.5,
-        "rx": 18,
-        "ry": 12.8,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 35.2,
+        "y": 45.2,
+        "rx": 11,
+        "ry": 8.9,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 50.9,
+        "y": 49.9,
+        "rx": 8.5,
+        "ry": 9.2,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -4884,14 +4732,6 @@ const STAGES = [
         "rx": 10.2,
         "ry": 9.7,
         "label": "まちがい 4"
-      },
-      {
-        "id": "d5",
-        "x": 73.7,
-        "y": 23.2,
-        "rx": 4.8,
-        "ry": 12.5,
-        "label": "まちがい 5"
       },
       {
         "id": "d6",
@@ -4927,8 +4767,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛵",
     "stampName": "ひこうせん",
-    "origImage": "assets/styles3/pixel_04_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_04_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_04_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_04_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5001,14 +4841,6 @@ const STAGES = [
         "rx": 6.5,
         "ry": 6.5,
         "label": "ちがい 9"
-      },
-      {
-        "id": "d_st_2",
-        "x": 19.5,
-        "y": 44.5,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -5020,8 +4852,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏯",
     "stampName": "おにわ おちゃ",
-    "origImage": "assets/styles3/pixel_05_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_05_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_05_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_05_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5097,8 +4929,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦉",
     "stampName": "おしろ としょかん",
-    "origImage": "assets/styles3/pixel_hard_01_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_hard_01_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_hard_01_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_hard_01_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5141,22 +4973,6 @@ const STAGES = [
         "label": "まちがい 5"
       },
       {
-        "id": "d_fix_6",
-        "x": 45,
-        "y": 74,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "うさぎの ほん"
-      },
-      {
-        "id": "d_fix_7",
-        "x": 71,
-        "y": 64,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ふくろうの よこの びん"
-      },
-      {
         "id": "d_st_1",
         "x": 49.2,
         "y": 16.4,
@@ -5182,8 +4998,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎈",
     "stampName": "ひこうせん みなと",
-    "origImage": "assets/styles3/pixel_hard_02_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_hard_02_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_hard_02_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_hard_02_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5267,16 +5083,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⚓",
     "stampName": "みなとまち",
-    "origImage": "assets/styles3/pixel_hard_03_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_hard_03_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_hard_03_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_hard_03_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 83.1,
-        "y": 71.1,
-        "rx": 13.5,
-        "ry": 18,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 85.1,
+        "y": 57.6,
+        "rx": 11,
+        "ry": 8.5,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 88.1,
+        "y": 80.9,
+        "rx": 7.3,
+        "ry": 6.1,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -5319,22 +5143,6 @@ const STAGES = [
         "label": "まちがい 6"
       },
       {
-        "id": "d_add_1",
-        "x": 36.5,
-        "y": 17.2,
-        "rx": 5.5,
-        "ry": 5.9,
-        "label": "ちがい 7"
-      },
-      {
-        "id": "d_add_3",
-        "x": 45.4,
-        "y": 41.3,
-        "rx": 5.5,
-        "ry": 5.7,
-        "label": "ちがい 9"
-      },
-      {
         "id": "d_st_1",
         "x": 57,
         "y": 57,
@@ -5352,16 +5160,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🔨",
     "stampName": "かじや くま",
-    "origImage": "assets/styles3/pixel_hard_04_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_hard_04_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_hard_04_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_hard_04_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 31,
-        "y": 25.9,
-        "rx": 8.3,
-        "ry": 14,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 31.1,
+        "y": 20.1,
+        "rx": 9.6,
+        "ry": 8.9,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 30.5,
+        "y": 37.3,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -5421,8 +5237,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🧪",
     "stampName": "まほう びん",
-    "origImage": "assets/styles3/pixel_hard_05_orig.jpg?v=20",
-    "diffImage": "assets/styles3/pixel_hard_05_diff.jpg?v=20",
+    "origImage": "assets/styles3/pixel_hard_05_orig.jpg?v=24",
+    "diffImage": "assets/styles3/pixel_hard_05_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5506,8 +5322,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦒",
     "stampName": "どうぶつえん",
-    "origImage": "assets/square17/q01_zoo_park_moto.jpg?v=20",
-    "diffImage": "assets/square17/q01_zoo_park_chigau.jpg?v=20",
+    "origImage": "assets/square17/q01_zoo_park_moto.jpg?v=24",
+    "diffImage": "assets/square17/q01_zoo_park_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5551,8 +5367,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🧁",
     "stampName": "おかしの しろ",
-    "origImage": "assets/square17/q02_sweets_castle_moto.jpg?v=20",
-    "diffImage": "assets/square17/q02_sweets_castle_chigau.jpg?v=20",
+    "origImage": "assets/square17/q02_sweets_castle_moto.jpg?v=24",
+    "diffImage": "assets/square17/q02_sweets_castle_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5604,8 +5420,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐳",
     "stampName": "せんすいかん",
-    "origImage": "assets/square17/q03_ocean_sub_moto.jpg?v=20",
-    "diffImage": "assets/square17/q03_ocean_sub_chigau.jpg?v=20",
+    "origImage": "assets/square17/q03_ocean_sub_moto.jpg?v=24",
+    "diffImage": "assets/square17/q03_ocean_sub_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5657,8 +5473,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦕",
     "stampName": "きょうりゅう",
-    "origImage": "assets/square17/q04_dino_picnic_moto.jpg?v=20",
-    "diffImage": "assets/square17/q04_dino_picnic_chigau.jpg?v=20",
+    "origImage": "assets/square17/q04_dino_picnic_moto.jpg?v=24",
+    "diffImage": "assets/square17/q04_dino_picnic_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5734,8 +5550,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚀",
     "stampName": "うちゅう ぼうけん",
-    "origImage": "assets/square17/q05_space_moto.jpg?v=20",
-    "diffImage": "assets/square17/q05_space_chigau.jpg?v=20",
+    "origImage": "assets/square17/q05_space_moto.jpg?v=24",
+    "diffImage": "assets/square17/q05_space_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5787,8 +5603,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚜",
     "stampName": "トラクター",
-    "origImage": "assets/square17/q06_farm_moto.jpg?v=20",
-    "diffImage": "assets/square17/q06_farm_chigau.jpg?v=20",
+    "origImage": "assets/square17/q06_farm_moto.jpg?v=24",
+    "diffImage": "assets/square17/q06_farm_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5840,8 +5656,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🧸",
     "stampName": "おもちゃ へや",
-    "origImage": "assets/square17/q07_toy_room_moto.jpg?v=20",
-    "diffImage": "assets/square17/q07_toy_room_chigau.jpg?v=20",
+    "origImage": "assets/square17/q07_toy_room_moto.jpg?v=24",
+    "diffImage": "assets/square17/q07_toy_room_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5893,8 +5709,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏡",
     "stampName": "ツリーハウス",
-    "origImage": "assets/square17/q08_treehouse_moto.jpg?v=20",
-    "diffImage": "assets/square17/q08_treehouse_chigau.jpg?v=20",
+    "origImage": "assets/square17/q08_treehouse_moto.jpg?v=24",
+    "diffImage": "assets/square17/q08_treehouse_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5946,8 +5762,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏴‍☠️",
     "stampName": "たからじま",
-    "origImage": "assets/square17/q09_pirate_island_moto.jpg?v=20",
-    "diffImage": "assets/square17/q09_pirate_island_chigau.jpg?v=20",
+    "origImage": "assets/square17/q09_pirate_island_moto.jpg?v=24",
+    "diffImage": "assets/square17/q09_pirate_island_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -5999,8 +5815,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "☔",
     "stampName": "あじさい かえる",
-    "origImage": "assets/square17/q10_rainy_hydrangea_moto.jpg?v=20",
-    "diffImage": "assets/square17/q10_rainy_hydrangea_chigau.jpg?v=20",
+    "origImage": "assets/square17/q10_rainy_hydrangea_moto.jpg?v=24",
+    "diffImage": "assets/square17/q10_rainy_hydrangea_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6052,8 +5868,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦖",
     "stampName": "きょうりゅう たに",
-    "origImage": "assets/square17/q11_dino_valley_moto.jpg?v=20",
-    "diffImage": "assets/square17/q11_dino_valley_chigau.jpg?v=20",
+    "origImage": "assets/square17/q11_dino_valley_moto.jpg?v=24",
+    "diffImage": "assets/square17/q11_dino_valley_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6105,8 +5921,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🪄",
     "stampName": "まほう うさぎ",
-    "origImage": "assets/square17/q12_magic_room_moto.jpg?v=20",
-    "diffImage": "assets/square17/q12_magic_room_chigau.jpg?v=20",
+    "origImage": "assets/square17/q12_magic_room_moto.jpg?v=24",
+    "diffImage": "assets/square17/q12_magic_room_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6158,8 +5974,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "👻",
     "stampName": "おばけ しろ",
-    "origImage": "assets/square17/q13_halloween_castle_moto.jpg?v=20",
-    "diffImage": "assets/square17/q13_halloween_castle_chigau.jpg?v=20",
+    "origImage": "assets/square17/q13_halloween_castle_moto.jpg?v=24",
+    "diffImage": "assets/square17/q13_halloween_castle_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6203,8 +6019,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦁",
     "stampName": "サファリ らいおん",
-    "origImage": "assets/square17/q14_safari_moto.jpg?v=20",
-    "diffImage": "assets/square17/q14_safari_chigau.jpg?v=20",
+    "origImage": "assets/square17/q14_safari_moto.jpg?v=24",
+    "diffImage": "assets/square17/q14_safari_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6245,14 +6061,6 @@ const STAGES = [
         "rx": 4.8,
         "ry": 4.6,
         "label": "まちがい 5"
-      },
-      {
-        "id": "d_st_1",
-        "x": 85.2,
-        "y": 16.4,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 6"
       }
     ]
   },
@@ -6264,16 +6072,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎠",
     "stampName": "ゆめの ゆうえんち",
-    "origImage": "assets/square17/q15_merry_go_round_moto.jpg?v=20",
-    "diffImage": "assets/square17/q15_merry_go_round_chigau.jpg?v=20",
+    "origImage": "assets/square17/q15_merry_go_round_moto.jpg?v=24",
+    "diffImage": "assets/square17/q15_merry_go_round_chigau.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 82,
-        "y": 67.5,
-        "rx": 16.1,
-        "ry": 8.9,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 71,
+        "y": 69.5,
+        "rx": 6.1,
+        "ry": 7.3,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 82.6,
+        "y": 63.9,
+        "rx": 8.9,
+        "ry": 6.1,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -6309,8 +6125,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐧",
     "stampName": "こおり ペンギン",
-    "origImage": "assets/square17/q16_ice_penguins_moto.jpg?v=20",
-    "diffImage": "assets/square17/q16_ice_penguins_chigau.jpg?v=20",
+    "origImage": "assets/square17/q16_ice_penguins_moto.jpg?v=24",
+    "diffImage": "assets/square17/q16_ice_penguins_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6362,8 +6178,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🧜‍♀️",
     "stampName": "にんぎょ うさぎ",
-    "origImage": "assets/square17/q17_mermaid_sea_moto.jpg?v=20",
-    "diffImage": "assets/square17/q17_mermaid_sea_chigau.jpg?v=20",
+    "origImage": "assets/square17/q17_mermaid_sea_moto.jpg?v=24",
+    "diffImage": "assets/square17/q17_mermaid_sea_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6407,8 +6223,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌼",
     "stampName": "そうげん",
-    "origImage": "assets/poke13/p01_meadow_picnic_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p01_meadow_picnic_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p01_meadow_picnic_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p01_meadow_picnic_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6452,8 +6268,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏘️",
     "stampName": "まち ひろば",
-    "origImage": "assets/poke13/p02_town_plaza_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p02_town_plaza_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p02_town_plaza_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p02_town_plaza_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6513,8 +6329,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐚",
     "stampName": "うみべ",
-    "origImage": "assets/poke13/p03_beach_play_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p03_beach_play_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p03_beach_play_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p03_beach_play_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6574,16 +6390,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🫐",
     "stampName": "きのみがり",
-    "origImage": "assets/poke13/p04_forest_berries_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p04_forest_berries_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p04_forest_berries_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p04_forest_berries_chigau.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 36.6,
-        "y": 53.4,
-        "rx": 11.1,
-        "ry": 11.6,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 37,
+        "y": 48,
+        "rx": 11,
+        "ry": 6.9,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 41.3,
+        "y": 59.1,
+        "rx": 6,
+        "ry": 6.1,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -6627,8 +6451,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "❄️",
     "stampName": "ゆき ロッジ",
-    "origImage": "assets/poke13/p05_snow_lodge_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p05_snow_lodge_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p05_snow_lodge_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p05_snow_lodge_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6677,14 +6501,6 @@ const STAGES = [
         "rx": 4.8,
         "ry": 5.7,
         "label": "まちがい 6"
-      },
-      {
-        "id": "d_st_1",
-        "x": 44.5,
-        "y": 80.5,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 7"
       }
     ]
   },
@@ -6696,8 +6512,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "💎",
     "stampName": "クリスタル",
-    "origImage": "assets/poke13/p06_crystal_mine_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p06_crystal_mine_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p06_crystal_mine_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p06_crystal_mine_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6773,8 +6589,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "☁️",
     "stampName": "そら いせき",
-    "origImage": "assets/poke13/p07_sky_ruins_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p07_sky_ruins_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p07_sky_ruins_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p07_sky_ruins_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6834,8 +6650,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🪸",
     "stampName": "さんご うみ",
-    "origImage": "assets/poke13/p08_coral_temple_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p08_coral_temple_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p08_coral_temple_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p08_coral_temple_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6887,8 +6703,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌬️",
     "stampName": "ふうしゃ",
-    "origImage": "assets/poke13/p09_windmill_village_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p09_windmill_village_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p09_windmill_village_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p09_windmill_village_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -6940,8 +6756,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛩️",
     "stampName": "さくら じんじゃ",
-    "origImage": "assets/poke13/p10_sakura_shrine_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p10_sakura_shrine_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p10_sakura_shrine_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p10_sakura_shrine_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7001,8 +6817,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌇",
     "stampName": "ゆうぐれ もり",
-    "origImage": "assets/poke13/p11_treehouse_dusk_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p11_treehouse_dusk_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p11_treehouse_dusk_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p11_treehouse_dusk_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7070,8 +6886,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍄",
     "stampName": "きのこ もり",
-    "origImage": "assets/poke13/p12_mushroom_night_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p12_mushroom_night_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p12_mushroom_night_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p12_mushroom_night_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7123,8 +6939,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌴",
     "stampName": "オアシス",
-    "origImage": "assets/poke13/p13_oasis_bazaar_moto.jpg?v=20",
-    "diffImage": "assets/poke13/p13_oasis_bazaar_chigau.jpg?v=20",
+    "origImage": "assets/poke13/p13_oasis_bazaar_moto.jpg?v=24",
+    "diffImage": "assets/poke13/p13_oasis_bazaar_chigau.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7176,8 +6992,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🦖",
     "stampName": "きょうりゅう",
-    "origImage": "assets/styles5/s5_01_kyoryu_park_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_01_kyoryu_park_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_01_kyoryu_park_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_01_kyoryu_park_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7234,14 +7050,6 @@ const STAGES = [
         "rx": 14,
         "ry": 10,
         "label": "ステゴサウルスの せびれ"
-      },
-      {
-        "id": "d_st_1",
-        "x": 41.4,
-        "y": 32,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 8"
       }
     ]
   },
@@ -7253,8 +7061,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🪲",
     "stampName": "カブトムシ",
-    "origImage": "assets/styles5/s5_02_konchu_mori_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_02_konchu_mori_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_02_konchu_mori_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_02_konchu_mori_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7322,16 +7130,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐳",
     "stampName": "しんかい クジラ",
-    "origImage": "assets/styles5/s5_03_shinkai_sensuikan_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_03_shinkai_sensuikan_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_03_shinkai_sensuikan_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_03_shinkai_sensuikan_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 58.2,
-        "y": 22.3,
-        "rx": 20,
-        "ry": 18.5,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 47.6,
+        "y": 24.5,
+        "rx": 11,
+        "ry": 11,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 65.2,
+        "y": 34.6,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -7383,24 +7199,40 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚒",
     "stampName": "しょうぼうしゃ",
-    "origImage": "assets/styles5/s5_01_hataraku_kuruma_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_01_hataraku_kuruma_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_01_hataraku_kuruma_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_01_hataraku_kuruma_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 79.6,
-        "y": 12.8,
-        "rx": 18,
-        "ry": 17.4,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 89.5,
+        "y": 22.2,
+        "rx": 11,
+        "ry": 9.2,
+        "label": "まちがい 1 (1)"
       },
       {
-        "id": "d2",
-        "x": 64,
-        "y": 41.8,
-        "rx": 18,
-        "ry": 18,
-        "label": "まちがい 2"
+        "id": "d1_s2",
+        "x": 70.3,
+        "y": 6.8,
+        "rx": 11,
+        "ry": 9.2,
+        "label": "まちがい 1 (2)"
+      },
+      {
+        "id": "d2_s1",
+        "x": 56.2,
+        "y": 42.4,
+        "rx": 11,
+        "ry": 11,
+        "label": "まちがい 2 (1)"
+      },
+      {
+        "id": "d2_s2",
+        "x": 79.7,
+        "y": 45.6,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 2 (2)"
       },
       {
         "id": "d3",
@@ -7435,14 +7267,6 @@ const STAGES = [
         "label": "まちがい 6"
       },
       {
-        "id": "d7",
-        "x": 97.3,
-        "y": 2.2,
-        "rx": 7.8,
-        "ry": 6.8,
-        "label": "まちがい 7"
-      },
-      {
         "id": "d_add_1",
         "x": 29.4,
         "y": 54.4,
@@ -7468,16 +7292,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚆",
     "stampName": "でんしゃ",
-    "origImage": "assets/styles5/s5_02_nigiyaka_eki_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_02_nigiyaka_eki_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_02_nigiyaka_eki_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_02_nigiyaka_eki_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 81.8,
-        "y": 16.7,
-        "rx": 18,
-        "ry": 18,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 88.4,
+        "y": 27.6,
+        "rx": 11,
+        "ry": 10.8,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 73.1,
+        "y": 8.1,
+        "rx": 11,
+        "ry": 11,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -7521,8 +7353,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "☕",
     "stampName": "もり カフェ",
-    "origImage": "assets/styles5/s5_03_mori_picnic_cafe_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_03_mori_picnic_cafe_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_03_mori_picnic_cafe_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_03_mori_picnic_cafe_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7606,8 +7438,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍰",
     "stampName": "ティーパーティー",
-    "origImage": "assets/styles5/s5_01_okashi_teaparty_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_01_okashi_teaparty_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_01_okashi_teaparty_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_01_okashi_teaparty_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7664,22 +7496,6 @@ const STAGES = [
         "rx": 10,
         "ry": 10.8,
         "label": "キャンディの いろ"
-      },
-      {
-        "id": "d_add_1",
-        "x": 48.8,
-        "y": 39.2,
-        "rx": 15,
-        "ry": 10.8,
-        "label": "ちがい 8"
-      },
-      {
-        "id": "d_add_2",
-        "x": 68.2,
-        "y": 37.7,
-        "rx": 6.1,
-        "ry": 7.8,
-        "label": "ちがい 9"
       }
     ]
   },
@@ -7691,8 +7507,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎪",
     "stampName": "フェルト サーカス",
-    "origImage": "assets/styles5/s5_02_circus_tent_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_02_circus_tent_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_02_circus_tent_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_02_circus_tent_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7744,8 +7560,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛄",
     "stampName": "ゆきだるま",
-    "origImage": "assets/styles5/s5_03_winter_village_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_03_winter_village_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_03_winter_village_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_03_winter_village_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7813,8 +7629,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🤖",
     "stampName": "ロボット",
-    "origImage": "assets/styles5/s5_01_robo_space_station_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_01_robo_space_station_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_01_robo_space_station_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_01_robo_space_station_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7833,12 +7649,20 @@ const STAGES = [
         "label": "まちがい 2"
       },
       {
-        "id": "d3",
-        "x": 57.9,
-        "y": 17.4,
-        "rx": 18,
-        "ry": 10.5,
-        "label": "まちがい 3"
+        "id": "d3_s1",
+        "x": 49.4,
+        "y": 18.4,
+        "rx": 10.8,
+        "ry": 10.8,
+        "label": "まちがい 3 (1)"
+      },
+      {
+        "id": "d3_s2",
+        "x": 68.4,
+        "y": 13.2,
+        "rx": 8.1,
+        "ry": 6.9,
+        "label": "まちがい 3 (2)"
       },
       {
         "id": "d4",
@@ -7873,28 +7697,12 @@ const STAGES = [
         "label": "まちがい 7"
       },
       {
-        "id": "d_add_1",
-        "x": 4.3,
-        "y": 71.7,
-        "rx": 5.5,
-        "ry": 5.5,
-        "label": "ちがい 8"
-      },
-      {
         "id": "d_fix_9",
         "x": 23,
         "y": 23,
         "rx": 10,
         "ry": 8,
         "label": "まどの ほし"
-      },
-      {
-        "id": "d_st_1",
-        "x": 14.8,
-        "y": 71.1,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 10"
       }
     ]
   },
@@ -7906,8 +7714,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎡",
     "stampName": "レトロ ゆうえんち",
-    "origImage": "assets/styles5/s5_02_wakuwaku_yuenchi_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_02_wakuwaku_yuenchi_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_02_wakuwaku_yuenchi_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_02_wakuwaku_yuenchi_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -7958,14 +7766,6 @@ const STAGES = [
         "label": "まちがい 6"
       },
       {
-        "id": "d_add_1",
-        "x": 90.6,
-        "y": 2.2,
-        "rx": 5.5,
-        "ry": 5.5,
-        "label": "ちがい 7"
-      },
-      {
         "id": "d_fix_8",
         "x": 54.5,
         "y": 45.5,
@@ -7983,8 +7783,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍔",
     "stampName": "ロボ ハンバーガー",
-    "origImage": "assets/styles5/s5_03_retro_robo_diner_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_03_retro_robo_diner_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_03_retro_robo_diner_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_03_retro_robo_diner_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8041,22 +7841,6 @@ const STAGES = [
         "rx": 13.2,
         "ry": 14.7,
         "label": "ちがい 7"
-      },
-      {
-        "id": "d_add_2",
-        "x": 56.8,
-        "y": 79.9,
-        "rx": 5.5,
-        "ry": 5.5,
-        "label": "ちがい 8"
-      },
-      {
-        "id": "d_add_3",
-        "x": 72.7,
-        "y": 18.2,
-        "rx": 5.5,
-        "ry": 5.5,
-        "label": "ちがい 9"
       }
     ]
   },
@@ -8068,8 +7852,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎻",
     "stampName": "うみ おんがく",
-    "origImage": "assets/styles5/s5_01_umi_ongakukai_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_01_umi_ongakukai_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_01_umi_ongakukai_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_01_umi_ongakukai_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8080,12 +7864,20 @@ const STAGES = [
         "label": "まちがい 1"
       },
       {
-        "id": "d2",
-        "x": 82,
-        "y": 30.2,
-        "rx": 18,
-        "ry": 18,
-        "label": "まちがい 2"
+        "id": "d2_s1",
+        "x": 87.2,
+        "y": 21,
+        "rx": 11,
+        "ry": 11,
+        "label": "まちがい 2 (1)"
+      },
+      {
+        "id": "d2_s2",
+        "x": 71.8,
+        "y": 38.8,
+        "rx": 8.5,
+        "ry": 11,
+        "label": "まちがい 2 (2)"
       },
       {
         "id": "d3",
@@ -8126,14 +7918,6 @@ const STAGES = [
         "rx": 11,
         "ry": 10,
         "label": "たからばこ"
-      },
-      {
-        "id": "d_st_1",
-        "x": 52.3,
-        "y": 49.2,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 8"
       }
     ]
   },
@@ -8145,8 +7929,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍁",
     "stampName": "あき もみじ",
-    "origImage": "assets/styles5/s5_02_satoyama_aki_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_02_satoyama_aki_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_02_satoyama_aki_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_02_satoyama_aki_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8227,14 +8011,6 @@ const STAGES = [
         "rx": 8,
         "ry": 7,
         "label": "きつねの マフラー"
-      },
-      {
-        "id": "d_st_1",
-        "x": 66.4,
-        "y": 11.7,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 11"
       }
     ]
   },
@@ -8246,8 +8022,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "✨",
     "stampName": "まほうじま",
-    "origImage": "assets/styles5/s5_03_tenku_mahou_shima_orig.jpg?v=20",
-    "diffImage": "assets/styles5/s5_03_tenku_mahou_shima_diff.jpg?v=20",
+    "origImage": "assets/styles5/s5_03_tenku_mahou_shima_orig.jpg?v=24",
+    "diffImage": "assets/styles5/s5_03_tenku_mahou_shima_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8258,12 +8034,20 @@ const STAGES = [
         "label": "まちがい 1"
       },
       {
-        "id": "d2",
-        "x": 83.1,
+        "id": "d2_s1",
+        "x": 93.7,
+        "y": 82.7,
+        "rx": 10.8,
+        "ry": 10.8,
+        "label": "まちがい 2 (1)"
+      },
+      {
+        "id": "d2_s2",
+        "x": 71.5,
         "y": 79.8,
-        "rx": 18,
-        "ry": 12.9,
-        "label": "まちがい 2"
+        "rx": 7.7,
+        "ry": 8.1,
+        "label": "まちがい 2 (2)"
       },
       {
         "id": "d3",
@@ -8315,16 +8099,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏖️",
     "stampName": "ビーチ",
-    "origImage": "assets/kantan15v2/k2_01_umi_beach_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_01_umi_beach_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_01_umi_beach_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_01_umi_beach_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 13.1,
-        "y": 84,
-        "rx": 16.5,
-        "ry": 18,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 20.3,
+        "y": 90.7,
+        "rx": 9.6,
+        "ry": 11,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 8.5,
+        "y": 75.3,
+        "rx": 9.6,
+        "ry": 9.6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -8392,16 +8184,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🌳",
     "stampName": "こうえん",
-    "origImage": "assets/kantan15v2/k2_02_mori_kouen_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_02_mori_kouen_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_02_mori_kouen_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_02_mori_kouen_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 23,
-        "y": 17.8,
-        "rx": 18,
-        "ry": 12.2,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 33.4,
+        "y": 14.6,
+        "rx": 10,
+        "ry": 10.8,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 13.7,
+        "y": 18.5,
+        "rx": 9.2,
+        "ry": 8.1,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -8453,8 +8253,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎂",
     "stampName": "たんじょうび",
-    "origImage": "assets/kantan15v2/k2_03_tanjoubi_party_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_03_tanjoubi_party_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_03_tanjoubi_party_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_03_tanjoubi_party_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8554,8 +8354,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "✂️",
     "stampName": "こうさく",
-    "origImage": "assets/kantan15v2/k2_04_youchien_kousaku_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_04_youchien_kousaku_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_04_youchien_kousaku_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_04_youchien_kousaku_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8639,8 +8439,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐄",
     "stampName": "まきば",
-    "origImage": "assets/kantan15v2/k2_05_makiba_noujou_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_05_makiba_noujou_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_05_makiba_noujou_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_05_makiba_noujou_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8716,16 +8516,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🍎",
     "stampName": "りんごえん",
-    "origImage": "assets/kantan15v2/k2_06_ringoen_kudamonogari_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_06_ringoen_kudamonogari_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_06_ringoen_kudamonogari_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_06_ringoen_kudamonogari_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 75.2,
-        "y": 24.6,
-        "rx": 12.4,
-        "ry": 18,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 71.9,
+        "y": 34.1,
+        "rx": 11,
+        "ry": 10.8,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 77,
+        "y": 10.9,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -8793,16 +8601,32 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "☔",
     "stampName": "おさんぽ",
-    "origImage": "assets/kantan15v2/k2_07_amenohi_osanpo_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_07_amenohi_osanpo_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_07_amenohi_osanpo_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_07_amenohi_osanpo_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 30.5,
-        "y": 27.8,
-        "rx": 18,
-        "ry": 18,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 33.1,
+        "y": 40.1,
+        "rx": 11,
+        "ry": 9.6,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 36,
+        "y": 12.8,
+        "rx": 11,
+        "ry": 7.7,
+        "label": "まちがい 1 (2)"
+      },
+      {
+        "id": "d1_s3",
+        "x": 16.6,
+        "y": 19.1,
+        "rx": 7.3,
+        "ry": 10,
+        "label": "まちがい 1 (3)"
       },
       {
         "id": "d2",
@@ -8854,8 +8678,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛺",
     "stampName": "キャンプ",
-    "origImage": "assets/kantan15v2/k2_08_tanoshii_camp_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_08_tanoshii_camp_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_08_tanoshii_camp_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_08_tanoshii_camp_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8931,8 +8755,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🏮",
     "stampName": "なつまつり",
-    "origImage": "assets/kantan15v2/k2_09_natsumatsuri_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_09_natsumatsuri_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_09_natsumatsuri_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_09_natsumatsuri_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -8943,12 +8767,20 @@ const STAGES = [
         "label": "まちがい 1"
       },
       {
-        "id": "d2",
-        "x": 83.9,
-        "y": 31.3,
-        "rx": 17.9,
-        "ry": 9.9,
-        "label": "まちがい 2"
+        "id": "d2_s1",
+        "x": 89.6,
+        "y": 35,
+        "rx": 11,
+        "ry": 6.1,
+        "label": "まちがい 2 (1)"
+      },
+      {
+        "id": "d2_s2",
+        "x": 73,
+        "y": 27.8,
+        "rx": 6.9,
+        "ry": 7.7,
+        "label": "まちがい 2 (2)"
       },
       {
         "id": "d3",
@@ -8983,12 +8815,20 @@ const STAGES = [
         "label": "まちがい 6"
       },
       {
-        "id": "d7",
-        "x": 82.2,
-        "y": 59.4,
-        "rx": 11.4,
-        "ry": 15.9,
-        "label": "まちがい 7"
+        "id": "d7_s1",
+        "x": 84.6,
+        "y": 62.8,
+        "rx": 8.5,
+        "ry": 7.3,
+        "label": "まちがい 7 (1)"
+      },
+      {
+        "id": "d7_s2",
+        "x": 78.3,
+        "y": 51.8,
+        "rx": 7.7,
+        "ry": 6.1,
+        "label": "まちがい 7 (2)"
       },
       {
         "id": "d8",
@@ -9008,8 +8848,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎡",
     "stampName": "ゆうえんち",
-    "origImage": "assets/kantan15v2/k2_10_yuenchi_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_10_yuenchi_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_10_yuenchi_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_10_yuenchi_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -9084,14 +8924,6 @@ const STAGES = [
         "label": "ちがい 9"
       },
       {
-        "id": "d_add_3",
-        "x": 84,
-        "y": 6.2,
-        "rx": 14.1,
-        "ry": 7.7,
-        "label": "ちがい 10"
-      },
-      {
         "id": "d_add_4",
         "x": 74.3,
         "y": 43.4,
@@ -9100,28 +8932,12 @@ const STAGES = [
         "label": "ちがい 11"
       },
       {
-        "id": "d_add_5",
-        "x": 98.2,
-        "y": 20.8,
-        "rx": 5.5,
-        "ry": 5.5,
-        "label": "ちがい 12"
-      },
-      {
         "id": "d_fix_13",
         "x": 19,
         "y": 38,
         "rx": 14,
         "ry": 14,
         "label": "メリーゴーランド・やたい"
-      },
-      {
-        "id": "d_st_1",
-        "x": 18,
-        "y": 16.4,
-        "rx": 6.5,
-        "ry": 6.5,
-        "label": "ちがい 14"
       }
     ]
   },
@@ -9133,16 +8949,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "⛄",
     "stampName": "ゆきあそび",
-    "origImage": "assets/kantan15v2/k2_11_yukiasobi_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_11_yukiasobi_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_11_yukiasobi_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_11_yukiasobi_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 82.5,
-        "y": 66.2,
-        "rx": 19.3,
-        "ry": 19.6,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 76,
+        "y": 62.2,
+        "rx": 11,
+        "ry": 11,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 78.5,
+        "y": 75.9,
+        "rx": 6,
+        "ry": 6,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -9210,8 +9034,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🐬",
     "stampName": "すいぞくかん",
-    "origImage": "assets/kantan15v2/k2_12_suizokukan_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_12_suizokukan_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_12_suizokukan_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_12_suizokukan_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -9295,8 +9119,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🥐",
     "stampName": "パンやさん",
-    "origImage": "assets/kantan15v2/k2_13_panya_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_13_panya_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_13_panya_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_13_panya_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
@@ -9356,16 +9180,24 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🎵",
     "stampName": "えんそうかい",
-    "origImage": "assets/kantan15v2/k2_14_mori_ensoukai_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_14_mori_ensoukai_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_14_mori_ensoukai_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_14_mori_ensoukai_diff.jpg?v=24",
     "differences": [
       {
-        "id": "d1",
-        "x": 56.7,
-        "y": 67.2,
-        "rx": 18,
-        "ry": 18,
-        "label": "まちがい 1"
+        "id": "d1_s1",
+        "x": 65.8,
+        "y": 64.5,
+        "rx": 11,
+        "ry": 11,
+        "label": "まちがい 1 (1)"
+      },
+      {
+        "id": "d1_s2",
+        "x": 46.1,
+        "y": 77.9,
+        "rx": 10.4,
+        "ry": 9.2,
+        "label": "まちがい 1 (2)"
       },
       {
         "id": "d2",
@@ -9406,14 +9238,6 @@ const STAGES = [
         "rx": 20,
         "ry": 9.7,
         "label": "まちがい 6"
-      },
-      {
-        "id": "d_add_1",
-        "x": 94.6,
-        "y": 36.9,
-        "rx": 5.5,
-        "ry": 5.7,
-        "label": "ちがい 7"
       }
     ]
   },
@@ -9425,8 +9249,8 @@ const STAGES = [
     "subtitle": "どこが ちがうかな？",
     "stampEmoji": "🚀",
     "stampName": "うちゅう",
-    "origImage": "assets/kantan15v2/k2_15_uchuu_tanken_orig.jpg?v=20",
-    "diffImage": "assets/kantan15v2/k2_15_uchuu_tanken_diff.jpg?v=20",
+    "origImage": "assets/kantan15v2/k2_15_uchuu_tanken_orig.jpg?v=24",
+    "diffImage": "assets/kantan15v2/k2_15_uchuu_tanken_diff.jpg?v=24",
     "differences": [
       {
         "id": "d1",
